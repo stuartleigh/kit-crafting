@@ -6,7 +6,7 @@ Two independent add-ons, each with its own behavior pack, resource pack and vers
 
 | Mod | Contents | Source directories |
 | --- | --- | --- |
-| Kit Crafting | Recipes, Chaos Crafting Table and Netherite Stairs | `kit_crafting_bp/`, `kit_crafting_rp/` |
+| Kit Crafting | Battleaxes, recipes, Chaos Crafting Table and Netherite Stairs | `kit_crafting_bp/`, `kit_crafting_rp/` |
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 
 Use either mod on its own or enable both in the same world. Horror Kids does
@@ -246,6 +246,57 @@ available:
 
 ## Recipes
 
+### Battleaxes
+
+Added in Kit Crafting **1.4.0**. Seven double-bladed axes, with one blade on
+each side of a wooden handle: Wooden, Stone, Copper, Iron, Golden, Diamond
+and Netherite Battleaxes. Each deals twice its regular axe's unenchanted
+base hit damage in Education/Bedrock:
+
+| Material | Regular axe | Battleaxe (HP) | Crafting material (`M`) |
+| --- | --- | --- | --- |
+| Wood | 4 | 8 | Any planks |
+| Stone | 5 | 10 | Stone tool materials (cobblestone, blackstone or cobbled deepslate) |
+| Copper | 5 | 10 | Copper ingots |
+| Iron | 6 | 12 | Iron ingots |
+| Gold | 4 | 8 | Gold ingots |
+| Diamond | 7 | 14 | Diamonds |
+| Netherite | 8 | 16 | Netherite ingots |
+
+All seven use this crafting-table pattern, yielding one Battleaxe from four
+materials and two sticks (`S`); dots are empty slots:
+
+```text
+M . M
+M S M
+. S .
+```
+
+Netherite uses this direct recipe too. Battleaxes appear in Creative's Equipment
+tab and support axe enchantments, tier durability and wood chopping speeds.
+The Netherite Battleaxe resists fire and lava when dropped. Armour, critical
+hits, enchantments and effects still apply Minecraft's usual combat rules;
+the doubled value is the base hit, not a second scripted attack.
+The [damage component](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponents/minecraft_damage?view=minecraft-bedrock-stable)
+adds to the player's one-point base attack, so each definition uses
+`2 * regular_axe_damage - 1`. Item format 1.26.0 supports the higher values.
+
+Find a Battleaxe by name in Creative, or use, for example:
+
+```text
+/give @s kit_crafting:diamond_battleaxe
+```
+
+`python3 scripts/generate_battleaxes.py` regenerates the item definitions,
+recipes and original transparent pixel icons from an editable mask and tier
+palettes. Builds check these files for drift; run `make chaos` after regenerating
+recipes to update their Chaos Crafting Table equivalents.
+Automated checks cover all seven damage values, exact recipe layouts, resources
+and packaged contents. **In-game verification is still needed**: import 1.4.0,
+activate both Kit Crafting packs, and check all icons in inventory and in hand,
+craft each tier, compare ordinary unenchanted hits against regular axes on
+unarmoured mobs, and check Survival durability, chopping and enchanting.
+
 ### Chaos Crafting Table
 
 Combine **one crafting table and one amethyst shard**, in any arrangement, to
@@ -270,7 +321,7 @@ delivery, so a failed delivery cannot be used to reroll it. Ordinary crafting
 tables retain their ordinary recipes.
 
 The current generated set contains 1,186 bundled Education 26.32 shaped/shapeless
-crafting recipe definitions plus Kit Crafting's four recipes. This is a pinned
+crafting recipe definitions plus Kit Crafting's eleven recipes. This is a pinned
 recipe set, not automatic discovery of other add-ons or engine-only special
 recipes such as tool repair and arbitrary fireworks. Some bundled definitions
 may depend on game features unavailable in a particular world.

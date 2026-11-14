@@ -2,6 +2,29 @@
   "resource_pack_name": "Kit Crafting Resources",
   "texture_name": "atlas.items",
   "texture_data": {
-    "kit_crafting_chaos_result": {"textures": "textures/items/chaos_result"}
+    "kit_crafting_chaos_result": {
+      "textures": "textures/items/chaos_result"
+    },
+    "kit_crafting_wooden_battleaxe": {
+      "textures": "textures/items/wooden_battleaxe"
+    },
+    "kit_crafting_stone_battleaxe": {
+      "textures": "textures/items/stone_battleaxe"
+    },
+    "kit_crafting_copper_battleaxe": {
+      "textures": "textures/items/copper_battleaxe"
+    },
+    "kit_crafting_iron_battleaxe": {
+      "textures": "textures/items/iron_battleaxe"
+    },
+    "kit_crafting_golden_battleaxe": {
+      "textures": "textures/items/golden_battleaxe"
+    },
+    "kit_crafting_diamond_battleaxe": {
+      "textures": "textures/items/diamond_battleaxe"
+    },
+    "kit_crafting_netherite_battleaxe": {
+      "textures": "textures/items/netherite_battleaxe"
+    }
   }
 }

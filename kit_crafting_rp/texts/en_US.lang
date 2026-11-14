@@ -1,3 +1,10 @@
 tile.kit_crafting:netherite_stairs.name=Netherite Stairs
 tile.kit_crafting:chaos_table.name=Chaos Crafting Table
 item.kit_crafting:chaos_result.name=Chaos Result (reveals in inventory)
+item.kit_crafting:wooden_battleaxe.name=Wooden Battleaxe
+item.kit_crafting:stone_battleaxe.name=Stone Battleaxe
+item.kit_crafting:copper_battleaxe.name=Copper Battleaxe
+item.kit_crafting:iron_battleaxe.name=Iron Battleaxe
+item.kit_crafting:golden_battleaxe.name=Golden Battleaxe
+item.kit_crafting:diamond_battleaxe.name=Diamond Battleaxe
+item.kit_crafting:netherite_battleaxe.name=Netherite Battleaxe

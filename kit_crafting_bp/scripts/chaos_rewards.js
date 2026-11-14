@@ -12,17 +12,59 @@ export const REWARDS = {
     "data": 0,
     "loot": "kit_crafting/chaos/normal_47ce11e40b710088"
   },
+  "kit_crafting:chaos_result_ab843d02c8288851": {
+    "item": "kit_crafting:copper_battleaxe",
+    "count": 1,
+    "data": 0,
+    "loot": "kit_crafting/chaos/normal_ab843d02c8288851"
+  },
+  "kit_crafting:chaos_result_0a2322c4bd78856e": {
+    "item": "kit_crafting:diamond_battleaxe",
+    "count": 1,
+    "data": 0,
+    "loot": "kit_crafting/chaos/normal_0a2322c4bd78856e"
+  },
+  "kit_crafting:chaos_result_93e87fde6997c5e5": {
+    "item": "kit_crafting:golden_battleaxe",
+    "count": 1,
+    "data": 0,
+    "loot": "kit_crafting/chaos/normal_93e87fde6997c5e5"
+  },
+  "kit_crafting:chaos_result_7a8e3c9706198dcc": {
+    "item": "kit_crafting:iron_battleaxe",
+    "count": 1,
+    "data": 0,
+    "loot": "kit_crafting/chaos/normal_7a8e3c9706198dcc"
+  },
   "kit_crafting:chaos_result_1d5db6480806887c": {
     "item": "minecraft:iron_pickaxe",
     "count": 1,
     "data": 0,
     "loot": "kit_crafting/chaos/normal_1d5db6480806887c"
   },
+  "kit_crafting:chaos_result_29272ebd751a5a4a": {
+    "item": "kit_crafting:netherite_battleaxe",
+    "count": 1,
+    "data": 0,
+    "loot": "kit_crafting/chaos/normal_29272ebd751a5a4a"
+  },
   "kit_crafting:chaos_result_e7632af88cbbd468": {
     "item": "kit_crafting:netherite_stairs",
     "count": 4,
     "data": 0,
     "loot": "kit_crafting/chaos/normal_e7632af88cbbd468"
+  },
+  "kit_crafting:chaos_result_b88eb1c18afb48cf": {
+    "item": "kit_crafting:stone_battleaxe",
+    "count": 1,
+    "data": 0,
+    "loot": "kit_crafting/chaos/normal_b88eb1c18afb48cf"
+  },
+  "kit_crafting:chaos_result_fda15935afe63486": {
+    "item": "kit_crafting:wooden_battleaxe",
+    "count": 1,
+    "data": 0,
+    "loot": "kit_crafting/chaos/normal_fda15935afe63486"
   },
   "kit_crafting:chaos_result_b723f62c3639e3a8": {
     "item": "minecraft:bookshelf",

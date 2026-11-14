@@ -21,6 +21,7 @@ install-dev: validate
 	@python3 scripts/packs.py install-dev --data-dir "$(MINECRAFT_DATA_DIR)"
 
 validate:
+	@python3 scripts/generate_battleaxes.py --check
 	@python3 scripts/generate_chaos.py --check
 	@python3 scripts/packs.py validate
 

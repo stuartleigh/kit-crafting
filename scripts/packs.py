@@ -116,6 +116,7 @@ def main():
     if args.command == "validate":
         validate()
     elif args.command == "package":
+        subprocess.run(["python3", str(ROOT / "scripts/generate_battleaxes.py"), "--check"], check=True)
         subprocess.run(["python3", str(ROOT / "scripts/generate_chaos.py"), "--check"], check=True)
         package()
     elif args.command == "version":
