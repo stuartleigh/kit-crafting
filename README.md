@@ -25,14 +25,27 @@ Added in Horror Kids **1.1.0**. A yellow zombie-style humanoid with red eyes
 and a small golden sword in each hand. "40% smaller" means a 0.6 visual scale:
 about 1.2 blocks tall, with a 0.36 × 1.2 collision/hit box. Both swords are part
 of the model and inherit its scale and arm animations. They are visual weapons,
-not equipment or additional damage modifiers, and do not drop on death.
+not equipment or additional damage modifiers. A separate loot table supplies
+the two sword items on death.
 The original lemon/ochre pixel atlas gives it mottled skin and yellow clothing;
 it does not redistribute a recoloured vanilla skin.
 
 It has **8 HP (4 hearts)** and deals **6 base melee damage** per charge hit,
 matching the direct-impact value in Education's bundled ghast fireball. Actual
 damage varies with armour and difficulty; this does not add explosion damage.
-It awards 5 XP when last hit by a player, with no special item loot.
+It awards 5 XP when last hit by a player. From Horror Kids **1.2.0**, each death
+with mob loot enabled drops exactly **one Golden Sword and one Offhand Golden
+Sword**, both undamaged and unenchanted. Looting does not increase the quantities.
+
+The Offhand Golden Sword (`horror_kids:offhand_golden_sword`) reuses the game's
+golden sword texture and held-tool rendering. It has the golden sword's 4 base
+hit damage (3 item damage plus the player's 1), 32 durability, sword enchantments
+and 22 enchantability; gold ingots repair 25% durability each. It appears under
+Equipment in Creative and can be placed in the inventory's offhand slot while
+holding the ordinary Golden Sword in the main hand. It also works as a main-hand
+weapon. Offhand equipping uses Minecraft's native item support; it does not add
+an offhand attack or extra damage to the main-hand sword. No Kit Crafting pack
+or scripting module is required.
 
 It uses the `minecraft:vex` runtime and the bundled Vex movement/physics stack
 for native flight, wandering, block phasing and charging. The documented
@@ -63,12 +76,18 @@ animation and original texture. The build checks cover target exclusions,
 packaged resources, sword attachment and proportions. **No in-game test was
 run on this computer**, as requested. The user confirmed that 1.1.0 flies and
 attacks other mobs, but ignores Survival players. Version 1.1.1 fixes the
-player filter and needs a laptop retest. On the kids' laptop, import 1.1.1,
+player filter and needs a laptop retest. On the kids' laptop, import 1.2.0,
 activate both Horror Kids packs, and check the appearance, free flight and
 lunges in a Normal test world. Use Survival to check player attacks, then
 spawn a chicken, zombie, Vex and another Light Saver: all except the other
 Light Saver should be targeted. Check that it can be killed easily and that
 both swords stay attached while it turns, charges and takes damage.
+For 1.2.0, also kill one with mob loot enabled and check that both sword items
+drop once, including with Looting. Equip the Offhand Golden Sword in the offhand
+slot and the ordinary Golden Sword in the main hand; check their appearance in
+first and third person. Compare main-hand damage and durability with a vanilla
+golden sword, and check enchanting and gold-ingot repairs. These new item and
+loot behaviors still need in-game verification.
 
 ### Toorantula Teerantula
 
@@ -445,7 +464,7 @@ all downloads use that hostname, with no external scripts, fonts, analytics,
 or GitHub sign-in. Minecraft's own sign-in/services are separate.
 
 After editing and testing, bump the changed mod's version (the initial split
-uses Kit Crafting 1.3.0; The Light Saver update uses Horror Kids 1.1.1), commit the changes, then
+uses Kit Crafting 1.3.0; The Light Saver sword loot update uses Horror Kids 1.2.0), commit the changes, then
 publish from `main`:
 
 ```sh

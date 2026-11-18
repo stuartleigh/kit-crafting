@@ -1,4 +1,4 @@
-"""Offline Light Saver combat-filter and packaged-model regression checks."""
+"""Offline Light Saver combat, sword loot and packaged-resource checks."""
 from io import BytesIO
 import json
 from pathlib import Path
@@ -78,6 +78,42 @@ class LightSaverTests(unittest.TestCase):
         self.assertNotIn("minecraft:burns_in_daylight", c)
         self.assertNotIn("minecraft:timer", c)
 
+    def test_each_death_drops_both_undamaged_swords_without_looting_scaling(self):
+        loot = json.loads((ROOT / "horror_kids_bp" / self.components["minecraft:loot"]["table"]).read_text())
+        # Separate unconditional pools guarantee both items, rather than choosing
+        # one entry from a shared pool. Only a fixed count function is allowed:
+        # no random chance, damage, enchantments or Looting modifiers.
+        self.assertEqual(set(loot), {"pools"})
+        self.assertEqual(len(loot["pools"]), 2)
+        drops = []
+        for pool in loot["pools"]:
+            self.assertEqual(set(pool), {"rolls", "entries"})
+            self.assertEqual(pool["rolls"], 1)
+            self.assertEqual(len(pool["entries"]), 1)
+            entry = pool["entries"][0]
+            self.assertEqual(set(entry), {"type", "name", "functions"})
+            self.assertEqual(entry["type"], "item")
+            self.assertEqual(entry["functions"], [{"function": "set_count", "count": 1}])
+            drops.append(entry["name"])
+        self.assertCountEqual(drops, ["minecraft:golden_sword", "horror_kids:offhand_golden_sword"])
+
+    def test_offhand_sword_matches_golden_sword_combat_stats(self):
+        item = json.loads((ROOT / "horror_kids_bp/items/offhand_golden_sword.json").read_text())["minecraft:item"]
+        self.assertEqual(item["description"]["identifier"], "horror_kids:offhand_golden_sword")
+        self.assertEqual(item["description"]["menu_category"]["category"], "equipment")
+        c = item["components"]
+        self.assertTrue(c["minecraft:allow_off_hand"])
+        self.assertTrue(c["minecraft:hand_equipped"])
+        self.assertEqual(c["minecraft:max_stack_size"], 1)
+        self.assertEqual(1 + c["minecraft:damage"], 4)
+        self.assertEqual(c["minecraft:durability"]["max_durability"], 32)
+        self.assertEqual(c["minecraft:enchantable"], {"slot": "sword", "value": 22})
+        self.assertIn("minecraft:is_sword", c["minecraft:tags"]["tags"])
+        self.assertIn("minecraft:golden_tier", c["minecraft:tags"]["tags"])
+        repairs = c["minecraft:repairable"]["repair_items"]
+        self.assertIn({"items": ["minecraft:gold_ingot"],
+                       "repair_amount": "query.max_durability * 0.25"}, repairs)
+
     def test_packaged_resources_and_two_scaled_swords(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -96,6 +132,20 @@ class LightSaverTests(unittest.TestCase):
             client = json.loads(rp.read("entity/light_saver.entity.json"))["minecraft:client_entity"]["description"]
             self.assertEqual(client["identifier"], self.entity["description"]["identifier"])
             self.assertIn("entities/light_saver.json", bp.namelist())
+            packed_entity = json.loads(bp.read("entities/light_saver.json"))["minecraft:entity"]
+            loot = json.loads(bp.read(packed_entity["components"]["minecraft:loot"]["table"]))
+            custom_drop = next(e["name"] for p in loot["pools"] for e in p["entries"]
+                               if e["name"].startswith("horror_kids:"))
+            item = json.loads(bp.read("items/offhand_golden_sword.json"))["minecraft:item"]
+            self.assertEqual(item["description"]["identifier"], custom_drop)
+            c = item["components"]
+            atlas = json.loads(rp.read("textures/item_texture.json"))["texture_data"]
+            icon = c["minecraft:icon"]["textures"]["default"]
+            # Resolve to the bundled vanilla asset, with no copied artwork or
+            # dependency on Kit Crafting's resource pack.
+            self.assertEqual(atlas[icon]["textures"], "textures/items/gold_sword")
+            self.assertIn(c["minecraft:display_name"]["value"] + "=Offhand Golden Sword",
+                          rp.read("texts/en_US.lang").decode())
             self.assertEqual(float(client["scripts"]["scale"]), 0.6)
             model = json.loads(rp.read("models/entity/light_saver.geo.json"))["minecraft:geometry"][0]
             self.assertEqual(model["description"]["identifier"], client["geometry"]["default"])
@@ -126,6 +176,8 @@ class LightSaverTests(unittest.TestCase):
             self.assertIn("entity.horror_kids:light_saver.name=The Light Saver", rp.read("texts/en_US.lang").decode())
         with packed(MODS[0], "bp") as bp:
             self.assertNotIn("entities/light_saver.json", bp.namelist())
+            self.assertNotIn("items/offhand_golden_sword.json", bp.namelist())
+            self.assertNotIn("loot_tables/entities/light_saver.json", bp.namelist())
 
 
 if __name__ == "__main__":

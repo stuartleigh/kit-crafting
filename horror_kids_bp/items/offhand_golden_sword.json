@@ -1,0 +1,51 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "horror_kids:offhand_golden_sword",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.horror_kids:offhand_golden_sword.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "horror_kids_offhand_golden_sword"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:allow_off_hand": true,
+      "minecraft:damage": 3,
+      "minecraft:durability": {
+        "max_durability": 32
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 22
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": ["horror_kids:offhand_golden_sword"],
+            "repair_amount": "context.other->query.remaining_durability"
+          },
+          {
+            "items": ["minecraft:gold_ingot"],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "minecraft:is_tool",
+          "minecraft:golden_tier"
+        ]
+      }
+    }
+  }
+}

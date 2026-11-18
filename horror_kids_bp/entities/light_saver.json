@@ -23,6 +23,7 @@
       "minecraft:can_climb": {},
       "minecraft:follow_range": {"value": 24, "max": 24},
       "minecraft:experience_reward": {"on_death": "query.last_hit_by_player ? 5 : 0"},
+      "minecraft:loot": {"table": "loot_tables/entities/light_saver.json"},
       "minecraft:behavior.float": {"priority": 0},
       "minecraft:behavior.hurt_by_target": {
         "priority": 1,
