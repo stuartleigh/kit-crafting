@@ -22,8 +22,11 @@
       },
       "minecraft:nameable": {},
       "minecraft:health": {
-        "value": 200,
-        "max": 200
+        "value": 60,
+        "max": 60
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/cat_in_the_hat.json"
       },
       "minecraft:collision_box": {
         "width": 0.8,

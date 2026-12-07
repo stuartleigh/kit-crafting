@@ -154,6 +154,22 @@ class PackTests(unittest.TestCase):
         self.assertEqual(len(lines), 5)
         self.assertNotIn("dress", " ".join(lines).lower())
 
+    def test_cat_drops_both_wool_colours(self):
+        mod = next(mod for mod in MODS if mod.id == "deep-down-secrets")
+        with self.packed(mod, "bp") as bp:
+            cat = json.loads(bp.read("entities/cat_in_the_hat.json"))["minecraft:entity"]
+            loot = json.loads(bp.read(cat["components"]["minecraft:loot"]["table"]))
+        drops = []
+        for pool in loot["pools"]:
+            self.assertEqual(pool["rolls"], 1)
+            self.assertFalse(pool.get("conditions"))
+            entry, = pool["entries"]
+            self.assertEqual(entry["type"], "item")
+            self.assertFalse(entry.get("conditions"))
+            self.assertEqual(entry["functions"], [{"function": "set_count", "count": {"min": 1, "max": 3}}])
+            drops.append(entry["name"])
+        self.assertCountEqual(drops, ["minecraft:black_wool", "minecraft:white_wool"])
+
     def test_cat_daylight_nightfall_and_retaliation(self):
         mod = next(mod for mod in MODS if mod.id == "deep-down-secrets")
         with self.packed(mod, "bp") as bp:
@@ -203,7 +219,7 @@ class PackTests(unittest.TestCase):
             self.assertTrue(entry["reevaluate_description"])
         self.assertEqual(prey["max_dist"], 16)
         self.assertTrue(groups[hunt][nearest]["must_see"])
-        self.assertEqual(base["minecraft:health"], {"value": 200, "max": 200})
+        self.assertEqual(base["minecraft:health"], {"value": 60, "max": 60})
         self.assertEqual(base["minecraft:attack"]["damage"], 1)
         self.assertEqual(base["minecraft:behavior.melee_attack"]["speed_multiplier"], 1.05)
         reset, remove, _ = cat["events"][roam]["sequence"]

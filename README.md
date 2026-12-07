@@ -26,8 +26,8 @@ he stops, turns toward a nearby player and raises his pointing glove. Once all
 players are more than seven blocks away, he lowers his hand and wanders again. He fights back if a player hurts him.
 
 At night he chases visible Survival or Adventure players within 16 blocks and
-deals 1 base damage (half a heart) per melee hit. He has 200 HP (100 hearts),
-so standing your ground means a long fight. At daylight he drops his night target.
+deals 1 base damage (half a heart) per melee hit. He has 60 HP (30 hearts). With mob loot enabled,
+he drops 1–3 black wool and 1–3 white wool on death. At daylight he drops his night target.
 When he raises his glove, the nearest player receives a private chat line.
 When he acquires a target at night, the nearest Survival or Adventure player
 within 16 blocks receives a chase line. Each encounter draws from short
