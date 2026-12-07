@@ -1,0 +1,130 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.deep_down_secrets.cat_in_the_hat.relaxed": {
+      "loop": true,
+      "bones": {
+        "right_forearm": {
+          "rotation": [
+            126,
+            0,
+            0
+          ]
+        },
+        "right_wrist": {
+          "rotation": [
+            -41,
+            0,
+            0
+          ]
+        },
+        "right_index": {
+          "rotation": [
+            60,
+            0,
+            0
+          ]
+        },
+        "left_forearm": {
+          "rotation": [
+            68,
+            0,
+            0
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            0,
+            0,
+            6
+          ]
+        },
+        "left_arm": {
+          "rotation": [
+            0,
+            0,
+            -6
+          ]
+        }
+      }
+    },
+    "animation.deep_down_secrets.cat_in_the_hat.walk": {
+      "loop": true,
+      "bones": {
+        "right_leg": {
+          "rotation": [
+            "32.0 * variable.stride",
+            0,
+            0
+          ]
+        },
+        "left_leg": {
+          "rotation": [
+            "-32.0 * variable.stride",
+            0,
+            0
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            "-24.0 * variable.stride",
+            0,
+            0
+          ]
+        },
+        "left_arm": {
+          "rotation": [
+            "24.0 * variable.stride",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "0.42 * math.abs(variable.stride)",
+            0
+          ],
+          "rotation": [
+            0,
+            "3.0 * variable.stride",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "10.0 * variable.stride",
+            0
+          ]
+        }
+      }
+    },
+    "animation.deep_down_secrets.cat_in_the_hat.point": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "math.clamp(query.target_x_rotation, -65.0, 65.0)",
+            "query.target_y_rotation",
+            0
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            "math.clamp(query.target_x_rotation, -65.0, 65.0)",
+            "query.target_y_rotation - 4.0",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "4.0 * math.sin(query.life_time * 90.0)",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

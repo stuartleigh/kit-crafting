@@ -2,20 +2,47 @@
 
 Minecraft Education behavior packs for version 26.32.
 
-Two independent add-ons, each with its own behavior pack, resource pack and version:
+Three independent add-ons, each with its own behavior pack, resource pack and version:
 
 | Mod | Contents | Source directories |
 | --- | --- | --- |
 | Kit Crafting | Battleaxes, recipes, Chaos Crafting Table and Netherite Stairs | `kit_crafting_bp/`, `kit_crafting_rp/` |
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
+| Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 
-Use either mod on its own or enable both in the same world. Horror Kids does
+Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
 `kit_crafting_bp/recipes/` and future horror mobs to `horror_kids_bp/entities/`.
 All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Cat in the Hat: Deep Down Secrets
+
+Use the **Spawn Cat in the Hat** egg in Creative or run
+`/summon deep_down_secrets:cat_in_the_hat` with cheats enabled. By day the Cat strolls on land. Approach within six blocks and
+he stops, turns toward a nearby player and raises his pointing glove. Once all
+players are more than seven blocks away, he lowers his hand and wanders again. He fights back if a player hurts him.
+
+At night he chases visible Survival or Adventure players within 16 blocks and
+deals 1 base damage (half a heart) per melee hit. He has 200 HP (100 hearts),
+so standing your ground means a long fight. At daylight he drops his night target.
+When he raises his glove, the nearest player receives a private chat line.
+When he acquires a target at night, the nearest Survival or Adventure player
+within 16 blocks receives a chase line. Each encounter draws from short
+excerpts of Dr. Seuss’s *The Cat in the Hat* collected on
+[Goodreads](https://www.goodreads.com/work/quotes/267087-the-cat-in-the-hat).
+
+To try both behaviours, use `/time set night` and then `/time set day` in a
+Survival world on Normal difficulty.
+
+[Animation preview](artifacts/cat-in-the-hat-motion.gif) · [Front and back views](artifacts/cat-in-the-hat-preview.png)
+
+The editable Bedrock geometry and fitted PNG skin live in
+`deep_down_secrets_rp/models/entity/` and `deep_down_secrets_rp/textures/entity/`.
+To regenerate both from source, run `python3 scripts/generate_cat_in_the_hat.py`
+with Pillow installed.
 
 ## Horror Kids mobs
 
@@ -402,7 +429,7 @@ Minecraft Education and a browser.
 ```sh
 make                         # validate and build ALL mods
 make site                    # build all downloads and the page in _site/
-make install-dev             # synchronize all four development packs
+make install-dev             # synchronize all development packs
 make chaos                   # regenerate chaos data after editing recipes
 make test                    # reward logic, pack separation and release checks
 make version                 # Kit Crafting version
@@ -415,10 +442,11 @@ make release-patch MOD=horror-kids  # bump Horror Kids, then build all
 `MOD` defaults to `kit-crafting`. Version bumps and `release-patch`,
 `release-minor`, and `release-major` change only the selected mod. Its behavior
 and resource pack header/module versions and resource dependency stay in sync;
-the other mods' versions stay unchanged. `make` always builds both mods:
+the other mods' versions stay unchanged. `make` always builds all mods:
 
 - `dist/Kit-Crafting-<version>.mcaddon`
 - `dist/Horror-Kids-<version>.mcaddon`
+- `dist/Cat-in-the-Hat-Deep-Down-Secrets-<version>.mcaddon`
 
 Each `.mcaddon` contains that mod's two `.mcpack` files for one-step import.
 Every build recreates its archives, removing files deleted or moved since a
@@ -434,9 +462,11 @@ development_behavior_packs/KitCrafting/
 development_resource_packs/KitCrafting-Resources/
 development_behavior_packs/HorrorKids/
 development_resource_packs/HorrorKids-Resources/
+development_behavior_packs/DeepDownSecrets/
+development_resource_packs/DeepDownSecrets-Resources/
 ```
 
-Stale files are deleted only inside these four development-pack directories.
+Stale files are deleted only inside these development-pack directories.
 Leave and re-enter your test world after installation. Activate the behavior
 and resource packs for the mods you are testing. Deactivate old imported copies
 before switching to development packs. Replace existing prototype spiders with
@@ -454,10 +484,11 @@ Repository: https://github.com/stuartleigh/kit-crafting
 
 Download page: https://stuartleigh.github.io/kit-crafting/
 
-Both downloads are hosted on the same page:
+The download page hosts each published mod:
 
 - https://stuartleigh.github.io/kit-crafting/Kit-Crafting.mcaddon
 - https://stuartleigh.github.io/kit-crafting/Horror-Kids.mcaddon
+- https://stuartleigh.github.io/kit-crafting/Cat-in-the-Hat-Deep-Down-Secrets.mcaddon
 
 Allow `https://stuartleigh.github.io` in Microsoft Family Safety. The page and
 all downloads use that hostname, with no external scripts, fonts, analytics,
@@ -484,8 +515,8 @@ make publish MOD=horror-kids
 
 `make publish` runs checks, requires a clean working tree on `main`, then pushes
 `main` and the selected mod's tag atomically. Kit Crafting uses `vX.Y.Z` tags;
-Horror Kids uses `horror-kids-vX.Y.Z`. Either release tag builds and deploys the
-complete page with both current downloads. Ordinary
+Horror Kids uses `horror-kids-vX.Y.Z` and Deep Down Secrets uses
+`deep-down-secrets-vX.Y.Z`. Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.
 

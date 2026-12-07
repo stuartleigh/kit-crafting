@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "deep_down_secrets:cat_in_the_hat",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/cat_in_the_hat"
+      },
+      "geometry": {
+        "default": "geometry.deep_down_secrets.cat_in_the_hat"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#bf292e",
+        "overlay_color": "#f5ead4"
+      },
+      "animations": {
+        "movement": "controller.animation.deep_down_secrets.cat_in_the_hat",
+        "relaxed": "animation.deep_down_secrets.cat_in_the_hat.relaxed",
+        "walk": "animation.deep_down_secrets.cat_in_the_hat.walk",
+        "point": "animation.deep_down_secrets.cat_in_the_hat.point"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = math.sin(query.modified_distance_moved * 42.0);"
+        ],
+        "animate": [
+          "movement"
+        ]
+      }
+    }
+  }
+}

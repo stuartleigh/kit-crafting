@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Download Kit Crafting and Horror Kids for Minecraft Education. Crafting recipes, blocks, giant bosses and The Light Saver.">
+<meta name="description" content="Download Kit Crafting, Horror Kids and Cat in the Hat: Deep Down Secrets for Minecraft Education. Crafting recipes, blocks, giant bosses and The Light Saver.">
 <title>Kit's Minecraft Mods — Downloads</title>
 <style>
   :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #14231c; color: #edf4ed; }
@@ -24,6 +24,7 @@
   .download { display: block; align-self: flex-start; background: var(--accent); color: #14231c; padding: 14px 20px; border-radius: 8px; font-weight: 700; text-decoration: none; margin: 16px 0; }
   .download:hover { filter: brightness(1.08); }
   .details { flex: 1; }
+  header a { color: #b5ef83; }
   a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
   code { overflow-wrap: anywhere; }
   li { margin: 12px 0; }
@@ -37,7 +38,7 @@
   <header>
     <p class="eyebrow">Minecraft Education · Kit's mods</p>
     <h1>Craft something.<br>Meet something scary.</h1>
-    <p>New recipes, unusual blocks, a giant spider and a pink sea monster. Choose your mods below — each has its own download. Use either mod or both.</p>
+    <p>Choose a Minecraft Education add-on below, or jump to <a href="#cat-title">Cat in the Hat: Deep Down Secrets</a>.</p>
   </header>
   <div class="mods">
     <section class="mod" aria-labelledby="crafting-title">
@@ -79,13 +80,21 @@
       </div>
       <a class="download" href="Horror-Kids.mcaddon?v={{HORROR_KIDS_VERSION}}" download="Horror-Kids.mcaddon">Download Horror Kids</a>
     </section>
+    <section class="mod" aria-labelledby="cat-title">
+      <p class="version">Version {{DEEP_DOWN_SECRETS_VERSION}} · Character</p>
+      <h2 id="cat-title">Cat in the Hat: Deep Down Secrets</h2>
+      <div class="details">
+        <p>Find <strong>Spawn Cat in the Hat</strong> in Creative, or use <code>/summon deep_down_secrets:cat_in_the_hat</code> to meet him. By day he points when you come within six blocks and fights back if you hurt him. At night he chases visible Survival or Adventure players within 16 blocks. He has <strong>100 hearts</strong> and deals <strong>half a heart</strong> of base damage per hit. At sunrise he lets players go. Listen for his private chat lines when he points or starts a chase.</p>
+      </div>
+      <a class="download" href="Cat-in-the-Hat-Deep-Down-Secrets.mcaddon?v={{DEEP_DOWN_SECRETS_VERSION}}" download="Cat-in-the-Hat-Deep-Down-Secrets.mcaddon">Download Deep Down Secrets</a>
+    </section>
   </div>
   <section class="install" aria-labelledby="install-title">
     <h2 id="install-title">Install or update</h2>
     <ol>
       <li>Save and exit your Minecraft world. Back up important worlds before updating.</li>
       <li>Download the mod you want, then open the downloaded <strong>.mcaddon</strong> file with <strong>Minecraft Education</strong>. Repeat for any other mods you want.</li>
-      <li>Wait for each import to finish. In the world's Behavior Packs, activate <strong>Kit Crafting</strong>, <strong>Horror Kids</strong>, or both. Check that the matching <strong>Resources</strong> packs are active too.</li>
+      <li>Wait for each import to finish. In the world's Behavior Packs, activate the mods you want. Check that the matching <strong>Resources</strong> packs are active too.</li>
       <li>Reopen your world. If an update hasn't appeared, check its active pack versions in world settings.</li>
     </ol>
     <p>No GitHub account or development tools needed. Bookmark this page for future updates.</p>

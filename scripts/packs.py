@@ -36,6 +36,8 @@ MODS = (
     Mod("kit-crafting", "Kit Crafting", "Kit-Crafting", "kit_crafting", "KitCrafting", "v",
         (("@minecraft/server", "2.0.0"),)),
     Mod("horror-kids", "Horror Kids", "Horror-Kids", "horror_kids", "HorrorKids", "horror-kids-v"),
+    Mod("deep-down-secrets", "Cat in the Hat: Deep Down Secrets", "Cat-in-the-Hat-Deep-Down-Secrets",
+        "deep_down_secrets", "DeepDownSecrets", "deep-down-secrets-v"),
 )
 
 

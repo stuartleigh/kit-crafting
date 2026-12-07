@@ -61,8 +61,7 @@ class PackTests(unittest.TestCase):
         html = (site / "index.html").read_text()
         self.assertNotIn("{{", html)
         links = Links(html).downloads
-        self.assertEqual(set(catalog), {"kit-crafting", "horror-kids"})
-        self.assertEqual(len(links), 2)
+        self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets"})
         self.assertEqual(len(links), len(MODS))
         for mod, link in zip(MODS, links):
             metadata_path = "version.json" if mod.id == "kit-crafting" else f"{mod.id}-version.json"
@@ -99,6 +98,121 @@ class PackTests(unittest.TestCase):
             controllers = json.loads(rp.read("render_controllers/toorantula_teerantula.render_controllers.json"))["render_controllers"]
             self.assertEqual(set(client["render_controllers"]), controllers.keys())
             self.assertIn(f"entity.{identifier}.name=Toorantula Teerantula", rp.read("texts/en_US.lang").decode())
+
+    def test_cat_switches_between_wandering_and_player_pointing(self):
+        mod = next(mod for mod in MODS if mod.id == "deep-down-secrets")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            entity = json.loads(bp.read("entities/cat_in_the_hat.json"))["minecraft:entity"]
+            groups = entity["component_groups"]
+            roam, point = "deep_down_secrets:wander", "deep_down_secrets:point"
+            flag = "deep_down_secrets:is_pointing"
+            self.assertTrue(entity["description"]["properties"][flag]["client_sync"])
+            self.assertIn("minecraft:behavior.random_stroll", groups[roam])
+            self.assertIn("minecraft:behavior.look_at_player", groups[point])
+            self.assertEqual(groups[point]["minecraft:movement"]["value"], 0)
+            for active, next_group in [(roam, point), (point, roam)]:
+                actions = entity["events"][next_group]["sequence"]
+                self.assertTrue(any(active in act.get("remove", {}).get("component_groups", []) for act in actions))
+                enter = actions[-1]
+                self.assertIn(next_group, enter["add"]["component_groups"])
+                self.assertEqual(enter["set_property"][flag], next_group == point)
+
+            client = json.loads(rp.read("entity/cat_in_the_hat.entity.json"))["minecraft:client_entity"]["description"]
+            aliases = client["animations"]
+            controllers = json.loads(rp.read("animation_controllers/cat_in_the_hat.controller.json"))["animation_controllers"]
+            controller = controllers[aliases[client["scripts"]["animate"][0]]]
+            states = controller["states"]
+            condition = f"query.property('{flag}')"
+            self.assertEqual(states["roaming"]["transitions"], [{"pointing": condition}])
+            self.assertEqual(states["pointing"]["transitions"], [{"roaming": "!" + condition}])
+            clips = json.loads(rp.read("animations/cat_in_the_hat.animation.json"))["animations"]
+            geometry, = json.loads(rp.read("models/entity/cat_in_the_hat.geo.json"))["minecraft:geometry"]
+            bones = {bone["name"] for bone in geometry["bones"]}
+            for state in states.values():
+                for entry in state["animations"]:
+                    alias = entry if isinstance(entry, str) else next(iter(entry))
+                    self.assertTrue(clips[aliases[alias]]["bones"].keys() <= bones)
+
+    def test_cat_dialogue_is_private_and_localized(self):
+        mod = next(mod for mod in MODS if mod.id == "deep-down-secrets")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            cat = json.loads(bp.read("entities/cat_in_the_hat.json"))["minecraft:entity"]
+            lang = dict(line.split("=", 1) for line in rp.read("texts/en_US.lang").decode().splitlines() if "=" in line)
+        events = cat["events"]
+        point = events["deep_down_secrets:point"]["sequence"][-1]["trigger"]
+        hunt = cat["component_groups"]["deep_down_secrets:hunt"]["minecraft:on_target_acquired"]["event"]
+        lines = set()
+        for cue, selector in [(point, "@p[r=7,m=!spectator]"), (hunt, "@p[r=16,m=!creative,m=!spectator]")]:
+            for option in events[cue]["randomize"]:
+                command, recipient, message = option["queue_command"]["command"].split(" ", 2)
+                self.assertEqual((command, recipient), ("tellraw", selector))
+                parts = json.loads(message)["rawtext"]
+                for part in parts:
+                    if "translate" in part:
+                        self.assertIn(part["translate"], lang)
+                lines.add(lang[parts[-1]["translate"]])
+        self.assertEqual(len(lines), 5)
+        self.assertNotIn("dress", " ".join(lines).lower())
+
+    def test_cat_daylight_nightfall_and_retaliation(self):
+        mod = next(mod for mod in MODS if mod.id == "deep-down-secrets")
+        with self.packed(mod, "bp") as bp:
+            cat = json.loads(bp.read("entities/cat_in_the_hat.json"))["minecraft:entity"]
+        groups = cat["component_groups"]
+        roam, point, hunt = ("deep_down_secrets:" + name for name in ("wander", "point", "hunt"))
+        base = cat["components"]
+
+        def matches(rule, facts):
+            if "all_of" in rule:
+                return all(matches(child, facts) for child in rule["all_of"])
+            if "any_of" in rule:
+                return any(matches(child, facts) for child in rule["any_of"])
+            actual, expected = facts[rule["test"]], rule["value"]
+            op = rule.get("operator", "==")
+            if op == "<=":
+                return actual <= expected
+            if op == ">":
+                return actual > expected
+            self.assertEqual(op, "==")
+            return actual == expected
+
+        for state, day, distance, targeted, expected in [
+            (None, True, 3, False, roam), (None, False, 3, False, hunt),
+            (roam, True, 6, False, point), (roam, True, 3, True, None),
+            (point, True, 7, False, None), (point, True, 8, False, roam),
+            (point, True, 3, True, roam), (point, False, 3, False, hunt),
+            (roam, False, 3, False, hunt), (roam, False, 20, False, hunt),
+            (hunt, False, 3, True, None), (hunt, True, 3, True, roam),
+        ]:
+            with self.subTest(state=state, day=day, distance=distance, targeted=targeted):
+                facts = dict(is_daytime=day, distance_to_nearest_player=distance, has_target=targeted)
+                components = base if state is None else groups[state]
+                triggers = components["minecraft:environment_sensor"]["triggers"]
+                self.assertEqual([t["event"] for t in triggers if matches(t["filters"], facts)],
+                                 [expected] if expected else [])
+
+        nearest = "minecraft:behavior.nearest_attackable_target"
+        for components in (base, groups[roam], groups[point]):
+            self.assertNotIn(nearest, components)
+        player = {"test": "is_family", "subject": "other", "value": "player"}
+        revenge, = base["minecraft:behavior.hurt_by_target"]["entity_types"]
+        prey, = groups[hunt][nearest]["entity_types"]
+        for entry, day in [(revenge, True), (prey, False)]:
+            self.assertIn(player, entry["filters"]["all_of"])
+            self.assertIn({"test": "is_daytime", "value": day}, entry["filters"]["all_of"])
+            self.assertTrue(entry["reevaluate_description"])
+        self.assertEqual(prey["max_dist"], 16)
+        self.assertTrue(groups[hunt][nearest]["must_see"])
+        self.assertEqual(base["minecraft:health"], {"value": 200, "max": 200})
+        self.assertEqual(base["minecraft:attack"]["damage"], 1)
+        self.assertEqual(base["minecraft:behavior.melee_attack"]["speed_multiplier"], 1.05)
+        reset, remove, _ = cat["events"][roam]["sequence"]
+        self.assertEqual(reset, {"filters": {"test": "has_component", "value": nearest}, "reset_target": {}})
+        self.assertIn(hunt, remove["remove"]["component_groups"])
+        remove, enter = cat["events"][hunt]["sequence"]
+        self.assertEqual(set(remove["remove"]["component_groups"]), {roam, point})
+        self.assertIn(hunt, enter["add"]["component_groups"])
+        self.assertFalse(enter["set_property"]["deep_down_secrets:is_pointing"])
 
     def test_each_mod_bumps_independently_and_site_keeps_all(self):
         self.addCleanup(build_site, self.root)

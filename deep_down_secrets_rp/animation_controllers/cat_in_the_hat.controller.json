@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.deep_down_secrets.cat_in_the_hat": {
+      "initial_state": "roaming",
+      "states": {
+        "roaming": {
+          "animations": [
+            "relaxed",
+            {
+              "walk": "query.is_on_ground * math.clamp(query.modified_move_speed, 0.0, 1.0)"
+            }
+          ],
+          "transitions": [
+            {
+              "pointing": "query.property('deep_down_secrets:is_pointing')"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "pointing": {
+          "animations": [
+            "point"
+          ],
+          "transitions": [
+            {
+              "roaming": "!query.property('deep_down_secrets:is_pointing')"
+            }
+          ],
+          "blend_transition": 0.35
+        }
+      }
+    }
+  }
+}

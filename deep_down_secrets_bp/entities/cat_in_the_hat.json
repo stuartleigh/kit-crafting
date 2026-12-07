@@ -1,0 +1,357 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "deep_down_secrets:cat_in_the_hat",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "deep_down_secrets:is_pointing": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "cat_in_the_hat",
+          "mob"
+        ]
+      },
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 200,
+        "max": 200
+      },
+      "minecraft:collision_box": {
+        "width": 0.8,
+        "height": 2.6
+      },
+      "minecraft:physics": {},
+      "minecraft:persistent": {},
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:environment_sensor": {
+        "triggers": [
+          {
+            "filters": {
+              "test": "is_daytime",
+              "value": true
+            },
+            "event": "deep_down_secrets:wander"
+          },
+          {
+            "filters": {
+              "test": "is_daytime",
+              "value": false
+            },
+            "event": "deep_down_secrets:hunt"
+          }
+        ]
+      },
+      "minecraft:attack": {
+        "damage": 1
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 3,
+        "speed_multiplier": 1.05,
+        "track_target": true
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
+                {
+                  "test": "is_difficulty",
+                  "operator": "!=",
+                  "value": "peaceful"
+                },
+                {
+                  "test": "is_daytime",
+                  "value": true
+                }
+              ]
+            },
+            "max_dist": 16,
+            "reevaluate_description": true
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "deep_down_secrets:wander": {
+        "minecraft:movement": {
+          "value": 0.23
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 4,
+          "speed_multiplier": 0.85,
+          "interval": 40
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "test": "is_daytime",
+                "value": false
+              },
+              "event": "deep_down_secrets:hunt"
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_daytime",
+                    "value": true
+                  },
+                  {
+                    "test": "has_target",
+                    "value": false
+                  },
+                  {
+                    "test": "distance_to_nearest_player",
+                    "operator": "<=",
+                    "value": 6
+                  }
+                ]
+              },
+              "event": "deep_down_secrets:point"
+            }
+          ]
+        }
+      },
+      "deep_down_secrets:point": {
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 1,
+          "look_distance": 7,
+          "probability": 1.0,
+          "look_time": {
+            "min": 0.5,
+            "max": 1.0
+          }
+        },
+        "minecraft:body_rotation_always_follows_head": {},
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "test": "is_daytime",
+                "value": false
+              },
+              "event": "deep_down_secrets:hunt"
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_daytime",
+                    "value": true
+                  },
+                  {
+                    "any_of": [
+                      {
+                        "test": "has_target",
+                        "value": true
+                      },
+                      {
+                        "test": "distance_to_nearest_player",
+                        "operator": ">",
+                        "value": 7
+                      }
+                    ]
+                  }
+                ]
+              },
+              "event": "deep_down_secrets:wander"
+            }
+          ]
+        }
+      },
+      "deep_down_secrets:hunt": {
+        "minecraft:movement": {
+          "value": 0.23
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 4,
+          "speed_multiplier": 0.85,
+          "interval": 40
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "within_radius": 16,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_daytime",
+                    "value": false
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_difficulty",
+                    "operator": "!=",
+                    "value": "peaceful"
+                  }
+                ]
+              },
+              "max_dist": 16,
+              "reevaluate_description": true
+            }
+          ]
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": {
+                "test": "is_daytime",
+                "value": true
+              },
+              "event": "deep_down_secrets:wander"
+            }
+          ]
+        },
+        "minecraft:on_target_acquired": {
+          "event": "deep_down_secrets:chase_dialogue",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "deep_down_secrets:wander": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "has_component",
+              "value": "minecraft:behavior.nearest_attackable_target"
+            },
+            "reset_target": {}
+          },
+          {
+            "remove": {
+              "component_groups": [
+                "deep_down_secrets:point",
+                "deep_down_secrets:hunt"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "deep_down_secrets:wander"
+              ]
+            },
+            "set_property": {
+              "deep_down_secrets:is_pointing": false
+            }
+          }
+        ]
+      },
+      "deep_down_secrets:point": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "deep_down_secrets:wander"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "deep_down_secrets:point"
+              ]
+            },
+            "set_property": {
+              "deep_down_secrets:is_pointing": true
+            },
+            "trigger": "deep_down_secrets:point_dialogue"
+          }
+        ]
+      },
+      "deep_down_secrets:hunt": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "deep_down_secrets:point",
+                "deep_down_secrets:wander"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "deep_down_secrets:hunt"
+              ]
+            },
+            "set_property": {
+              "deep_down_secrets:is_pointing": false
+            }
+          }
+        ]
+      },
+      "deep_down_secrets:point_dialogue": {
+        "randomize": [
+          {
+            "weight": 1,
+            "queue_command": {
+              "command": "tellraw @p[r=7,m=!spectator] {\"rawtext\":[{\"text\":\"<\"},{\"translate\":\"entity.deep_down_secrets:cat_in_the_hat.name\"},{\"text\":\"> \"},{\"translate\":\"deep_down_secrets.chat.look\"}]}"
+            }
+          },
+          {
+            "weight": 1,
+            "queue_command": {
+              "command": "tellraw @p[r=7,m=!spectator] {\"rawtext\":[{\"text\":\"<\"},{\"translate\":\"entity.deep_down_secrets:cat_in_the_hat.name\"},{\"text\":\"> \"},{\"translate\":\"deep_down_secrets.chat.fun\"}]}"
+            }
+          }
+        ]
+      },
+      "deep_down_secrets:chase_dialogue": {
+        "randomize": [
+          {
+            "weight": 1,
+            "queue_command": {
+              "command": "tellraw @p[r=16,m=!creative,m=!spectator] {\"rawtext\":[{\"text\":\"<\"},{\"translate\":\"entity.deep_down_secrets:cat_in_the_hat.name\"},{\"text\":\"> \"},{\"translate\":\"deep_down_secrets.chat.sun\"}]}"
+            }
+          },
+          {
+            "weight": 1,
+            "queue_command": {
+              "command": "tellraw @p[r=16,m=!creative,m=!spectator] {\"rawtext\":[{\"text\":\"<\"},{\"translate\":\"entity.deep_down_secrets:cat_in_the_hat.name\"},{\"text\":\"> \"},{\"translate\":\"deep_down_secrets.chat.way\"}]}"
+            }
+          },
+          {
+            "weight": 1,
+            "queue_command": {
+              "command": "tellraw @p[r=16,m=!creative,m=!spectator] {\"rawtext\":[{\"text\":\"<\"},{\"translate\":\"entity.deep_down_secrets:cat_in_the_hat.name\"},{\"text\":\"> \"},{\"translate\":\"deep_down_secrets.chat.here\"}]}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
