@@ -2,13 +2,14 @@
 
 Minecraft Education behavior packs for version 26.32.
 
-Three independent add-ons, each with its own behavior pack, resource pack and version:
+Four independent add-ons, each with its own behavior pack, resource pack and version:
 
 | Mod | Contents | Source directories |
 | --- | --- | --- |
 | Kit Crafting | Battleaxes, recipes, Chaos Crafting Table and Netherite Stairs | `kit_crafting_bp/`, `kit_crafting_rp/` |
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
+| Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -17,6 +18,34 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Cat In the Hat: Horror Server
+
+From version 0.4.0, all three can spawn naturally in dark Overworld areas
+where monsters spawn. Look on the surface at night or in an unlit cave,
+with mob spawning enabled on Easy, Normal or Hard. Each spawns individually.
+Thing 1 and Thing 2 each have twice the Cat's spawn weight. Natural spawns
+can despawn when players move away.
+
+Use the **Spawn Horror Server Cat in the Hat**, **Spawn Thing 1** and **Spawn Thing 2**
+eggs in Creative to spawn the three characters. With cheats enabled, use
+`/summon horror_server:cat_in_the_hat`, `/summon horror_server:thing_1` or
+`/summon horror_server:thing_2`.
+
+The Cat tilts his head while idle and walks with a long stride.
+The Things sway in place and take quicker steps that bounce their hair.
+All three wander until they spot a Survival or Adventure player within 32 blocks
+on Easy, Normal or Hard. They pursue day and night, with a 40-block follow range
+and up to 20 seconds of pursuit after losing sight. Each deals 1 base damage
+(half a heart) per hit, with 1.5 seconds between swings. They target players only.
+Version 0.3.0 adds a sweeping right-paw swipe for the Cat, a quick left jab for
+Thing 1 and a two-handed shove for Thing 2.
+
+[Attack preview](artifacts/horror-server-attacks.gif) · [Idle and walk preview](artifacts/horror-server-motion.gif) · [Model lineup](artifacts/horror-server-lineup.png)
+The editable Bedrock geometry and PNG skins are under `horror_server_rp/models/entity/horror_server/`
+and `horror_server_rp/textures/entity/horror_server/`. To regenerate them from the original
+photo, run `python3 scripts/generate_horror_server.py portrait.jpg` with Pillow installed
+and an upright, full-frame JPEG conversion of Kit’s IMG_3618.HEIC.
 
 ## Cat in the Hat: Deep Down Secrets
 
@@ -489,6 +518,7 @@ The download page hosts each published mod:
 - https://stuartleigh.github.io/kit-crafting/Kit-Crafting.mcaddon
 - https://stuartleigh.github.io/kit-crafting/Horror-Kids.mcaddon
 - https://stuartleigh.github.io/kit-crafting/Cat-in-the-Hat-Deep-Down-Secrets.mcaddon
+- https://stuartleigh.github.io/kit-crafting/Cat-In-the-Hat-Horror-Server.mcaddon
 
 Allow `https://stuartleigh.github.io` in Microsoft Family Safety. The page and
 all downloads use that hostname, with no external scripts, fonts, analytics,
@@ -515,8 +545,8 @@ make publish MOD=horror-kids
 
 `make publish` runs checks, requires a clean working tree on `main`, then pushes
 `main` and the selected mod's tag atomically. Kit Crafting uses `vX.Y.Z` tags;
-Horror Kids uses `horror-kids-vX.Y.Z` and Deep Down Secrets uses
-`deep-down-secrets-vX.Y.Z`. Each tag builds and deploys the complete page. Ordinary
+Horror Kids uses `horror-kids-vX.Y.Z`, Deep Down Secrets uses
+`deep-down-secrets-vX.Y.Z`, and Horror Server uses `horror-server-vX.Y.Z`. Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.
 
@@ -539,8 +569,7 @@ tools or GitHub account are needed on Windows.
 ## Hosting setup and verification
 
 GitHub Pages must use **GitHub Actions** as its source. The `github-pages`
-environment must allow deployment from both tag patterns: `v*` and
-`horror-kids-v*`. The repository's Actions tab shows checks and deployments.
+environment must allow deployment from the selected release tag. The repository's Actions tab shows checks and deployments.
 Deployment uses GitHub's temporary workflow credentials.
 
 `make site` builds a local preview in `_site/`. Validation checks JSON syntax,

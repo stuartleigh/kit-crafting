@@ -38,6 +38,8 @@ MODS = (
     Mod("horror-kids", "Horror Kids", "Horror-Kids", "horror_kids", "HorrorKids", "horror-kids-v"),
     Mod("deep-down-secrets", "Cat in the Hat: Deep Down Secrets", "Cat-in-the-Hat-Deep-Down-Secrets",
         "deep_down_secrets", "DeepDownSecrets", "deep-down-secrets-v"),
+    Mod("horror-server", "Cat In the Hat: Horror Server", "Cat-In-the-Hat-Horror-Server",
+        "horror_server", "HorrorServer", "horror-server-v"),
 )
 
 

@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "horror_server:thing_2",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/horror_server/thing_2"
+      },
+      "geometry": {
+        "default": "geometry.horror_server.thing_2"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#80b3c9",
+        "overlay_color": "#c95544"
+      },
+      "animations": {
+        "idle": "animation.horror_server.thing.idle",
+        "walk": "animation.horror_server.walk",
+        "follow_through": "animation.horror_server.hair.walk",
+        "melee": "controller.animation.horror_server.melee",
+        "attack": "animation.horror_server.thing_2.attack"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.breath = math.sin(query.life_time * 112.0);",
+          "variable.stride = math.sin(query.modified_distance_moved * 57.0);",
+          "variable.walk_weight = query.is_on_ground * math.clamp(query.modified_move_speed, 0.0, 1.0);"
+        ],
+        "animate": [
+          {
+            "idle": "1.0 - variable.walk_weight"
+          },
+          {
+            "walk": "variable.walk_weight"
+          },
+          {
+            "follow_through": "variable.walk_weight"
+          },
+          "melee"
+        ]
+      }
+    }
+  }
+}

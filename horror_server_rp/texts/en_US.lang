@@ -1,0 +1,6 @@
+entity.horror_server:cat_in_the_hat.name=Horror Server Cat in the Hat
+item.spawn_egg.entity.horror_server:cat_in_the_hat.name=Spawn Horror Server Cat in the Hat
+entity.horror_server:thing_1.name=Thing 1
+item.spawn_egg.entity.horror_server:thing_1.name=Spawn Thing 1
+entity.horror_server:thing_2.name=Thing 2
+item.spawn_egg.entity.horror_server:thing_2.name=Spawn Thing 2

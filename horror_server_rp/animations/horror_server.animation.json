@@ -1,0 +1,44 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.horror_server.cat.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "position": [0, "0.18 * variable.breath", 0] },
+        "head": { "rotation": ["1.8 * variable.breath", "3.0 * math.sin(query.life_time * 58.0)", "3.0 + 2.0 * variable.breath"] },
+        "left_arm": { "rotation": ["2.5 * variable.breath", 0, -1] },
+        "right_arm": { "rotation": ["-2.5 * variable.breath", 0, 1] },
+        "hat": { "rotation": [0, 0, "-1.5 * variable.breath"] }
+      }
+    },
+    "animation.horror_server.thing.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "rotation": [0, 0, "1.5 * variable.breath"] },
+        "head": { "rotation": ["2.5 * variable.breath", "4.0 * variable.breath", 0] },
+        "left_arm": { "rotation": ["-4.0 * variable.breath", 0, -2] },
+        "right_arm": { "rotation": ["4.0 * variable.breath", 0, 2] },
+        "hair": { "rotation": [0, 0, "-2.0 * variable.breath"] }
+      }
+    },
+    "animation.horror_server.walk": {
+      "loop": true,
+      "bones": {
+        "right_leg": { "rotation": ["32.0 * variable.stride", 0, 0] },
+        "left_leg": { "rotation": ["-32.0 * variable.stride", 0, 0] },
+        "right_arm": { "rotation": ["-24.0 * variable.stride", 0, 0] },
+        "left_arm": { "rotation": ["24.0 * variable.stride", 0, 0] },
+        "body": { "rotation": [6, "3.0 * variable.stride", "1.8 * variable.stride"] },
+        "head": { "rotation": ["-5.0 + 2.0 * math.abs(variable.stride)", "-3.0 * variable.stride", 0] }
+      }
+    },
+    "animation.horror_server.hat.walk": {
+      "loop": true,
+      "bones": { "hat": { "rotation": ["2.0 * math.abs(variable.stride)", 0, "-2.0 * variable.stride"] } }
+    },
+    "animation.horror_server.hair.walk": {
+      "loop": true,
+      "bones": { "hair": { "rotation": ["-4.0 * math.abs(variable.stride)", 0, "-4.0 * variable.stride"] } }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.horror_server.melee": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [{ "striking": "variable.attack_time > 0.0" }]
+        },
+        "striking": {
+          "animations": ["attack"],
+          "transitions": [{ "ready": "query.all_animations_finished && variable.attack_time <= 0.0" }]
+        }
+      }
+    }
+  }
+}

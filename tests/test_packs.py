@@ -61,7 +61,7 @@ class PackTests(unittest.TestCase):
         html = (site / "index.html").read_text()
         self.assertNotIn("{{", html)
         links = Links(html).downloads
-        self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets"})
+        self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets", "horror-server"})
         self.assertEqual(len(links), len(MODS))
         for mod, link in zip(MODS, links):
             metadata_path = "version.json" if mod.id == "kit-crafting" else f"{mod.id}-version.json"
@@ -72,6 +72,116 @@ class PackTests(unittest.TestCase):
             self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
             self.assertEqual(metadata["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
             self.assertEqual(catalog[mod.id], {"name": mod.name, **metadata})
+
+    def test_horror_server_spawn_eggs_resolve_to_textured_models(self):
+        mod = next(mod for mod in MODS if mod.id == "horror-server")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            names = rp.read("texts/en_US.lang").decode().splitlines()
+            for character in ("cat_in_the_hat", "thing_1", "thing_2"):
+                with self.subTest(character=character):
+                    ident = "horror_server:" + character
+                    entity = json.loads(bp.read(f"entities/horror_server/{character}.json"))["minecraft:entity"]
+                    self.assertEqual(entity["description"]["identifier"], ident)
+                    self.assertTrue(entity["description"]["is_spawnable"])
+                    self.assertTrue(entity["description"]["is_summonable"])
+                    client_path = f"entity/horror_server/{character}.entity.json"
+                    client = json.loads(rp.read(client_path))["minecraft:client_entity"]["description"]
+                    self.assertEqual(client["identifier"], ident)
+                    self.assertIn("spawn_egg", client)
+                    self.assertTrue(any(line.startswith(f"item.spawn_egg.entity.{ident}.name=Spawn ")
+                                        for line in names))
+                    geometry_path = f"models/entity/horror_server/{character}.geo.json"
+                    model, = json.loads(rp.read(geometry_path))["minecraft:geometry"]
+                    desc = model["description"]
+                    self.assertEqual(client["geometry"]["default"], desc["identifier"])
+                    skin = rp.read(client["textures"]["default"] + ".png")
+                    self.assertEqual(skin[:8], b"\x89PNG\r\n\x1a\n")
+                    width, height = desc["texture_width"], desc["texture_height"]
+                    self.assertEqual(int.from_bytes(skin[16:20], "big"), width)
+                    self.assertEqual(int.from_bytes(skin[20:24], "big"), height)
+                    for bone in model["bones"]:
+                        for cube in bone.get("cubes", []):
+                            for face in cube["uv"].values():
+                                x, y = face["uv"]
+                                w, h = face["uv_size"]
+                                self.assertTrue(0 <= x < x+w <= width and 0 <= y < y+h <= height)
+
+    def test_horror_server_natural_spawn_rules(self):
+        mod = next(mod for mod in MODS if mod.id == "horror-server")
+        with self.packed(mod, "bp") as bp:
+            for name in ("cat_in_the_hat", "thing_1", "thing_2"):
+                with self.subTest(name=name):
+                    rule = json.loads(bp.read(f"spawn_rules/horror_server_{name}.json"))["minecraft:spawn_rules"]
+                    mob = json.loads(bp.read(f"entities/horror_server/{name}.json"))["minecraft:entity"]
+                    self.assertEqual(rule["description"]["identifier"], mob["description"]["identifier"])
+                    self.assertEqual(rule["description"]["population_control"], "monster")
+                    condition, = rule["conditions"]
+                    self.assertIn("minecraft:spawns_on_surface", condition)
+                    self.assertIn("minecraft:spawns_underground", condition)
+                    self.assertEqual(condition["minecraft:brightness_filter"]["max"], 7)
+                    self.assertEqual(condition["minecraft:difficulty_filter"], {"min": "easy", "max": "hard"})
+                    self.assertEqual(condition["minecraft:herd"], {"min_size": 1, "max_size": 1})
+                    event = mob["events"][condition["minecraft:spawn_event"]["event"]]
+                    natural, = event["add"]["component_groups"]
+                    manual, = mob["events"]["minecraft:entity_spawned"]["add"]["component_groups"]
+                    self.assertIn(manual, event["remove"]["component_groups"])
+                    self.assertIn("minecraft:despawn", mob["component_groups"][natural])
+                    self.assertIn("minecraft:persistent", mob["component_groups"][manual])
+                    self.assertNotIn("minecraft:persistent", mob["components"])
+
+    def test_horror_server_pursuit_and_animation_bindings(self):
+        mod = next(mod for mod in MODS if mod.id == "horror-server")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            clips = json.loads(rp.read("animations/horror_server.animation.json"))["animations"]
+            attacks = json.loads(rp.read("animations/horror_server_attacks.animation.json"))["animations"]
+            controllers = json.loads(rp.read("animation_controllers/horror_server_melee.controller.json"))["animation_controllers"]
+            for name in ("cat_in_the_hat", "thing_1", "thing_2"):
+                with self.subTest(name=name):
+                    mob = json.loads(bp.read(f"entities/horror_server/{name}.json"))["minecraft:entity"]
+                    components = mob["components"]
+                    target, = (key for key in components if key.startswith("minecraft:behavior.") and "target" in key)
+                    self.assertEqual(target, "minecraft:behavior.nearest_attackable_target")
+                    players, = components[target]["entity_types"]
+                    self.assertIn({"test": "is_family", "subject": "other", "value": "player"},
+                                  players["filters"]["all_of"])
+                    melee = components["minecraft:behavior.melee_attack"]
+                    self.assertLess(melee["priority"], components["minecraft:behavior.random_stroll"]["priority"])
+                    self.assertTrue(melee["track_target"])
+                    self.assertEqual(components["minecraft:attack"]["damage"], 1)
+                    self.assertIn("minecraft:navigation.walk", components)
+                    self.assertGreater(components["minecraft:movement"]["value"], 0)
+
+                    client_path = f"entity/horror_server/{name}.entity.json"
+                    client = json.loads(rp.read(client_path))["minecraft:client_entity"]["description"]
+                    model_path = f"models/entity/horror_server/{name}.geo.json"
+                    model, = json.loads(rp.read(model_path))["minecraft:geometry"]
+                    bones = {bone["name"] for bone in model["bones"]}
+                    layers = client["scripts"]["animate"]
+                    self.assertIn("melee", layers)
+                    active = {alias for entry in layers if isinstance(entry, dict) for alias in entry}
+                    self.assertTrue({"idle", "walk"} <= active)
+                    for alias in active:
+                        clip = clips[client["animations"][alias]]
+                        self.assertTrue(clip["loop"])
+                        self.assertTrue(set(clip["bones"]) <= bones)
+                    walk = clips[client["animations"]["walk"]]["bones"]
+                    self.assertTrue({"left_leg", "right_leg", "left_arm", "right_arm"} <= walk.keys())
+
+                    controller = controllers[client["animations"]["melee"]]
+                    states = controller["states"]
+                    self.assertEqual(controller["initial_state"], "ready")
+                    self.assertEqual(states["ready"]["transitions"], [{"striking": "variable.attack_time > 0.0"}])
+                    self.assertIn("query.all_animations_finished", states["striking"]["transitions"][0]["ready"])
+                    alias, = states["striking"]["animations"]
+                    attack = attacks[client["animations"][alias]]
+                    self.assertFalse(attack.get("loop", False))
+                    self.assertLess(attack["animation_length"], melee["cooldown_time"])
+                    self.assertTrue(attack["bones"].keys() <= bones)
+                    for channel in attack["bones"].values():
+                        poses = channel["rotation"]
+                        self.assertEqual(poses["0.0"], [0, 0, 0])
+                        self.assertTrue(any(any(rotation) for rotation in poses.values()))
+                        self.assertEqual(poses[str(attack["animation_length"])], [0, 0, 0])
 
     def test_mobs_only_ship_in_horror_kids_and_crafting_only_in_kit(self):
         kit, horror = MODS[:2]

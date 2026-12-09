@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cat In the Hat: Horror Server",
+    "description": "Kit\u2019s hand-drawn Cat, Thing 1 and Thing 2.",
+    "uuid": "63c0e4af-bb8f-4a64-8c61-52cdd96265a5",
+    "version": [
+      0,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3ae16370-1bcc-441e-98e0-261928da1741",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0adac758-77d8-4f29-863e-09cbe6b460a7",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    }
+  ]
+}

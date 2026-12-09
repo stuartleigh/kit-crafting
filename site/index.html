@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Download Kit Crafting, Horror Kids and Cat in the Hat: Deep Down Secrets for Minecraft Education. Crafting recipes, blocks, giant bosses and The Light Saver.">
+<meta name="description" content="Download Kit’s Minecraft Education add-ons, including Cat In the Hat: Horror Server, Deep Down Secrets, Horror Kids and Kit Crafting.">
 <title>Kit's Minecraft Mods — Downloads</title>
 <style>
   :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #14231c; color: #edf4ed; }
@@ -19,6 +19,7 @@
   .mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .mod { --accent: #b5ef83; display: flex; flex-direction: column; padding: 28px; border: 1px solid #516357; border-radius: 16px; background: #1b2d23; }
   .horror { --accent: #e2bbff; background: #292333; border-color: #665274; }
+  .mod img { display: block; width: 100%; height: auto; border-radius: 8px; }
   .mod h2 { color: var(--accent); }
   .version { margin: 0; font-size: .9rem; }
   .download { display: block; align-self: flex-start; background: var(--accent); color: #14231c; padding: 14px 20px; border-radius: 8px; font-weight: 700; text-decoration: none; margin: 16px 0; }
@@ -38,7 +39,7 @@
   <header>
     <p class="eyebrow">Minecraft Education · Kit's mods</p>
     <h1>Craft something.<br>Meet something scary.</h1>
-    <p>Choose a Minecraft Education add-on below, or jump to <a href="#cat-title">Cat in the Hat: Deep Down Secrets</a>.</p>
+    <p>Choose a Minecraft Education add-on below, or jump to <a href="#server-title">Horror Server</a> or <a href="#cat-title">Deep Down Secrets</a>.</p>
   </header>
   <div class="mods">
     <section class="mod" aria-labelledby="crafting-title">
@@ -87,6 +88,16 @@
         <p>Find <strong>Spawn Cat in the Hat</strong> in Creative, or use <code>/summon deep_down_secrets:cat_in_the_hat</code> to meet him. By day he points when you come within six blocks and fights back if you hurt him. At night he chases visible Survival or Adventure players within 16 blocks. He has <strong>30 hearts</strong> and deals <strong>half a heart</strong> of base damage per hit. At sunrise he lets players go. With mob loot enabled, he drops 1–3 black wool and 1–3 white wool on death. Listen for his private chat lines when he points or starts a chase.</p>
       </div>
       <a class="download" href="Cat-in-the-Hat-Deep-Down-Secrets.mcaddon?v={{DEEP_DOWN_SECRETS_VERSION}}" download="Cat-in-the-Hat-Deep-Down-Secrets.mcaddon">Download Deep Down Secrets</a>
+    </section>
+    <section class="mod horror" aria-labelledby="server-title">
+      <p class="version">Version {{HORROR_SERVER_VERSION}} · Characters</p>
+      <h2 id="server-title">Cat In the Hat: Horror Server</h2>
+      <div class="details">
+        <img src="horror-server-lineup.jpg" width="900" height="530" loading="lazy" alt="Kit’s red-eyed Cat with Thing 1 and Thing 2 in their numbered suits">
+        <p>Look for the Cat, Thing 1 and Thing 2 on dark Overworld nights or in unlit caves. They spawn individually on Easy, Normal or Hard, and the Cat is rarer than either Thing. All three also have Creative spawn eggs.</p>
+        <p>They wander with animated strides and chase Survival or Adventure players day and night. The Cat swipes, Thing 1 jabs and Thing 2 shoves. Each hit deals half a heart of base damage.</p>
+      </div>
+      <a class="download" href="Cat-In-the-Hat-Horror-Server.mcaddon?v={{HORROR_SERVER_VERSION}}" download="Cat-In-the-Hat-Horror-Server.mcaddon">Download Horror Server</a>
     </section>
   </div>
   <section class="install" aria-labelledby="install-title">

@@ -1,7 +1,7 @@
 name: Publish mods
 on:
   push:
-    tags: ['v*', 'horror-kids-v*', 'deep-down-secrets-v*']
+    tags: ['v*', 'horror-kids-v*', 'deep-down-secrets-v*', 'horror-server-v*']
 permissions:
   contents: read
 concurrency:
@@ -15,6 +15,7 @@ jobs:
       - name: Check release version
         run: |
           case "$GITHUB_REF_NAME" in
+            horror-server-v*) mod=horror-server ;;
             deep-down-secrets-v*) mod=deep-down-secrets ;;
             horror-kids-v*) mod=horror-kids ;;
             v*) mod=kit-crafting ;;
