@@ -147,8 +147,15 @@ class PackTests(unittest.TestCase):
                     melee = components["minecraft:behavior.melee_attack"]
                     self.assertLess(melee["priority"], components["minecraft:behavior.random_stroll"]["priority"])
                     self.assertTrue(melee["track_target"])
-                    self.assertEqual(components["minecraft:attack"]["damage"], 1)
-                    self.assertIn("minecraft:navigation.walk", components)
+                    self.assertEqual(components["minecraft:attack"]["damage"], 2 if name == "thing_2" else 1)
+                    walk_nav = components["minecraft:navigation.walk"]
+                    self.assertTrue(walk_nav["can_open_doors"])
+                    self.assertTrue(walk_nav["can_pass_doors"])
+                    self.assertIn("minecraft:annotation.open_door", components)
+                    box = components["minecraft:collision_box"]
+                    # Allow for the open door panel along the edge of the block.
+                    self.assertLessEqual(box["width"], 1 - 2 * (3 / 16))
+                    self.assertLess(box["height"], 2)
                     self.assertGreater(components["minecraft:movement"]["value"], 0)
 
                     client_path = f"entity/horror_server/{name}.entity.json"

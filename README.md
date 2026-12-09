@@ -36,8 +36,9 @@ The Cat tilts his head while idle and walks with a long stride.
 The Things sway in place and take quicker steps that bounce their hair.
 All three wander until they spot a Survival or Adventure player within 32 blocks
 on Easy, Normal or Hard. They pursue day and night, with a 40-block follow range
-and up to 20 seconds of pursuit after losing sight. Each deals 1 base damage
-(half a heart) per hit, with 1.5 seconds between swings. They target players only.
+and up to 20 seconds of pursuit after losing sight. All three open wooden doors along their route.
+The Cat and Thing 1 deal half a heart of base damage per hit. Thing 2 deals one
+full heart. All three target players only, with 1.5 seconds between swings.
 Version 0.3.0 adds a sweeping right-paw swipe for the Cat, a quick left jab for
 Thing 1 and a two-handed shove for Thing 2.
 
