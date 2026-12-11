@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:pj_pug_a_pillar",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/pj_pug_a_pillar" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.pj_pug_a_pillar" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#8675CE", "overlay_color": "#EF97C1" },
+      "animations": {
+        "watch": "animation.poppy_playtime_kit.pj.watch",
+        "crawl": "animation.poppy_playtime_kit.pj.crawl"
+      },
+      "scripts": {
+        "pre_animation": ["variable.stride_phase = query.modified_distance_moved * 200;"],
+        "animate": ["watch", { "crawl": "math.clamp(query.modified_move_speed, 0, 1)" }]
+      }
+    }
+  }
+}

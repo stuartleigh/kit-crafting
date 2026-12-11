@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:catnap_hallucination",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/catnap_hallucination"
+      },
+      "geometry": {
+        "default": "geometry.poppy_playtime_kit.catnap_hallucination"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#777773",
+        "overlay_color": "#202123"
+      },
+      "animations": {
+        "idle": "animation.poppy_playtime_kit.catnap_hallucination.idle",
+        "walk": "animation.poppy_playtime_kit.catnap_hallucination.walk"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = math.sin(query.modified_distance_moved * 115.0);"
+        ],
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.modified_move_speed, 0, 1)"
+          }
+        ]
+      }
+    }
+  }
+}

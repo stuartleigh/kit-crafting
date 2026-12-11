@@ -61,7 +61,8 @@ class PackTests(unittest.TestCase):
         html = (site / "index.html").read_text()
         self.assertNotIn("{{", html)
         links = Links(html).downloads
-        self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets", "horror-server"})
+        self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
+                                        "horror-server", "poppy-playtime-kit-version"})
         self.assertEqual(len(links), len(MODS))
         for mod, link in zip(MODS, links):
             metadata_path = "version.json" if mod.id == "kit-crafting" else f"{mod.id}-version.json"

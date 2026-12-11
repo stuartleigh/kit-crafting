@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Poppy Playtime Kit Version",
+    "description": "PJ Pug-a-Pillar, CatNap and CatNap Hallucination.",
+    "uuid": "4c96df52-423d-4aad-97e0-9eefa62d58ef",
+    "version": [
+      0,
+      2,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "df6efbf1-ff0b-4ab5-b5ac-fce3f42ec44d",
+      "version": [
+        0,
+        2,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b799e0ea-858a-4510-a17a-c22125fd3ace",
+      "version": [
+        0,
+        2,
+        1
+      ]
+    }
+  ]
+}

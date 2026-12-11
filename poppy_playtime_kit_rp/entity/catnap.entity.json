@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:catnap",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/catnap"
+      },
+      "geometry": {
+        "default": "geometry.poppy_playtime_kit.catnap"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#9855C5",
+        "overlay_color": "#FFC755"
+      },
+      "animations": {
+        "idle": "animation.poppy_playtime_kit.catnap.idle",
+        "walk": "animation.poppy_playtime_kit.catnap.walk"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = math.sin(query.modified_distance_moved * 115.0);"
+        ],
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.modified_move_speed, 0, 1)"
+          }
+        ]
+      },
+      "particle_effects": {
+        "red_breath": "poppy_playtime_kit:catnap_breath"
+      }
+    }
+  }
+}

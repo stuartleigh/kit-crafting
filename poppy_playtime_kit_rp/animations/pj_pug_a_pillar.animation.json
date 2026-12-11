@@ -1,0 +1,169 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.poppy_playtime_kit.pj.watch": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "math.clamp(query.target_x_rotation, -12, 12)",
+            "math.clamp(query.target_y_rotation, -25, 25)",
+            "2 * math.sin(query.life_time * 70)"
+          ]
+        }
+      }
+    },
+    "animation.poppy_playtime_kit.pj.crawl": {
+      "loop": true,
+      "bones": {
+        "segment_1": {
+          "position": [
+            "0.65 * math.sin(variable.stride_phase - 0)",
+            "0.4 * math.sin(variable.stride_phase - 0)",
+            0
+          ]
+        },
+        "left_leg_1": {
+          "rotation": [
+            "27 * math.sin(variable.stride_phase - 0)",
+            0,
+            0
+          ]
+        },
+        "right_leg_1": {
+          "rotation": [
+            "-27 * math.sin(variable.stride_phase - 0)",
+            0,
+            0
+          ]
+        },
+        "segment_2": {
+          "position": [
+            "0.65 * math.sin(variable.stride_phase - 45)",
+            "0.4 * math.sin(variable.stride_phase - 45)",
+            0
+          ]
+        },
+        "left_leg_2": {
+          "rotation": [
+            "27 * math.sin(variable.stride_phase - 45)",
+            0,
+            0
+          ]
+        },
+        "right_leg_2": {
+          "rotation": [
+            "-27 * math.sin(variable.stride_phase - 45)",
+            0,
+            0
+          ]
+        },
+        "segment_3": {
+          "position": [
+            "0.65 * math.sin(variable.stride_phase - 90)",
+            "0.4 * math.sin(variable.stride_phase - 90)",
+            0
+          ]
+        },
+        "left_leg_3": {
+          "rotation": [
+            "27 * math.sin(variable.stride_phase - 90)",
+            0,
+            0
+          ]
+        },
+        "right_leg_3": {
+          "rotation": [
+            "-27 * math.sin(variable.stride_phase - 90)",
+            0,
+            0
+          ]
+        },
+        "segment_4": {
+          "position": [
+            "0.65 * math.sin(variable.stride_phase - 135)",
+            "0.4 * math.sin(variable.stride_phase - 135)",
+            0
+          ]
+        },
+        "left_leg_4": {
+          "rotation": [
+            "27 * math.sin(variable.stride_phase - 135)",
+            0,
+            0
+          ]
+        },
+        "right_leg_4": {
+          "rotation": [
+            "-27 * math.sin(variable.stride_phase - 135)",
+            0,
+            0
+          ]
+        },
+        "segment_5": {
+          "position": [
+            "0.65 * math.sin(variable.stride_phase - 180)",
+            "0.4 * math.sin(variable.stride_phase - 180)",
+            0
+          ]
+        },
+        "left_leg_5": {
+          "rotation": [
+            "27 * math.sin(variable.stride_phase - 180)",
+            0,
+            0
+          ]
+        },
+        "right_leg_5": {
+          "rotation": [
+            "-27 * math.sin(variable.stride_phase - 180)",
+            0,
+            0
+          ]
+        },
+        "segment_6": {
+          "position": [
+            "0.65 * math.sin(variable.stride_phase - 225)",
+            "0.4 * math.sin(variable.stride_phase - 225)",
+            0
+          ]
+        },
+        "left_leg_6": {
+          "rotation": [
+            "27 * math.sin(variable.stride_phase - 225)",
+            0,
+            0
+          ]
+        },
+        "right_leg_6": {
+          "rotation": [
+            "-27 * math.sin(variable.stride_phase - 225)",
+            0,
+            0
+          ]
+        },
+        "segment_7": {
+          "position": [
+            "0.65 * math.sin(variable.stride_phase - 270)",
+            "0.4 * math.sin(variable.stride_phase - 270)",
+            0
+          ]
+        },
+        "left_leg_7": {
+          "rotation": [
+            "27 * math.sin(variable.stride_phase - 270)",
+            0,
+            0
+          ]
+        },
+        "right_leg_7": {
+          "rotation": [
+            "-27 * math.sin(variable.stride_phase - 270)",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Minecraft Education behavior packs for version 26.32.
 
-Four independent add-ons, each with its own behavior pack, resource pack and version:
+Each add-on has its own behavior pack, resource pack and version.
 
 | Mod | Contents | Source directories |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Four independent add-ons, each with its own behavior pack, resource pack and ver
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
+| Poppy Playtime Kit Version | PJ Pug-a-Pillar, CatNap and CatNap Hallucination | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -18,6 +19,25 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Poppy Playtime Kit Version
+
+Use the **Spawn PJ Pug-a-Pillar** egg in Creative, or summon him with
+`/summon poppy_playtime_kit:pj_pug_a_pillar` with cheats enabled.
+To play Statues, set up a dark room with switchable redstone lamps and try
+crossing it in Survival or Adventure on Easy or higher. PJ watches for visible
+players moving in bright light within 24 blocks. Freeze or move through the
+dark to break pursuit. His bite deals 4 base damage.
+
+**CatNap** pads around on four paws, swishes his tail and exhales red mist.
+His bite inflicts Slowness for three seconds. **CatNap Hallucination** has
+ash-grey fur, exposed ribs and a black mouth that tapers almost to his paws.
+He chases faster and his bite inflicts Darkness for three seconds.
+
+Use their **Spawn CatNap** and **Spawn CatNap Hallucination** eggs in Creative,
+or use `/summon poppy_playtime_kit:catnap` and
+`/summon poppy_playtime_kit:catnap_hallucination` with cheats enabled.
+Try each chase in Survival or Adventure on Easy or higher.
 
 ## Cat In the Hat: Horror Server
 
@@ -547,7 +567,8 @@ make publish MOD=horror-kids
 `make publish` runs checks, requires a clean working tree on `main`, then pushes
 `main` and the selected mod's tag atomically. Kit Crafting uses `vX.Y.Z` tags;
 Horror Kids uses `horror-kids-vX.Y.Z`, Deep Down Secrets uses
-`deep-down-secrets-vX.Y.Z`, and Horror Server uses `horror-server-vX.Y.Z`. Each tag builds and deploys the complete page. Ordinary
+`deep-down-secrets-vX.Y.Z`, Horror Server uses `horror-server-vX.Y.Z`, and Poppy Playtime Kit Version uses
+`poppy-playtime-kit-version-vX.Y.Z`. Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.
 

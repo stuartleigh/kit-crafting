@@ -40,6 +40,8 @@ MODS = (
         "deep_down_secrets", "DeepDownSecrets", "deep-down-secrets-v"),
     Mod("horror-server", "Cat In the Hat: Horror Server", "Cat-In-the-Hat-Horror-Server",
         "horror_server", "HorrorServer", "horror-server-v"),
+    Mod("poppy-playtime-kit-version", "Poppy Playtime Kit Version", "Poppy-Playtime-Kit-Version",
+        "poppy_playtime_kit", "PoppyPlaytimeKitVersion", "poppy-playtime-kit-version-v"),
 )
 
 
