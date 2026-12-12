@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:huggy_wuggy",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/huggy_wuggy" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.kissy_missy" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#366ECC", "overlay_color": "#FFD457" },
+      "animations": {
+        "idle": "animation.poppy_playtime_kit.kissy_missy.idle",
+        "walk": "animation.poppy_playtime_kit.kissy_missy.walk",
+        "grab": "animation.poppy_playtime_kit.huggy_wuggy.grab",
+        "melee": "controller.animation.poppy_playtime_kit.huggy_wuggy.melee"
+      },
+      "scripts": {
+        "scale": "1.125",
+        "pre_animation": ["variable.stride = math.sin(query.modified_distance_moved * 100);"],
+        "animate": ["idle", { "walk": "query.is_on_ground * (1 - query.is_delayed_attacking) * math.clamp(query.modified_move_speed, 0, 1)" }, "melee"]
+      }
+    }
+  }
+}

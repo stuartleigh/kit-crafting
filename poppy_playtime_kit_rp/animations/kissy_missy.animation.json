@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.poppy_playtime_kit.kissy_missy.idle": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": ["math.clamp(query.target_x_rotation,-14,14)", "math.clamp(query.target_y_rotation,-24,24)", "2 * math.sin(query.life_time * 50)"] },
+        "left_arm": { "rotation": [0,0,"-4 + math.sin(query.life_time * 60)"] },
+        "right_arm": { "rotation": [0,0,"4 - math.sin(query.life_time * 60)"] }
+      }
+    },
+    "animation.poppy_playtime_kit.kissy_missy.walk": {
+      "loop": true,
+      "bones": {
+        "left_leg": { "rotation": ["24 * variable.stride",0,0] },
+        "right_leg": { "rotation": ["-24 * variable.stride",0,0] },
+        "left_arm": { "rotation": ["-20 * variable.stride",0,0] },
+        "right_arm": { "rotation": ["20 * variable.stride",0,0] },
+        "left_forearm": { "rotation": ["-10 * math.max(0, variable.stride)",0,0] },
+        "right_forearm": { "rotation": ["-10 * math.max(0, -variable.stride)",0,0] }
+      }
+    }
+  }
+}

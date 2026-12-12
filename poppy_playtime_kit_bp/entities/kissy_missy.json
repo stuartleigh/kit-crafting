@@ -1,0 +1,25 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:kissy_missy",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["poppy_playtime_kit", "mob"] },
+      "minecraft:persistent": {},
+      "minecraft:physics": {},
+      "minecraft:nameable": {},
+      "minecraft:health": { "value": 32, "max": 32 },
+      "minecraft:collision_box": { "width": 0.85, "height": 3.0 },
+      "minecraft:movement": { "value": 0.19 },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:behavior.look_at_player": { "priority": 3, "look_distance": 8 },
+      "minecraft:behavior.random_stroll": { "priority": 4, "interval": 70 }
+    }
+  }
+}

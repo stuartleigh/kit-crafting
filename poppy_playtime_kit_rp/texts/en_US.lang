@@ -11,3 +11,7 @@ item.spawn_egg.entity.poppy_playtime_kit:monster_doey.name=Spawn Monster Doey
 action.interact.poppy_playtime_kit.hat_trick=Show hat trick
 entity.poppy_playtime_kit:prototype.name=The Prototype
 item.spawn_egg.entity.poppy_playtime_kit:prototype.name=Spawn The Prototype
+entity.poppy_playtime_kit:kissy_missy.name=Kissy Missy
+item.spawn_egg.entity.poppy_playtime_kit:kissy_missy.name=Spawn Kissy Missy
+entity.poppy_playtime_kit:huggy_wuggy.name=Huggy Wuggy
+item.spawn_egg.entity.poppy_playtime_kit:huggy_wuggy.name=Spawn Huggy Wuggy

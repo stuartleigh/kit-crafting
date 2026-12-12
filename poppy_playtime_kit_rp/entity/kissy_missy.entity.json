@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:kissy_missy",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/kissy_missy" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.kissy_missy" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#EE78B1", "overlay_color": "#FFD457" },
+      "animations": {
+        "idle": "animation.poppy_playtime_kit.kissy_missy.idle",
+        "walk": "animation.poppy_playtime_kit.kissy_missy.walk"
+      },
+      "scripts": {
+        "pre_animation": ["variable.stride = math.sin(query.modified_distance_moved * 100);"],
+        "animate": ["idle", { "walk": "query.is_on_ground * math.clamp(query.modified_move_speed, 0, 1)" }]
+      }
+    }
+  }
+}
