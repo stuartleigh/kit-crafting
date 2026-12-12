@@ -63,14 +63,14 @@
         ]
       },
       "minecraft:attack": {
-        "damage": 3,
+        "damage": 1,
         "effect_name": "slowness",
         "effect_duration": 3
       },
       "minecraft:behavior.melee_attack": {
         "priority": 2,
         "track_target": true,
-        "cooldown_time": 1.5
+        "cooldown_time": 0.75
       },
       "minecraft:behavior.random_stroll": {
         "priority": 4,

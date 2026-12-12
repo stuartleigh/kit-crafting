@@ -30,9 +30,12 @@ players moving in bright light within 24 blocks. Freeze or move through the
 dark to break pursuit. His bite deals 4 base damage.
 
 **CatNap** pads around on four paws, swishes his tail and exhales red mist.
-His bite inflicts Slowness for three seconds. **CatNap Hallucination** has
+He nibbles for 1 base damage per hit, snapping his jaw twice and giving the
+player Slowness for three seconds. **CatNap Hallucination** has
 ash-grey fur, exposed ribs and a black mouth that tapers almost to his paws.
-He chases faster and his bite inflicts Darkness for three seconds.
+He chases faster. When his bite lands, his mouth stretches around you, his
+ribs swell for a gulp, and he spits you forward. The bite inflicts Darkness
+for three seconds.
 
 Use their **Spawn CatNap** and **Spawn CatNap Hallucination** eggs in Creative,
 or use `/summon poppy_playtime_kit:catnap` and

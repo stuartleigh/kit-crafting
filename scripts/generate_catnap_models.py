@@ -77,10 +77,12 @@ def build_model(name, nightmare):
         torso.append(cube(-4, hip - 3, -1, 8, 8, 11, "fur"))
 
     bones = [{"name": "body", "pivot": [0, shoulder, 0], "cubes": torso}]
-    head = [cube(-6, head_y, -13, 12, 9, 8, "fur"),
+    chin_height = 0 if nightmare else 3
+    head = [cube(-6, head_y + chin_height, -13, 12, 9 - chin_height, 8, "fur"),
             cube(-5, head_y + 9, -12, 10, 1, 6, "fur")]
     if not nightmare:
-        head.extend([cube(-5, head_y + 1.2, -13.5, 10, 3, 1, "mouth"),
+        head.extend([cube(-5, head_y + 3, -13.5, 10, 1.2, 1, "mouth"),
+                     cube(-4.8, head_y + 2.7, -12.9, 9.6, 0.3, 7, "mouth"),
                      cube(-1, head_y + 4.2, -14.5, 2, 1.2, 1.5, "shadow")])
     for side, sign in (("left", 1), ("right", -1)):
         def face(x, y, z, w, h, d, color):
@@ -107,6 +109,12 @@ def build_model(name, nightmare):
                   "cubes": head, "locators": {"breath": [0, head_y+2, -15]}})
     if nightmare:
         bones.append(hanging_jaw(head_y))
+    else:
+        bones.append({"name": "jaw", "parent": "head", "pivot": [0, head_y + 3, -6],
+                      "cubes": [cube(-6, head_y, -13, 12, 2.6, 8, "fur"),
+                                cube(-5, head_y + 1.2, -13.5, 10, 1.5, 7, "mouth"),
+                                cube(-4, head_y + 2.7, -13.2, 1, 0.8, 1, "eyes"),
+                                cube(3, head_y + 2.7, -13.2, 1, 0.8, 1, "eyes")]})
 
     # The pendant's stepped silhouette has an open notch on its right side.
     bones.append({"name": "moon", "parent": "body", "pivot": [0, shoulder, -7.5], "cubes": [
