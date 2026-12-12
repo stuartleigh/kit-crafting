@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:prototype",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/prototype"
+      },
+      "geometry": {
+        "default": "geometry.poppy_playtime_kit.prototype"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#41474D",
+        "overlay_color": "#D6B461"
+      },
+      "animations": {
+        "idle": "animation.poppy_playtime_kit.prototype.idle",
+        "walk": "animation.poppy_playtime_kit.prototype.walk",
+        "swipe": "animation.poppy_playtime_kit.prototype.swipe",
+        "melee": "controller.animation.poppy_playtime_kit.prototype.melee"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.phase = query.modified_distance_moved * 112;"
+        ],
+        "animate": [
+          "idle",
+          {
+            "walk": "query.is_on_ground * math.clamp(query.modified_move_speed,0,1)"
+          },
+          "melee"
+        ]
+      }
+    }
+  }
+}

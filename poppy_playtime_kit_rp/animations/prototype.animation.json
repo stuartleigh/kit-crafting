@@ -1,0 +1,232 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.poppy_playtime_kit.prototype.idle": {
+      "loop": true,
+      "bones": {
+        "mask": {
+          "rotation": [
+            "2 * math.sin(query.life_time * 75)",
+            "math.clamp(query.target_y_rotation,-22,22)",
+            "11 + 4 * math.sin(query.life_time * 62)"
+          ]
+        },
+        "puppet": {
+          "rotation": [
+            0,
+            "3 * math.sin(query.life_time * 45)",
+            -3
+          ]
+        },
+        "left_claw": {
+          "rotation": [
+            0,
+            "7 * math.sin(query.life_time * 105)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.poppy_playtime_kit.prototype.walk": {
+      "loop": true,
+      "bones": {
+        "left_leg_1": {
+          "rotation": [
+            0,
+            "12 * math.sin(variable.phase + 0)",
+            "-7 * math.max(0, math.sin(variable.phase + 0))"
+          ]
+        },
+        "left_leg_1_shin": {
+          "rotation": [
+            0,
+            0,
+            "6 * math.max(0, math.sin(variable.phase + 0))"
+          ]
+        },
+        "left_leg_2": {
+          "rotation": [
+            0,
+            "12 * math.sin(variable.phase + 180)",
+            "-7 * math.max(0, math.sin(variable.phase + 180))"
+          ]
+        },
+        "left_leg_2_shin": {
+          "rotation": [
+            0,
+            0,
+            "6 * math.max(0, math.sin(variable.phase + 180))"
+          ]
+        },
+        "left_leg_3": {
+          "rotation": [
+            0,
+            "12 * math.sin(variable.phase + 0)",
+            "-7 * math.max(0, math.sin(variable.phase + 0))"
+          ]
+        },
+        "left_leg_3_shin": {
+          "rotation": [
+            0,
+            0,
+            "6 * math.max(0, math.sin(variable.phase + 0))"
+          ]
+        },
+        "left_leg_4": {
+          "rotation": [
+            0,
+            "12 * math.sin(variable.phase + 180)",
+            "-7 * math.max(0, math.sin(variable.phase + 180))"
+          ]
+        },
+        "left_leg_4_shin": {
+          "rotation": [
+            0,
+            0,
+            "6 * math.max(0, math.sin(variable.phase + 180))"
+          ]
+        },
+        "right_leg_1": {
+          "rotation": [
+            0,
+            "-12 * math.sin(variable.phase + 180)",
+            "7 * math.max(0, math.sin(variable.phase + 180))"
+          ]
+        },
+        "right_leg_1_shin": {
+          "rotation": [
+            0,
+            0,
+            "-6 * math.max(0, math.sin(variable.phase + 180))"
+          ]
+        },
+        "right_leg_2": {
+          "rotation": [
+            0,
+            "-12 * math.sin(variable.phase + 0)",
+            "7 * math.max(0, math.sin(variable.phase + 0))"
+          ]
+        },
+        "right_leg_2_shin": {
+          "rotation": [
+            0,
+            0,
+            "-6 * math.max(0, math.sin(variable.phase + 0))"
+          ]
+        },
+        "right_leg_3": {
+          "rotation": [
+            0,
+            "-12 * math.sin(variable.phase + 180)",
+            "7 * math.max(0, math.sin(variable.phase + 180))"
+          ]
+        },
+        "right_leg_3_shin": {
+          "rotation": [
+            0,
+            0,
+            "-6 * math.max(0, math.sin(variable.phase + 180))"
+          ]
+        },
+        "right_leg_4": {
+          "rotation": [
+            0,
+            "-12 * math.sin(variable.phase + 0)",
+            "7 * math.max(0, math.sin(variable.phase + 0))"
+          ]
+        },
+        "right_leg_4_shin": {
+          "rotation": [
+            0,
+            0,
+            "-6 * math.max(0, math.sin(variable.phase + 0))"
+          ]
+        },
+        "kissy_arm": {
+          "rotation": [
+            "9 * math.sin(variable.phase)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.poppy_playtime_kit.prototype.swipe": {
+      "animation_length": 0.65,
+      "bones": {
+        "puppet": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -3,
+              12,
+              3
+            ],
+            "0.32": [
+              8,
+              -16,
+              -4
+            ],
+            "0.65": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "left_sleeve": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              0,
+              -15,
+              -12
+            ],
+            "0.32": [
+              5,
+              55,
+              12
+            ],
+            "0.65": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "left_forearm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              0,
+              -18,
+              0
+            ],
+            "0.32": [
+              0,
+              28,
+              -8
+            ],
+            "0.65": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

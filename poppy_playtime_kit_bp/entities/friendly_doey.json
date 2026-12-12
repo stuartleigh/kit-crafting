@@ -1,0 +1,153 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:friendly_doey",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "poppy_playtime_kit:doing_trick": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "poppy_playtime_kit",
+          "mob"
+        ]
+      },
+      "minecraft:persistent": {},
+      "minecraft:physics": {},
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:collision_box": {
+        "width": 0.9,
+        "height": 1.95
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "action.interact.poppy_playtime_kit.hat_trick",
+            "on_interact": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "poppy_playtime_kit:doing_trick",
+                "value": false
+              },
+              "event": "poppy_playtime_kit:start_trick",
+              "target": "self"
+            },
+            "cooldown": 3.8
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "poppy_playtime_kit:rest": {
+        "minecraft:movement": {
+          "value": 0.18
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 4,
+          "interval": 100
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 3,
+          "look_distance": 8
+        }
+      },
+      "poppy_playtime_kit:flattening": {
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:timer": {
+          "looping": false,
+          "time": 1.65,
+          "time_down_event": {
+            "event": "poppy_playtime_kit:slide",
+            "target": "self"
+          }
+        }
+      },
+      "poppy_playtime_kit:rising": {
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:timer": {
+          "looping": false,
+          "time": 1.85,
+          "time_down_event": {
+            "event": "poppy_playtime_kit:finish_trick",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "poppy_playtime_kit:rest"
+          ]
+        }
+      },
+      "poppy_playtime_kit:start_trick": {
+        "remove": {
+          "component_groups": [
+            "poppy_playtime_kit:rest"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "poppy_playtime_kit:flattening"
+          ]
+        },
+        "set_property": {
+          "poppy_playtime_kit:doing_trick": true
+        }
+      },
+      "poppy_playtime_kit:slide": {
+        "remove": {
+          "component_groups": [
+            "poppy_playtime_kit:flattening"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "poppy_playtime_kit:rising"
+          ]
+        }
+      },
+      "poppy_playtime_kit:finish_trick": {
+        "remove": {
+          "component_groups": [
+            "poppy_playtime_kit:rising"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "poppy_playtime_kit:rest"
+          ]
+        },
+        "set_property": {
+          "poppy_playtime_kit:doing_trick": false
+        }
+      }
+    }
+  }
+}

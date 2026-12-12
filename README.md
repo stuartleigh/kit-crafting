@@ -10,7 +10,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
-| Poppy Playtime Kit Version | PJ Pug-a-Pillar, CatNap and CatNap Hallucination | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
+| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys and The Prototype | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -38,6 +38,22 @@ Use their **Spawn CatNap** and **Spawn CatNap Hallucination** eggs in Creative,
 or use `/summon poppy_playtime_kit:catnap` and
 `/summon poppy_playtime_kit:catnap_hallucination` with cheats enabled.
 Try each chase in Survival or Adventure on Easy or higher.
+
+Use **Spawn Friendly Doey** and interact with him to play **Show hat trick**.
+He lifts his bowler, squashes flat, springs upright and puts the hat back on.
+Place him beside a closed door with a level floor and two air blocks on the
+other side to see him slip underneath. In open space he performs in place.
+
+Use **Spawn Monster Doey** to see his jaws open and three little dough heads
+emerge one after the other. The reveal repeats in Creative. In Survival or
+Adventure on Easy or higher, he pursues and bites players. The summon IDs are
+`poppy_playtime_kit:friendly_doey` and `poppy_playtime_kit:monster_doey`.
+
+**The Prototype (Experiment 1006)** tilts his jester mask, walks on eight jointed
+metal legs and winds up a long claw before striking. Use **Spawn The Prototype**
+in Creative or `/summon poppy_playtime_kit:prototype` with cheats enabled.
+Give him four blocks of headroom. On Easy or higher he pursues visible Survival
+or Adventure players within 18 blocks.
 
 ## Cat In the Hat: Horror Server
 

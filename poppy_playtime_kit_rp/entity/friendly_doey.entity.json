@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:friendly_doey",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/doey_dough"
+      },
+      "geometry": {
+        "default": "geometry.poppy_playtime_kit.friendly_doey"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#59B6D7",
+        "overlay_color": "#F6BE39"
+      },
+      "animations": {
+        "walk": "animation.poppy_playtime_kit.friendly_doey.walk",
+        "hat_trick": "animation.poppy_playtime_kit.friendly_doey.hat_trick",
+        "show": "controller.animation.poppy_playtime_kit.doey_trick"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = math.sin(query.modified_distance_moved * 115.0);"
+        ],
+        "animate": [
+          {
+            "walk": "math.clamp(query.modified_move_speed,0,1) * (1 - query.property('poppy_playtime_kit:doing_trick'))"
+          },
+          "show"
+        ]
+      }
+    }
+  }
+}

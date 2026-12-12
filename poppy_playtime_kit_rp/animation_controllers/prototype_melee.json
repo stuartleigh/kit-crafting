@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.poppy_playtime_kit.prototype.melee": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "strike": "query.is_delayed_attacking"
+            }
+          ]
+        },
+        "strike": {
+          "animations": [
+            "swipe"
+          ],
+          "transitions": [
+            {
+              "ready": "!query.is_delayed_attacking"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

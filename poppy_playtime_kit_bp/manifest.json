@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Poppy Playtime Kit Version",
-    "description": "PJ Pug-a-Pillar, CatNap and CatNap Hallucination.",
+    "description": "PJ, both CatNaps, both Doeys and The Prototype.",
     "uuid": "4c96df52-423d-4aad-97e0-9eefa62d58ef",
     "version": [
       0,
-      2,
+      4,
       1
     ],
     "min_engine_version": [
@@ -21,9 +21,20 @@
       "uuid": "df6efbf1-ff0b-4ab5-b5ac-fce3f42ec44d",
       "version": [
         0,
-        2,
+        4,
         1
       ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "4b680272-b8ff-4e53-b646-df1267d6f083",
+      "version": [
+        0,
+        4,
+        1
+      ],
+      "entry": "scripts/doey.js"
     }
   ],
   "dependencies": [
@@ -31,9 +42,13 @@
       "uuid": "b799e0ea-858a-4510-a17a-c22125fd3ace",
       "version": [
         0,
-        2,
+        4,
         1
       ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
     }
   ]
 }
