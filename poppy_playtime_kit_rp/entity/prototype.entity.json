@@ -26,6 +26,7 @@
         "melee": "controller.animation.poppy_playtime_kit.prototype.melee"
       },
       "scripts": {
+        "scale": "2.5506543",
         "pre_animation": [
           "variable.phase = query.modified_distance_moved * 112;"
         ],

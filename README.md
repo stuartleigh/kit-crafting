@@ -52,7 +52,7 @@ Adventure on Easy or higher, he pursues and bites players. The summon IDs are
 **The Prototype (Experiment 1006)** tilts his jester mask, walks on eight jointed
 metal legs and winds up a long claw before striking. Use **Spawn The Prototype**
 in Creative or `/summon poppy_playtime_kit:prototype` with cheats enabled.
-Give him four blocks of headroom. On Easy or higher he pursues visible Survival
+He stands nine blocks tall. Give him at least nine clear blocks overhead. On Easy or higher he pursues visible Survival
 or Adventure players within 18 blocks.
 
 ## Cat In the Hat: Horror Server

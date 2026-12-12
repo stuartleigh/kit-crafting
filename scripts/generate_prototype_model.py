@@ -190,7 +190,7 @@ def generate():
     walk["kissy_arm"] = {"rotation": ["9 * math.sin(variable.phase)", 0, 0]}
     bones = body()+[kissy_arm(),jester_head()]+arms(-1,"right")+arms(1,"left")+supports
     desc = {"identifier":"geometry."+MODEL,"texture_width":ATLAS_SIZE[0],"texture_height":ATLAS_SIZE[1],
-            "visible_bounds_width":6,"visible_bounds_height":5,"visible_bounds_offset":[0,1.8,0]}
+            "visible_bounds_width":15,"visible_bounds_height":13,"visible_bounds_offset":[0,4.6,0]}
     geo = {"format_version":"1.12.0","minecraft:geometry":[{"description":desc,"bones":bones}]}
     (RP/"models/entity/prototype.geo.json").write_text(json.dumps(geo,indent=2)+"\n")
     clips = {

@@ -6,11 +6,11 @@
         "identifier": "geometry.poppy_playtime_kit.prototype",
         "texture_width": 256,
         "texture_height": 512,
-        "visible_bounds_width": 6,
-        "visible_bounds_height": 5,
+        "visible_bounds_width": 15,
+        "visible_bounds_height": 13,
         "visible_bounds_offset": [
           0,
-          1.8,
+          4.6,
           0
         ]
       },
