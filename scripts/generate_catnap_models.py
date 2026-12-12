@@ -32,6 +32,13 @@ def save_skin(name, colors):
                     shade += 10
                 tile.putpixel((x, y), tuple(max(0, min(255, c + shade)) for c in rgb))
         image.paste(tile, (64 * (index % 4), 64 * (index // 4)))
+    if name == "catnap_hallucination":
+        # Paint the socket and pupil on one surface so they stay aligned in profile.
+        tile = image.crop((192, 0, 224, 32))
+        draw = ImageDraw.Draw(tile)
+        draw.rounded_rectangle((2, 2, 29, 29), radius=8, fill=colors[SLOTS.index("mouth")])
+        draw.rectangle((12, 12, 19, 19), fill=colors[SLOTS.index("eyes")])
+        image.paste(tile, (80, 144))
     image.save(RP / f"textures/entity/{name}.png")
 
 
@@ -88,11 +95,11 @@ def build_model(name, nightmare):
         def face(x, y, z, w, h, d, color):
             return cube(x if sign == 1 else -x-w, head_y+y, z, w, h, d, color)
         if nightmare:
-            head.extend([face(0.35, 5.05, -14, 5.35, 4.4, 1.4, "muzzle"),
-                         face(0.75, 5.9, -14.25, 4.5, 2.8, 1, "mouth"),
-                         face(1.4, 5.45, -14.26, 3.2, 3.7, 1, "mouth"),
-                         face(2.7, 6.9, -14.4, 0.7, 0.7, 0.5, "eyes"),
-                         face(6, 4.2, -14, 1.2, 2.2, 2, "muzzle")])
+            eye = face(0.35, 5.05, -14, 5.35, 4.4, 1.4, "muzzle")
+            eye["uv"] = {side: {"uv": [192, 0], "uv_size": [5, 4]}
+                         for side in ("east", "west", "up", "down", "south")}
+            eye["uv"]["north"] = {"uv": [80, 144], "uv_size": [32, 32]}
+            head.extend([eye, face(6, 4.2, -14, 1.2, 2.2, 2, "muzzle")])
         else:
             head.extend([face(2, 5.4, -13.4, 3.1, 2.8, 1, "mouth"),
                          face(3, 6.2, -13.65, 1.4, 1.2, 0.6, "eyes"),

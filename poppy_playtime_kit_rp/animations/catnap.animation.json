@@ -47,10 +47,7 @@
       "loop": true,
       "animation_length": 2.4,
       "bones": {
-        "head": { "rotation": {
-          "0.0": [2, -8, -9], "0.95": [2, -8, -9], "1.06": [-3, 10, 11],
-          "1.32": [-3, 10, 11], "1.44": [1, 5, 4], "2.4": [2, -8, -9]
-        } },
+        "head": { "rotation": [0, 0, "-3 + math.sin(query.life_time * 60)"] },
         "jaw": { "rotation": ["2 * math.sin(query.life_time * 150)", 0, 0] },
         "tail": { "rotation": [0, "9 * math.sin(query.life_time * 130)", 0] },
         "tail_tip": { "rotation": [0, "18 * math.sin(query.life_time * 130 - 50)", 0] }

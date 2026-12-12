@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 from random import Random
 
-from PIL import Image, ImageColor
+from PIL import Image, ImageColor, ImageDraw
 
 RP = Path(__file__).resolve().parents[1] / "poppy_playtime_kit_rp"
 COLORS = {"blue": "#59b6d7", "fold": "#3998bc", "red": "#d64844", "gold": "#f6be39",
@@ -72,13 +72,14 @@ def monster():
     for x in (-6.6,-3.4,0,3.4,6.6):
         bones[2]["cubes"].append(box(x-0.45,18.5,-18.6,0.9,1.5,1.2,"fang"))
     for i,(color,x,y) in enumerate([("gold",-4.8,19.5),("red",0,21.5),("orange",4.8,19.5)]):
+        head = box(x-2,y,-15.4,4,3.9,3.8,color)
+        base_uv = head["uv"]
+        head["uv"] = {side: {"uv": base_uv, "uv_size": [4, 4]}
+                      for side in ("east", "west", "up", "down", "south")}
+        head["uv"]["north"] = {"uv": [16 + i*64, 400], "uv_size": [32, 32]}
         bones.append(bone("inner_head_"+str(i+1),"body",[x,y,-10],
                           box(x-1.2,y-2,-13,2.4,3.2,6,"gum"),
-                          box(x-2,y,-15.4,4,3.9,3.8,color),
-                          box(x-1.5,y+3.8,-15,3,0.6,3,color),
-                          box(x-1.4,y+2,-15.7,0.85,0.85,0.5,"eye"),
-                          box(x+0.55,y+2,-15.7,0.85,0.85,0.5,"eye"),
-                          box(x-0.75,y+0.5,-15.7,1.5,0.65,0.5,"throat")))
+                          head, box(x-1.5,y+3.9,-15,3,0.6,3,color)))
     for side, sign, color in [("right",-1,"gold"),("left",1,"orange")]:
         for end,z,shade in [("front",-2,color),("hind",10,"red")]:
             x = sign*7
@@ -100,6 +101,15 @@ def generate():
                 light = round(3*swirl + rng.uniform(-2,2))
                 tile.putpixel((x,y),tuple(min(255,max(0,c+light)) for c in rgb))
         image.paste(tile,(i%4*128,i//4*128))
+    for i, color in enumerate(("gold", "red", "orange")):
+        slot = list(COLORS).index(color)
+        u, v = slot % 4 * 128, slot // 4 * 128
+        face = image.crop((u, v, u+32, v+32))
+        draw = ImageDraw.Draw(face)
+        for x in (5, 20):
+            draw.rectangle((x, 8, x+6, 15), fill=COLORS["eye"])
+        draw.rectangle((10, 22, 21, 26), fill=COLORS["throat"])
+        image.paste(face, (16 + i*64, 400))
     image.save(RP / "textures/entity/doey_dough.png")
     for name, bones in [("friendly_doey",friendly()),("monster_doey",monster())]:
         desc = {"identifier":"geometry.poppy_playtime_kit."+name,"texture_width":512,
