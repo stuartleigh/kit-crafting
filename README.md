@@ -24,10 +24,10 @@ and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
 
 Use the **Spawn PJ Pug-a-Pillar** egg in Creative, or summon him with
 `/summon poppy_playtime_kit:pj_pug_a_pillar` with cheats enabled.
-To play Statues, set up a dark room with switchable redstone lamps and try
-crossing it in Survival or Adventure on Easy or higher. PJ watches for visible
-players moving in bright light within 24 blocks. Freeze or move through the
-dark to break pursuit. His bite deals 4 base damage.
+Wild PJ is neutral. Use **one bone** on him to tame him. He follows his owner
+and, on Easy or higher, bites mobs that hurt his owner or that his owner hits.
+PJ can defend himself, too. His bite deals 4 base damage. Use a lead to take
+either a wild or a tamed PJ for a walk.
 
 **CatNap** pads around on four paws, swishes his tail and exhales red mist.
 He nibbles for 1 base damage per hit, snapping his jaw twice and giving the
