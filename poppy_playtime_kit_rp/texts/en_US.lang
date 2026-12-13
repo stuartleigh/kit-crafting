@@ -15,3 +15,7 @@ entity.poppy_playtime_kit:kissy_missy.name=Kissy Missy
 item.spawn_egg.entity.poppy_playtime_kit:kissy_missy.name=Spawn Kissy Missy
 entity.poppy_playtime_kit:huggy_wuggy.name=Huggy Wuggy
 item.spawn_egg.entity.poppy_playtime_kit:huggy_wuggy.name=Spawn Huggy Wuggy
+entity.poppy_playtime_kit:mommy_long_legs.name=Mommy Long Legs
+item.spawn_egg.entity.poppy_playtime_kit:mommy_long_legs.name=Spawn Mommy Long Legs
+entity.poppy_playtime_kit:angry_mommy_long_legs.name=Angry Mommy Long Legs
+item.spawn_egg.entity.poppy_playtime_kit:angry_mommy_long_legs.name=Spawn Angry Mommy Long Legs

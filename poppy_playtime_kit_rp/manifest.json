@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Poppy Playtime Kit Version Resources",
-    "description": "PJ, both CatNaps, both Doeys, The Prototype, Kissy Missy and Huggy Wuggy.",
+    "description": "PJ, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy and both versions of Mommy Long Legs.",
     "uuid": "b799e0ea-858a-4510-a17a-c22125fd3ace",
     "version": [
       0,
-      7,
+      9,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "ec5ff62b-d58d-4c8c-bcb9-ed4ba40ddb39",
       "version": [
         0,
-        7,
+        9,
         0
       ]
     }

@@ -10,7 +10,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
-| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy and Huggy Wuggy | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
+| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy and both versions of Mommy Long Legs | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -57,6 +57,15 @@ Use **Spawn Kissy Missy** in Creative or `/summon poppy_playtime_kit:kissy_missy
 
 **Huggy Wuggy** chases players on Easy or higher and reaches out with both yellow mittens.
 Use **Spawn Huggy Wuggy** or `/summon poppy_playtime_kit:huggy_wuggy`.
+
+**Mommy Long Legs** wanders upright, then drops onto all fours to chase players
+and stretches out a pink glove to strike. Use **Spawn Mommy Long Legs** in
+Creative or `/summon poppy_playtime_kit:mommy_long_legs` with cheats enabled.
+Try the chase in an open space in Survival on Easy or higher.
+
+**Angry Mommy Long Legs** has a wide, toothy grin and longer arms. She reaches
+with both hands at once. Use **Spawn Angry Mommy Long Legs** in Creative
+or `/summon poppy_playtime_kit:angry_mommy_long_legs` with cheats enabled.
 
 **The Prototype (Experiment 1006)** tilts his jester mask, walks on eight jointed
 metal legs and winds up a long claw before striking. Use **Spawn The Prototype**

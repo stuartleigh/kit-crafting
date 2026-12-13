@@ -1,0 +1,57 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:angry_mommy_long_legs",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "poppy_playtime_kit:crawling": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["poppy_playtime_kit", "mob"] },
+      "minecraft:persistent": {},
+      "minecraft:physics": {},
+      "minecraft:nameable": {},
+      "minecraft:health": { "value": 44, "max": 44 },
+      "minecraft:collision_box": { "width": 1.05, "height": 3.5 },
+      "minecraft:movement": { "value": 0.30 },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:follow_range": { "value": 22 },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "entity_types": [{
+          "max_dist": 22,
+          "reevaluate_description": true,
+          "filters": {
+            "all_of": [
+              { "test": "is_family", "subject": "other", "value": "player" },
+              { "test": "is_difficulty", "operator": "!=", "value": "peaceful" }
+            ]
+          }
+        }]
+      },
+      "minecraft:on_target_acquired": { "event": "poppy_playtime_kit:crawl", "target": "self" },
+      "minecraft:on_target_escape": { "event": "poppy_playtime_kit:stand", "target": "self" },
+      "minecraft:attack": { "damage": 5 },
+      "minecraft:behavior.delayed_attack": {
+        "priority": 2,
+        "track_target": true,
+        "attack_duration": 1.0,
+        "reach_multiplier": 2.25,
+        "hit_delay_pct": 0.45
+      },
+      "minecraft:behavior.random_stroll": { "priority": 4, "speed_multiplier": 0.5 },
+      "minecraft:behavior.look_at_player": { "priority": 5, "look_distance": 10 }
+    },
+    "events": {
+      "poppy_playtime_kit:crawl": { "set_property": { "poppy_playtime_kit:crawling": true } },
+      "poppy_playtime_kit:stand": { "set_property": { "poppy_playtime_kit:crawling": false } }
+    }
+  }
+}

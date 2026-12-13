@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:mommy_long_legs",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/mommy_long_legs" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.mommy_long_legs" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#E33185", "overlay_color": "#82DCEC" },
+      "animations": {
+        "idle": "animation.poppy_playtime_kit.mommy_long_legs.idle",
+        "walk": "animation.poppy_playtime_kit.mommy_long_legs.walk",
+        "crawl": "animation.poppy_playtime_kit.mommy_long_legs.crawl",
+        "reach": "animation.poppy_playtime_kit.mommy_long_legs.reach",
+        "melee": "controller.animation.poppy_playtime_kit.mommy_long_legs.melee"
+      },
+      "scripts": {
+        "initialize": ["variable.crawl = 0;"],
+        "pre_animation": [
+          "variable.crawl = math.clamp(variable.crawl + query.delta_time * (query.property('poppy_playtime_kit:crawling') ? 3 : -2), 0, 1);",
+          "variable.moving = query.is_on_ground * math.clamp(query.modified_move_speed, 0, 1) * (1 - query.is_delayed_attacking);",
+          "variable.phase = query.modified_distance_moved * 100;",
+          "variable.stride = math.sin(variable.phase) * variable.moving;",
+          "variable.lift = math.cos(variable.phase) * variable.moving;"
+        ],
+        "animate": ["idle", { "walk": "1 - variable.crawl" }, { "crawl": "variable.crawl" }, "melee"]
+      }
+    }
+  }
+}
