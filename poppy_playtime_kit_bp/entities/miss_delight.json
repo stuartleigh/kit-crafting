@@ -1,0 +1,92 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:miss_delight",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "poppy_playtime_kit:watched": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["poppy_playtime_kit", "mob"] },
+      "minecraft:persistent": {},
+      "minecraft:nameable": {},
+      "minecraft:physics": {},
+      "minecraft:collision_box": { "width": 0.85, "height": 2.4 },
+      "minecraft:health": { "value": 40, "max": 40 },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true },
+      "minecraft:jump.static": {},
+      "minecraft:follow_range": { "value": 24 },
+      "minecraft:looked_at": {
+        "search_radius": 24,
+        "field_of_view": 70,
+        "scale_fov_by_distance": false,
+        "find_players_only": false,
+        "filters": { "test": "is_family", "subject": "other", "value": "player" },
+        "line_of_sight_obstruction_type": "collision_for_camera",
+        "look_at_locations": [
+          { "location": "head" },
+          { "location": "body" },
+          { "location": "feet", "vertical_offset": 0.4 }
+        ],
+        "set_target": "never",
+        "looked_at_event": { "event": "poppy_playtime_kit:freeze", "target": "self" },
+        "not_looked_at_event": { "event": "poppy_playtime_kit:resume", "target": "self" }
+      }
+    },
+    "component_groups": {
+      "poppy_playtime_kit:still": {
+        "minecraft:movement": { "value": 0 },
+        "minecraft:body_rotation_blocked": {},
+        "minecraft:knockback_resistance": { "value": 1 }
+      },
+      "poppy_playtime_kit:moving": {
+        "minecraft:movement": { "value": 0.32 },
+        "minecraft:behavior.float": { "priority": 0 },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": true,
+          "entity_types": [{
+            "max_dist": 24,
+            "reevaluate_description": true,
+            "filters": {
+              "all_of": [
+                { "test": "is_family", "subject": "other", "value": "player" },
+                { "test": "is_difficulty", "operator": "!=", "value": "peaceful" }
+              ]
+            }
+          }]
+        },
+        "minecraft:attack": { "damage": 5 },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 2,
+          "track_target": true,
+          "attack_duration": 0.9,
+          "hit_delay_pct": 0.5
+        },
+        "minecraft:behavior.random_stroll": { "priority": 4, "speed_multiplier": 0.45 }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["poppy_playtime_kit:moving"] }
+      },
+      "poppy_playtime_kit:freeze": {
+        "filters": { "test": "bool_property", "domain": "poppy_playtime_kit:watched", "value": false },
+        "reset_target": {},
+        "remove": { "component_groups": ["poppy_playtime_kit:moving"] },
+        "add": { "component_groups": ["poppy_playtime_kit:still"] },
+        "set_property": { "poppy_playtime_kit:watched": true }
+      },
+      "poppy_playtime_kit:resume": {
+        "filters": { "test": "bool_property", "domain": "poppy_playtime_kit:watched", "value": true },
+        "remove": { "component_groups": ["poppy_playtime_kit:still"] },
+        "add": { "component_groups": ["poppy_playtime_kit:moving"] },
+        "set_property": { "poppy_playtime_kit:watched": false }
+      }
+    }
+  }
+}

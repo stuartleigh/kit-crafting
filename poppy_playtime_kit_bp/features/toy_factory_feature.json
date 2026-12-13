@@ -1,0 +1,28 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "poppy_playtime_kit:toy_factory_feature"
+    },
+    "structure_name": "poppy_playtime_kit:toy_factory",
+    "adjustment_radius": 0,
+    "facing_direction": "random",
+    "rotate_around_center": true,
+    "ground_level": 2,
+    "constraints": {
+      "leveled": { "max_steepness": 1 },
+      "unburied": {},
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:stone",
+          "minecraft:gravel",
+          "minecraft:short_grass",
+          "minecraft:tall_grass"
+        ]
+      }
+    }
+  }
+}

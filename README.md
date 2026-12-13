@@ -10,7 +10,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
-| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy and both versions of Mommy Long Legs | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
+| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs and Miss Delight | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -66,6 +66,21 @@ Try the chase in an open space in Survival on Easy or higher.
 **Angry Mommy Long Legs** has a wide, toothy grin and longer arms. She reaches
 with both hands at once. Use **Spawn Angry Mommy Long Legs** in Creative
 or `/summon poppy_playtime_kit:angry_mommy_long_legs` with cheats enabled.
+
+Use **Spawn Miss Delight** in Creative or `/summon poppy_playtime_kit:miss_delight`.
+Switch to Survival or Adventure on Easy or higher. Keep her in view to freeze
+her. Once everyone looks away, she can chase and lunge at players within 24 blocks.
+
+Look for the **Toy Factory** in newly generated, flat plains. Spot the giant
+duck on the roof, follow the assembly line and hunt for a hidden prize chest.
+From 0.13.0, each new factory has one spot for each of the 11 toys. Come
+within 12 blocks to wake a toy. Its floor tile lights up and stays lit, even
+if you leave and return. Look for The Prototype in the tall hall at the back.
+Factories already placed in 0.12.0 keep their original layout.
+With cheats enabled, stand on level ground and run `/function toy_factory`.
+It replaces blocks in a 29 × 37 area starting four blocks south (+Z) of you,
+including two layers under the floor. Choose an empty spot away from builds.
+To rebuild the structure file, run `uv run scripts/generate_toy_factory.py`.
 
 **The Prototype (Experiment 1006)** tilts his jester mask, walks on eight jointed
 metal legs and winds up a long claw before striking. Use **Spawn The Prototype**

@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.poppy_playtime_kit.miss_delight.attack": {
+      "initial_state": "ready",
+      "states": {
+        "ready": { "transitions": [{ "reaching": "query.is_delayed_attacking && !variable.watched" }] },
+        "reaching": {
+          "animations": ["lunge"],
+          "transitions": [{ "ready": "variable.watched || !query.is_delayed_attacking" }]
+        }
+      }
+    }
+  }
+}

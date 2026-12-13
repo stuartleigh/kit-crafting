@@ -1,0 +1,25 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "poppy_playtime_kit:plains_toy_factory",
+      "places_feature": "poppy_playtime_kit:toy_factory_feature"
+    },
+    "conditions": {
+      "placement_pass": "first_pass",
+      "minecraft:biome_filter": {
+        "test": "has_biome_tag",
+        "operator": "==",
+        "value": "plains"
+      }
+    },
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": { "numerator": 1, "denominator": 100 },
+      "coordinate_eval_order": "xzy",
+      "x": 8,
+      "z": 8,
+      "y": "q.heightmap(v.worldx, v.worldz)"
+    }
+  }
+}

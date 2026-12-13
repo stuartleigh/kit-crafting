@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:miss_delight",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/miss_delight" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.miss_delight" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#AF362B", "overlay_color": "#F3BE52" },
+      "animations": {
+        "pose": "animation.poppy_playtime_kit.miss_delight.pose",
+        "lunge": "animation.poppy_playtime_kit.miss_delight.lunge",
+        "attack": "controller.animation.poppy_playtime_kit.miss_delight.attack"
+      },
+      "scripts": {
+        "initialize": ["variable.sway = 0;", "variable.stride = 0;"],
+        "pre_animation": [
+          "variable.watched = query.property('poppy_playtime_kit:watched');",
+          "variable.sway = variable.watched ? variable.sway : variable.sway + query.delta_time * 105;",
+          "variable.stride = variable.watched ? variable.stride : math.sin(query.modified_distance_moved * 135) * math.clamp(query.modified_move_speed, 0, 1);"
+        ],
+        "animate": ["pose", "attack"]
+      }
+    }
+  }
+}

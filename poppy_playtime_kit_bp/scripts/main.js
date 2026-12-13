@@ -1,6 +1,13 @@
 import { system, world } from "@minecraft/server";
 import "./doey.js";
 import { startGulp } from "./gulp.js";
+import { wakeToy } from "./factory.js";
+
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
+    blockComponentRegistry.registerCustomComponent("poppy_playtime_kit:wake_toy", {
+        onTick: wakeToy,
+    });
+});
 
 world.afterEvents.entityHurt.subscribe(event => {
     const cat = event.damageSource.damagingEntity;

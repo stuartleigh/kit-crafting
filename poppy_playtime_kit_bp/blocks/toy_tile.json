@@ -1,0 +1,23 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "poppy_playtime_kit:toy_tile",
+      "states": {
+        "poppy_playtime_kit:toy": [
+          "pj_pug_a_pillar", "kissy_missy", "friendly_doey", "miss_delight",
+          "mommy_long_legs", "huggy_wuggy", "catnap", "catnap_hallucination",
+          "angry_mommy_long_legs", "monster_doey", "prototype"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": { "texture": "iron_block", "render_method": "opaque" }
+      },
+      "minecraft:tick": { "interval_range": [15, 20], "looping": true },
+      "poppy_playtime_kit:wake_toy": {}
+    }
+  }
+}

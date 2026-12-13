@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.poppy_playtime_kit.miss_delight.pose": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": [2, "4 * math.sin(variable.sway)", "-9 + 4 * math.sin(variable.sway * 0.5)"] },
+        "torso": { "rotation": [5, "-6 * variable.stride", 0] },
+        "right_arm": { "rotation": ["-4 + 10 * variable.stride", 0, 39] },
+        "right_forearm": { "rotation": [-72, 0, 6] },
+        "starburst": { "rotation": [44.5, 65, -39.4] },
+        "left_arm": { "rotation": ["-25 - 19 * variable.stride", 0, -32] },
+        "left_forearm": { "rotation": [-12, 0, 9] },
+        "left_leg": { "rotation": ["25 * variable.stride", 0, -4] },
+        "right_leg": { "rotation": ["-25 * variable.stride", 0, 4] },
+        "left_hem": { "rotation": ["15 * variable.stride", 0, -7] },
+        "right_hem": { "rotation": ["-15 * variable.stride", 0, 7] }
+      }
+    },
+    "animation.poppy_playtime_kit.miss_delight.lunge": {
+      "animation_length": 0.85,
+      "bones": {
+        "torso": { "rotation": { "0.0": [0,0,0], "0.25": [-10,-8,0], "0.45": [26,12,0], "0.85": [0,0,0] } },
+        "head": { "rotation": { "0.0": [0,0,0], "0.25": [0,0,-12], "0.45": [-17,0,10], "0.85": [0,0,0] } },
+        "left_arm": { "rotation": { "0.0": [0,0,0], "0.25": [15,0,-18], "0.45": [-83,0,31], "0.85": [0,0,0] } },
+        "left_forearm": { "rotation": { "0.0": [0,0,0], "0.25": [-44,0,0], "0.45": [9,0,-10], "0.85": [0,0,0] } }
+      }
+    }
+  }
+}
