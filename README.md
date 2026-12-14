@@ -10,7 +10,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
-| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs and Miss Delight | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
+| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor and Yarnaby | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -73,10 +73,23 @@ her. Once everyone looks away, she can chase and lunge at players within 24 bloc
 
 Look for the **Toy Factory** in newly generated, flat plains. Spot the giant
 duck on the roof, follow the assembly line and hunt for a hidden prize chest.
-From 0.13.0, each new factory has one spot for each of the 11 toys. Come
+From 0.15.0, each new factory has one spot for each of the 13 characters. Come
 within 12 blocks to wake a toy. Its floor tile lights up and stays lit, even
 if you leave and return. Look for The Prototype in the tall hall at the back.
-Factories already placed in 0.12.0 keep their original layout.
+Previously placed factories keep their original layout.
+In new factories from 0.14.0, head around the end of the workshop bookcase
+and jump up the glowing steps near the prize chest to find the secret lab.
+The Doctor wakes up on the lab level. His screen scans from side to side.
+On Easy or higher, he chases visible Survival or Adventure players within
+16 blocks and reaches out with his metal hand. Use **Spawn The Doctor**
+in Creative or `/summon poppy_playtime_kit:doctor` with cheats enabled.
+
+Follow the rainbow trail by Friendly Doey to the giant pink present.
+**Yarnaby** hides inside. On Easy or higher he crawls after visible Survival
+or Adventure players and splits his face open as he pounces. Use **Spawn Yarnaby**
+in Creative or `/summon poppy_playtime_kit:yarnaby` with cheats enabled.
+Rebuild his model and texture with `uv run scripts/generate_yarnaby.py`.
+
 With cheats enabled, stand on level ground and run `/function toy_factory`.
 It replaces blocks in a 29 × 37 area starting four blocks south (+Z) of you,
 including two layers under the floor. Choose an empty spot away from builds.

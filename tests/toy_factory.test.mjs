@@ -31,7 +31,7 @@ function factoryTile(toy) {
 }
 
 test("every toy wakes once when players arrive together and stays gone on revisits", () => {
-    assert.equal(new Set(toys).size, 11);
+    assert.equal(new Set(toys).size, 13);
     assert.equal(tile.components["minecraft:tick"].looping, true);
     for (const toy of toys) {
         const event = factoryTile(toy);
@@ -50,6 +50,53 @@ test("every toy wakes once when players arrive together and stays gone on revisi
         wakeToy(event);
         assert.deepEqual(spawned, [{ id, location: { x: -4.5, y: 62, z: 12.5 } }]);
     }
+});
+
+test("Yarnaby faces out of the present in all four factory rotations", () => {
+    for (const [dx, dz, yaw] of [[0, 1, 90], [1, 0, 0], [0, -1, -90], [-1, 0, 180]]) {
+        const event = factoryTile("yarnaby");
+        event.players.push({ location: { x: 0, y: 62, z: 12 } });
+        let blocked = true;
+        event.block.offset = ({ x, y, z }) => {
+            if (x !== dx || z !== dz) return { isAir: true };
+            if (y === 0) return { typeId: "minecraft:light_blue_concrete" };
+            return { isAir: !blocked };
+        };
+        event.dimension.spawnEntity = (id, location) => ({
+            setRotation: rotation => event.spawned.push({ id, location, rotation }),
+        });
+        wakeToy(event);
+        assert.equal(event.block.typeId, tile.description.identifier);
+        blocked = false;
+        wakeToy(event);
+        wakeToy(event);
+        assert.deepEqual(event.spawned, [{
+            id: "poppy_playtime_kit:yarnaby",
+            location: { x: -4.5 + dx / 2, y: 62, z: 12.5 + dz / 2 },
+            rotation: { x: 0, y: yaw },
+        }]);
+    }
+});
+
+test("The Doctor wakes inside his three-block-high lab, not from the floor below", () => {
+    const event = factoryTile("doctor");
+    event.block.offset = ({ y }) => ({ isAir: y < 4 });
+    event.players.push({ location: { x: 0, y: 58, z: 12 } },
+        { location: { x: 0, y: 68, z: 12 } });
+    wakeToy(event);
+    assert.equal(event.spawned.length, 0);
+    event.players.push({ location: { x: 0, y: 62, z: 12 } });
+    wakeToy(event);
+    assert.equal(event.spawned.length, 1);
+    assert.equal(event.spawned[0].id, "poppy_playtime_kit:doctor");
+});
+
+test("Miss Delight still fits under the new lab floor", () => {
+    const event = factoryTile("miss_delight");
+    event.block.offset = ({ y }) => ({ isAir: y < 4 });
+    event.players.push({ location: { x: 0, y: 62, z: 12 } });
+    wakeToy(event);
+    assert.equal(event.spawned.length, 1);
 });
 
 test("Prototype waits for a clear nine-block-tall space and a player off its tile", () => {

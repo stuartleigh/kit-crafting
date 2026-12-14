@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.poppy_playtime_kit.yarnaby.attack": {
+      "initial_state": "ready",
+      "states": {
+        "ready": { "transitions": [{ "spring": "query.is_delayed_attacking" }] },
+        "spring": {
+          "animations": ["pounce"],
+          "transitions": [{ "ready": "!query.is_delayed_attacking" }]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:yarnaby",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["poppy_playtime_kit", "mob"] },
+      "minecraft:persistent": {},
+      "minecraft:physics": {},
+      "minecraft:nameable": {},
+      "minecraft:health": { "value": 44, "max": 44 },
+      "minecraft:collision_box": { "width": 0.98, "height": 1.7 },
+      "minecraft:movement": { "value": 0.27 },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:follow_range": { "value": 16 },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "entity_types": [{
+          "max_dist": 16,
+          "reevaluate_description": true,
+          "filters": {
+            "all_of": [
+              { "test": "is_family", "subject": "other", "value": "player" },
+              { "test": "is_difficulty", "operator": "!=", "value": "peaceful" }
+            ]
+          }
+        }]
+      },
+      "minecraft:attack": { "damage": 5 },
+      "minecraft:behavior.delayed_attack": {
+        "priority": 2, "attack_duration": 1, "hit_delay_pct": 0.55, "track_target": true
+      },
+      "minecraft:behavior.look_at_player": { "priority": 3, "look_distance": 10 }
+    }
+  }
+}

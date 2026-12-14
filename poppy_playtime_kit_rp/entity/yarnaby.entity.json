@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:yarnaby",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/yarnaby" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.yarnaby" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#F7973E", "overlay_color": "#1BAEA6" },
+      "animations": {
+        "crawl": "animation.poppy_playtime_kit.yarnaby.crawl",
+        "pounce": "animation.poppy_playtime_kit.yarnaby.pounce",
+        "attack": "controller.animation.poppy_playtime_kit.yarnaby.attack"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = query.is_delayed_attacking ? 0 : math.sin(query.modified_distance_moved * 145) * math.clamp(query.modified_move_speed, 0, 1);"
+        ],
+        "animate": ["crawl", "attack"]
+      }
+    }
+  }
+}

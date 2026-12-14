@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:doctor",
+      "materials": { "default": "entity_emissive" },
+      "textures": { "default": "textures/entity/doctor" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.doctor" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#242431", "overlay_color": "#E42D36" },
+      "animations": {
+        "pose": "animation.poppy_playtime_kit.doctor.pose",
+        "reach": "animation.poppy_playtime_kit.doctor.reach",
+        "attack": "controller.animation.poppy_playtime_kit.doctor.attack"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = math.clamp(1.35 * math.sin(query.modified_distance_moved * 182), -1, 1) * math.clamp(query.modified_move_speed, 0, 1);"
+        ],
+        "animate": ["pose", "attack"]
+      }
+    }
+  }
+}
