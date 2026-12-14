@@ -31,7 +31,7 @@ function factoryTile(toy) {
 }
 
 test("every toy wakes once when players arrive together and stays gone on revisits", () => {
-    assert.equal(new Set(toys).size, 13);
+    assert.equal(new Set(toys).size, 14);
     assert.equal(tile.components["minecraft:tick"].looping, true);
     for (const toy of toys) {
         const event = factoryTile(toy);
@@ -97,6 +97,41 @@ test("Miss Delight still fits under the new lab floor", () => {
     event.players.push({ location: { x: 0, y: 62, z: 12 } });
     wakeToy(event);
     assert.equal(event.spawned.length, 1);
+});
+
+test("Bobby only targets attackers, keeps her hug and cannot be led", () => {
+    const bobby = readPack("entities/bobby_bearhug.json")["minecraft:entity"];
+    const components = bobby.components;
+    for (const group of [components, ...Object.values(bobby.component_groups ?? {})]) {
+        assert.ok(!("minecraft:leashable" in group));
+        assert.ok(!("minecraft:behavior.nearest_attackable_target" in group));
+    }
+    const targets = components["minecraft:behavior.hurt_by_target"].entity_types;
+    assert.deepEqual(targets.map(target => target.filters), [
+        { test: "is_difficulty", operator: "!=", value: "peaceful" },
+    ]);
+    assert.ok(components["minecraft:behavior.delayed_attack"].track_target);
+});
+
+test("Bobby waits upstairs while Monster Doey can wake directly below", () => {
+    const bedroom = factoryTile("bobby_bearhug");
+    const downstairs = factoryTile("monster_doey");
+    bedroom.block.location.y += 6;
+    downstairs.block.offset = ({ y }) => ({ isAir: y < 6 });
+    const player = { location: { x: -1, y: 62, z: 12 } };
+    bedroom.players.push(player);
+    downstairs.players.push(player);
+    wakeToy(bedroom);
+    wakeToy(downstairs);
+    assert.equal(bedroom.spawned.length, 0);
+    assert.equal(downstairs.spawned.length, 1);
+    player.location.y += 6;
+    wakeToy(bedroom);
+    wakeToy(bedroom);
+    assert.deepEqual(bedroom.spawned, [{
+        id: "poppy_playtime_kit:bobby_bearhug",
+        location: { x: -4.5, y: 68, z: 12.5 },
+    }]);
 });
 
 test("Prototype waits for a clear nine-block-tall space and a player off its tile", () => {

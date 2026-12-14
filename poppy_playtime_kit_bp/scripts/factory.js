@@ -23,8 +23,8 @@ export function wakeToy({ block, dimension }) {
     }
     const players = dimension.getPlayers({ location, maxDistance: 12 });
     if (!players.length) return;
-    // Keep the lab quiet when someone walks underneath it or over the roof.
-    if (toy === "doctor" && !players.some(({ location: pos }) =>
+    // Upstairs toys wait for a player on their floor.
+    if ((toy === "doctor" || toy === "bobby_bearhug") && !players.some(({ location: pos }) =>
         pos.y >= location.y && pos.y < location.y + 3
     )) return;
 

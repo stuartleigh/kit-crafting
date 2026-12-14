@@ -1,0 +1,42 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.poppy_playtime_kit.bobby_bearhug.stalk": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": [
+          "math.clamp(query.target_x_rotation, -12, 12) + 2 * math.sin(query.life_time * 100)",
+          "math.clamp(query.target_y_rotation, -24, 24)",
+          "-7 + 4 * math.sin(query.life_time * 65) + 2 * variable.stride"
+        ] },
+        "heart": { "rotation": ["8 * math.sin(query.life_time * 145)", 0, "12 * variable.stride"] },
+        "left_ear": { "rotation": [0, 0, "10 + 4 * math.sin(query.life_time * 170)"] },
+        "right_ear": { "rotation": [0, 0, "-10 + 4 * math.sin(query.life_time * 138)"] },
+        "left_front": { "rotation": ["16 * variable.stride", 0, 0] },
+        "right_front": { "rotation": ["-16 * variable.stride", 0, 0] },
+        "left_back": { "rotation": ["-16 * variable.stride", 0, 0] },
+        "right_back": { "rotation": ["16 * variable.stride", 0, 0] },
+        "left_front_paw": { "rotation": ["-16 * variable.stride", 0, 0] },
+        "right_front_paw": { "rotation": ["16 * variable.stride", 0, 0] },
+        "left_back_paw": { "rotation": ["16 * variable.stride", 0, 0] },
+        "right_back_paw": { "rotation": ["-16 * variable.stride", 0, 0] }
+      }
+    },
+    "animation.poppy_playtime_kit.bobby_bearhug.hug": {
+      "animation_length": 1.2,
+      "bones": {
+        "body": { "rotation": { "0.0": [0,0,0], "0.36": [-12,0,0], "0.66": [5,0,0], "0.87": [5,0,0], "1.2": [0,0,0] } },
+        "head": { "rotation": { "0.0": [0,0,0], "0.36": [17,0,15], "0.66": [-3,0,-4], "1.2": [0,0,0] } },
+        "heart": { "rotation": { "0.0": [0,0,0], "0.36": [-24,0,0], "0.72": [18,0,0], "1.2": [0,0,0] } },
+        "left_back": { "rotation": { "0.0": [0,0,0], "0.36": [12,0,0], "0.66": [-5,0,0], "0.87": [-5,0,0], "1.2": [0,0,0] } },
+        "right_back": { "rotation": { "0.0": [0,0,0], "0.36": [12,0,0], "0.66": [-5,0,0], "0.87": [-5,0,0], "1.2": [0,0,0] } },
+        "left_front": { "rotation": { "0.0": [0,0,0], "0.36": [-48,-30,-28], "0.66": [-65,-12,0], "0.87": [-65,-12,0], "1.2": [0,0,0] } },
+        "right_front": { "rotation": { "0.0": [0,0,0], "0.36": [-48,30,28], "0.66": [-65,12,0], "0.87": [-65,12,0], "1.2": [0,0,0] } },
+        "left_front_lower": { "rotation": { "0.0": [0,0,0], "0.36": [-18,0,8], "0.66": [-13,0,52], "0.87": [-13,0,52], "1.2": [0,0,0] } },
+        "right_front_lower": { "rotation": { "0.0": [0,0,0], "0.36": [-18,0,-8], "0.66": [-13,0,-52], "0.87": [-13,0,-52], "1.2": [0,0,0] } },
+        "left_front_paw": { "rotation": { "0.0": [0,0,0], "0.36": [35,0,15], "0.66": [48,0,12], "0.87": [48,0,12], "1.2": [0,0,0] } },
+        "right_front_paw": { "rotation": { "0.0": [0,0,0], "0.36": [35,0,-15], "0.66": [48,0,-12], "0.87": [48,0,-12], "1.2": [0,0,0] } }
+      }
+    }
+  }
+}

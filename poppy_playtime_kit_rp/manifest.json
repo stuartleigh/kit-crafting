@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Poppy Playtime Kit Version Resources",
-    "description": "Explore the Toy Factory with PJ, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor and Yarnaby.",
+    "description": "Explore the Toy Factory with PJ, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby and Bobby BearHug.",
     "uuid": "b799e0ea-858a-4510-a17a-c22125fd3ace",
     "version": [
       0,
-      15,
+      16,
       1
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "ec5ff62b-d58d-4c8c-bcb9-ed4ba40ddb39",
       "version": [
         0,
-        15,
+        16,
         1
       ]
     }

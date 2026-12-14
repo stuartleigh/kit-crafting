@@ -16,6 +16,7 @@ OUTPUT = PACK / "structures/poppy_playtime_kit/toy_factory.mcstructure"
 WIDTH, HEIGHT, DEPTH = 29, 24, 37
 CHEST = (4, 3, 21)
 LAB_STEPS = [(7, 3 + n, 16 + n) for n in range(4)]
+BEDROOM_STEPS = [(26, 3 + n, 25 + n) for n in range(6)]
 TOYS = {
     (11, 2, 7): "pj_pug_a_pillar",
     (17, 2, 7): "kissy_missy",
@@ -30,6 +31,7 @@ TOYS = {
     (14, 2, 29): "prototype",
     (5, 6, 10): "doctor",
     (24, 2, 8): "yarnaby",
+    (23, 8, 28): "bobby_bearhug",
 }
 RED, BLUE, NAVY = "red_concrete", "light_blue_concrete", "blue_concrete"
 WHITE, YELLOW, BLACK = "white_concrete", "yellow_concrete", "black_concrete"
@@ -272,6 +274,31 @@ def testing_hall():
             blocks[x, 2, z] = (YELLOW, BLACK)[x % 2]
 
 
+def bear_bedroom():
+    # The loft sits over Monster Doey, leaving five blocks clear below.
+    box(22, 8, 24, 26, 8, 34, PINK)
+    box(22, 8, 30, 25, 8, 33, WHITE)
+    for x, y, z in BEDROOM_STEPS:
+        box(x, 3, z, x, y, z, PINK)
+        blocks[x, y, z] = LIGHT if z % 2 else PINK
+        box(x, y + 1, z, x, 12, z, "air")
+    box(25, 9, 25, 25, 9, 29, WHITE)
+
+    # A heart-shaped night light above the landing and a quilted toy bed.
+    box(22, 9, 24, 26, 14, 24, WHITE)
+    for row, pixels in enumerate(("01010", "11111", "01110", "00100")):
+        for column, pixel in enumerate(pixels):
+            if pixel == "1":
+                blocks[22 + column, 13 - row, 24] = RED
+    blocks[24, 12, 24] = LIGHT
+    box(22, 9, 31, 23, 9, 33, RED)
+    box(22, 9, 33, 23, 9, 33, WHITE)
+    box(22, 9, 34, 23, 10, 34, PINK)
+    box(24, 9, 34, 24, 9, 34, "bookshelf")
+    blocks[24, 10, 34] = LIGHT
+    box(25, 9, 31, 26, 11, 33, "bookshelf")
+
+
 def check_access():
     """Check the routes a two-block-tall player can walk without jumping."""
     def clear(x, z):
@@ -289,7 +316,7 @@ def check_access():
 
     cx, cy, cz = CHEST
     assert blocks[CHEST] == "chest" and blocks[cx, cy + 1, cz] == "air"
-    for stop in [(4, 7), (23, 8), (25, 6), (23, 15), (14, 21), (cx, cz - 1), (7, 15)]:
+    for stop in [(4, 7), (23, 8), (25, 6), (23, 15), (14, 21), (cx, cz - 1), (7, 15), (26, 24)]:
         assert stop in reachable, f"Blocked path to {stop}"
     for x, y, z in product(range(24, 26), range(3, 7), range(6, 10)):
         assert blocks[x, y, z] == "air", "Obstruction inside the gift hideout"
@@ -304,6 +331,12 @@ def check_access():
     for z in range(6, 21):
         assert blocks[6, 6, z] == WHITE
         assert blocks[6, 7, z] == blocks[6, 8, z] == "air"
+    for x, y, z in BEDROOM_STEPS:
+        assert blocks[x, y, z] in (PINK, LIGHT)
+        assert all(blocks[x, y + dy, z - 1] == "air" for dy in (0, 1, 2, 3))
+    for x, z in [(26, 30), (25, 30), (24, 30), (24, 29), (24, 28)]:
+        assert blocks[x, 8, z] in (PINK, WHITE)
+        assert all(blocks[x, y, z] == "air" for y in range(9, 12))
     tile = json.loads((PACK / "blocks/toy_tile.json").read_text())["minecraft:block"]
     states = tile["description"]["states"]["poppy_playtime_kit:toy"]
     assert sorted(TOYS.values()) == sorted(states) == sorted(p.stem for p in (PACK / "entities").glob("*.json"))
@@ -311,6 +344,8 @@ def check_access():
         if toy == "doctor":
             # The clear upper walkway runs along x=6, beside his tile.
             assert y == 6 and x == 5 and 6 <= z <= 20 and blocks[x, y, z] == WHITE
+        elif toy == "bobby_bearhug":
+            assert (x, y, z) == (23, 8, 28) and blocks[x, y, z] == PINK
         else:
             assert y == 2 and (x, z) in reachable, f"Blocked path to {toy}"
         entity = json.loads((PACK / "entities" / f"{toy}.json").read_text())["minecraft:entity"]
@@ -384,5 +419,6 @@ if __name__ == "__main__":
     secret_lab()
     assembly_line()
     testing_hall()
+    bear_bedroom()
     check_access()
     save()

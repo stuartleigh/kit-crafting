@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:bobby_bearhug",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/bobby_bearhug" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.bobby_bearhug" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#CC3247", "overlay_color": "#FFCF4F" },
+      "animations": {
+        "stalk": "animation.poppy_playtime_kit.bobby_bearhug.stalk",
+        "hug": "animation.poppy_playtime_kit.bobby_bearhug.hug",
+        "attack": "controller.animation.poppy_playtime_kit.bobby_bearhug.attack"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = query.is_delayed_attacking ? 0 : math.sin(query.modified_distance_moved * 112) * math.clamp(query.modified_move_speed, 0, 1);"
+        ],
+        "animate": ["stalk", "attack"]
+      }
+    }
+  }
+}
