@@ -43,6 +43,8 @@ MODS = (
     Mod("poppy-playtime-kit-version", "Poppy Playtime Kit Version", "Poppy-Playtime-Kit-Version",
         "poppy_playtime_kit", "PoppyPlaytimeKitVersion", "poppy-playtime-kit-version-v",
         (("@minecraft/server", "2.0.0"),)),
+    Mod("harry-disease", "Harry Disease", "Harry-Disease", "harry_disease", "HarryDisease",
+        "harry-disease-v", (("@minecraft/server", "2.0.0"),)),
 )
 
 

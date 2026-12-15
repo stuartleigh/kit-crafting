@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Harry Disease Resources",
+    "description": "Item art and names for Harry Disease.",
+    "uuid": "a2fb847a-2945-4a7f-a23a-ed5538b372b8",
+    "version": [
+      0,
+      3,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a833b862-1684-4bf8-af28-c1628eab7c95",
+      "version": [
+        0,
+        3,
+        1
+      ]
+    }
+  ]
+}

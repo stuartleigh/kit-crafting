@@ -1,0 +1,17 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "harry_disease:resurrection_stone" },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "   ",
+      " G ",
+      "   "
+    ],
+    "key": {
+      "G": { "item": "minecraft:gold_nugget" }
+    },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "result": { "item": "harry_disease:resurrection_stone", "count": 1 }
+  }
+}

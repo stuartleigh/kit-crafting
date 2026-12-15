@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Harry Disease",
+    "description": "Three legendary items to summon wind charges, vanish and cheat death.",
+    "uuid": "5079867f-b6d5-4fb1-bfaa-42a39981b82d",
+    "version": [
+      0,
+      3,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c9e50711-341a-4cd6-ab06-98a8f3e22042",
+      "version": [
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "15d942b2-abf8-4cd2-b43e-6b9e63463384",
+      "version": [
+        0,
+        3,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a2fb847a-2945-4a7f-a23a-ed5538b372b8",
+      "version": [
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

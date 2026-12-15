@@ -11,6 +11,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
 | Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
+| Harry Disease | Elder Wand, Cloak of Invisibility and Resurrection Stone | `harry_disease_bp/`, `harry_disease_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -19,6 +20,34 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Harry Disease
+
+![Elder Wand, Cloak of Invisibility and Resurrection Stone](site/harry-disease.png)
+
+Craft each legendary item at a crafting table or find it under **Equipment**
+in Creative. With cheats on, run `/function harry_disease` for the whole set.
+
+```text
+Elder Wand    Cloak of Invisibility    Resurrection Stone
+D - -         W - W                    - - -
+- S D         W W W                    - G -
+- S -         W W W                    - - -
+```
+
+Use two diamonds (`D`) and two sticks (`S`) for the wand, eight blocks of
+light blue wool (`W`) for the cloak and one gold nugget (`G`) for the stone.
+Leave every `-` slot empty.
+
+| Item | How to use it | Command |
+| --- | --- | --- |
+| Elder Wand | Use the wand to fire a wind charge wherever you aim. It recharges in half a second and needs no ammunition. | `/give @s harry_disease:elder_wand` |
+| Cloak of Invisibility | Equip it in your chest slot. Your body vanishes, though other armour and held items remain visible. The cloak's effect fades within a second of removal. | `/give @s harry_disease:cloak_of_invisibility` |
+| Resurrection Stone | Use the gold stone with an empty offhand to equip a Totem of Undying. Keep the totem in hand to survive a fatal hit. Using the stone consumes it outside Creative. | `/give @s harry_disease:resurrection_stone` |
+
+The pack uses the stable `@minecraft/server` 2.0.0 API. Rebuild the original
+item sprites and preview with `uv run scripts/generate_harry_disease.py`.
+Both packs use the same standalone 256 × 256 `pack_icon.png` at their root.
 
 ## Poppy Playtime Kit Version
 
@@ -575,6 +604,7 @@ the other mods' versions stay unchanged. `make` always builds all mods:
 - `dist/Kit-Crafting-<version>.mcaddon`
 - `dist/Horror-Kids-<version>.mcaddon`
 - `dist/Cat-in-the-Hat-Deep-Down-Secrets-<version>.mcaddon`
+- `dist/Harry-Disease-<version>.mcaddon`
 
 Each `.mcaddon` contains that mod's two `.mcpack` files for one-step import.
 Every build recreates its archives, removing files deleted or moved since a
@@ -592,6 +622,8 @@ development_behavior_packs/HorrorKids/
 development_resource_packs/HorrorKids-Resources/
 development_behavior_packs/DeepDownSecrets/
 development_resource_packs/DeepDownSecrets-Resources/
+development_behavior_packs/HarryDisease/
+development_resource_packs/HarryDisease-Resources/
 ```
 
 Stale files are deleted only inside these development-pack directories.
@@ -645,8 +677,9 @@ make publish MOD=horror-kids
 `make publish` runs checks, requires a clean working tree on `main`, then pushes
 `main` and the selected mod's tag atomically. Kit Crafting uses `vX.Y.Z` tags;
 Horror Kids uses `horror-kids-vX.Y.Z`, Deep Down Secrets uses
-`deep-down-secrets-vX.Y.Z`, Horror Server uses `horror-server-vX.Y.Z`, and Poppy Playtime Kit Version uses
-`poppy-playtime-kit-version-vX.Y.Z`. Each tag builds and deploys the complete page. Ordinary
+`deep-down-secrets-vX.Y.Z`, Horror Server uses `horror-server-vX.Y.Z`, Poppy Playtime Kit Version uses
+`poppy-playtime-kit-version-vX.Y.Z`, and Harry Disease uses `harry-disease-vX.Y.Z`.
+Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.
 

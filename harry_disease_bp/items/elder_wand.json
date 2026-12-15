@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "harry_disease:elder_wand",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.harry_disease:elder_wand.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "harry_disease_elder_wand"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "epic",
+      "minecraft:glint": true,
+      "minecraft:tags": {
+        "tags": [
+          "harry_disease:legendary"
+        ]
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:cooldown": {
+        "category": "harry_disease_wind_charge",
+        "duration": 0.5
+      },
+      "harry_disease:wind_charge": {}
+    }
+  }
+}

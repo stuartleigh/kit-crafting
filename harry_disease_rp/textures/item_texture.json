@@ -1,0 +1,15 @@
+{
+  "resource_pack_name": "Harry Disease Resources",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "harry_disease_elder_wand": {
+      "textures": "textures/items/harry_disease_elder_wand"
+    },
+    "harry_disease_cloak_of_invisibility": {
+      "textures": "textures/items/harry_disease_cloak_of_invisibility"
+    },
+    "harry_disease_resurrection_stone": {
+      "textures": "textures/items/harry_disease_resurrection_stone"
+    }
+  }
+}

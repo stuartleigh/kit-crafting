@@ -62,7 +62,7 @@ class PackTests(unittest.TestCase):
         self.assertNotIn("{{", html)
         links = Links(html).downloads
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
-                                        "horror-server", "poppy-playtime-kit-version"})
+                                        "horror-server", "poppy-playtime-kit-version", "harry-disease"})
         self.assertEqual(len(links), len(MODS))
         for mod, link in zip(MODS, links):
             metadata_path = "version.json" if mod.id == "kit-crafting" else f"{mod.id}-version.json"
@@ -73,6 +73,74 @@ class PackTests(unittest.TestCase):
             self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
             self.assertEqual(metadata["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
             self.assertEqual(catalog[mod.id], {"name": mod.name, **metadata})
+
+    def test_harry_disease_pack_icons(self):
+        mod = next(mod for mod in MODS if mod.id == "harry-disease")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            icon = bp.read("pack_icon.png")
+            self.assertEqual(icon, rp.read("pack_icon.png"))
+            self.assertTrue(icon.startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertEqual(int.from_bytes(icon[16:20], "big"), 256)
+            self.assertEqual(int.from_bytes(icon[20:24], "big"), 256)
+
+    def test_harry_disease_legendary_items(self):
+        mod = next(mod for mod in MODS if mod.id == "harry-disease")
+        self.assertEqual(mod.tag(self.root), "harry-disease-v" + mod.version(self.root))
+        self.assertTrue((self.root / "_site/harry-disease.png").is_file())
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            self.assertIn("scripts/main.js", bp.namelist())
+            self.assertIn("scripts/relics.js", bp.namelist())
+            atlas = json.loads(rp.read("textures/item_texture.json"))["texture_data"]
+            names = rp.read("texts/en_US.lang").decode().splitlines()
+            commands = bp.read("functions/harry_disease.mcfunction").decode().splitlines()
+            icons = set()
+            for label in ("Elder Wand", "Cloak of Invisibility", "Resurrection Stone"):
+                slug = label.lower().replace(" ", "_")
+                ident = "harry_disease:" + slug
+                item = json.loads(bp.read(f"items/{slug}.json"))["minecraft:item"]
+                self.assertEqual(item["description"]["identifier"], ident)
+                self.assertEqual(item["description"]["menu_category"]["category"], "equipment")
+                self.assertIn(f"give @s {ident} 1", commands)
+                components = item["components"]
+                self.assertEqual(components["minecraft:max_stack_size"], 1)
+                self.assertEqual(components["minecraft:rarity"], "epic")
+                self.assertIn("harry_disease:legendary", components["minecraft:tags"]["tags"])
+                key = components["minecraft:display_name"]["value"]
+                self.assertIn(f"{key}={label}", names)
+                texture = components["minecraft:icon"]["textures"]["default"]
+                png = rp.read(atlas[texture]["textures"] + ".png")
+                self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
+                icons.add(png)
+                if slug == "cloak_of_invisibility":
+                    self.assertEqual(components["minecraft:wearable"]["slot"], "slot.armor.chest")
+                if slug == "elder_wand":
+                    self.assertEqual(components["minecraft:cooldown"]["duration"], 0.5)
+                    self.assertIn("harry_disease:wind_charge", components)
+                    self.assertNotIn("minecraft:durability", components)
+            self.assertEqual(len(icons), 3)
+
+    def test_harry_disease_crafting_grids(self):
+        mod = next(mod for mod in MODS if mod.id == "harry-disease")
+        grids = {
+            "elder_wand": ["D--", "-SD", "-S-"],
+            "cloak_of_invisibility": ["W-W", "WWW", "WWW"],
+            "resurrection_stone": ["---", "-G-", "---"],
+        }
+        ingredients = {"D": "diamond", "S": "stick", "W": "light_blue_wool", "G": "gold_nugget"}
+        with self.packed(mod, "bp") as bp:
+            for slug, grid in grids.items():
+                with self.subTest(item=slug):
+                    recipe = json.loads(bp.read(f"recipes/{slug}.json"))["minecraft:recipe_shaped"]
+                    ident = f"harry_disease:{slug}"
+                    self.assertEqual(recipe["description"]["identifier"], ident)
+                    self.assertEqual(recipe["tags"], ["crafting_table"])
+                    self.assertEqual(recipe["pattern"], [row.replace("-", " ") for row in grid])
+                    self.assertEqual(recipe["key"], {
+                        symbol: {"item": "minecraft:" + ingredients[symbol]}
+                        for symbol in set("".join(grid)) - {"-"}
+                    })
+                    self.assertEqual(recipe["unlock"], {"context": "AlwaysUnlocked"})
+                    self.assertEqual(recipe["result"], {"item": ident, "count": 1})
 
     def test_horror_server_spawn_eggs_resolve_to_textured_models(self):
         mod = next(mod for mod in MODS if mod.id == "horror-server")
