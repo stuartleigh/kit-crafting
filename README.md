@@ -10,7 +10,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
-| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby and Bobby BearHug | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
+| Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -73,7 +73,7 @@ her. Once everyone looks away, she can chase and lunge at players within 24 bloc
 
 Look for the **Toy Factory** in newly generated, flat plains. Spot the giant
 duck on the roof, follow the assembly line and hunt for a hidden prize chest.
-From 0.16.0, each new factory has one spot for each of the 14 characters. Come
+From 0.17.0, each new factory has one spot for each of the 15 characters. Come
 within 12 blocks to wake a toy. Its floor tile lights up and stays lit, even
 if you leave and return. Look for The Prototype in the tall hall at the back.
 Previously placed factories keep their original layout.
@@ -95,6 +95,16 @@ her bedroom. She's neutral and can't be led. On Easy or higher, she
 fights back with a hug if you hit her. Use **Spawn Bobby BearHug**
 in Creative or `/summon poppy_playtime_kit:bobby_bearhug` with cheats enabled.
 Rebuild her model and texture with `uv run scripts/generate_bobby_bearhug.py`.
+
+Look up above the orange and yellow sun beside the assembly line in a new
+Toy Factory. **DogDay** hangs from the ceiling until you get within five
+blocks. He drops onto his paws and chases visible Survival and Adventure
+players on Easy or higher. Use **Spawn DogDay** in a room with 5 to 12
+blocks of clear space between floor and ceiling to set up another ambush.
+Tap the floor, a wall or the ceiling. Without a suitable ceiling, the
+egg stays in your hand. The ceiling rule also applies to
+`/summon poppy_playtime_kit:dogday`
+with cheats enabled. Rebuild his model with `uv run scripts/generate_dogday.py`.
 
 With cheats enabled, stand on level ground and run `/function toy_factory`.
 It replaces blocks in a 29 × 37 area starting four blocks south (+Z) of you,

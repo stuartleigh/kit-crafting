@@ -1,0 +1,68 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.poppy_playtime_kit.dogday.hang": {
+      "loop": true,
+      "bones": {
+        "crawler": { "scale": [0,0,0] },
+        "head": {
+          "position": [0,6,3],
+          "rotation": [12,0,"-10 + 4 * math.sin(query.life_time * 87)"]
+        },
+        "left_ear": { "rotation": [-5,0,-8] },
+        "right_ear": { "rotation": [-5,0,8] },
+        "sun": { "position": [0,6,4.2], "rotation": [0,0,"6 * math.sin(query.life_time * 114)"] }
+      }
+    },
+    "animation.poppy_playtime_kit.dogday.fall": {
+      "loop": true,
+      "bones": {
+        "suspended": { "scale": [0,0,0] },
+        "head": { "rotation": [9,0,-6] },
+        "left_ear": { "rotation": [24,0,-35] },
+        "right_ear": { "rotation": [24,0,35] },
+        "left_arm": { "rotation": [-23,0,-12] },
+        "right_arm": { "rotation": [-23,0,12] },
+        "left_paw": { "rotation": [35,0,0] },
+        "right_paw": { "rotation": [35,0,0] }
+      }
+    },
+    "animation.poppy_playtime_kit.dogday.crawl": {
+      "loop": true,
+      "bones": {
+        "suspended": { "scale": [0,0,0] },
+        "body": { "rotation": [0, "-5 * variable.stride", 0] },
+        "head": { "rotation": [
+          "math.clamp(query.target_x_rotation, -9, 8) + 2 * math.sin(query.life_time * 90)",
+          "math.clamp(query.target_y_rotation, -18, 18) + 5 * variable.stride",
+          "-13 + 5 * math.sin(query.life_time * 75) + 3 * variable.stride"
+        ] },
+        "sun": { "rotation": [0, 0, "4 * math.sin(query.life_time * 100) + 10 * variable.stride"] },
+        "left_ear": { "rotation": ["-5 + 8 * variable.stride", 0, "-7 + 3 * math.sin(query.life_time * 112)"] },
+        "right_ear": { "rotation": ["-5 - 8 * variable.stride", 0, "7 - 3 * math.sin(query.life_time * 112)"] },
+        "left_arm": { "rotation": ["-30 * variable.stride", 0, 0] },
+        "right_arm": { "rotation": ["30 * variable.stride", 0, 0] },
+        "left_forearm": { "rotation": ["27 * variable.stride", 0, 0] },
+        "right_forearm": { "rotation": ["-27 * variable.stride", 0, 0] },
+        "left_paw": { "rotation": ["3 * variable.stride", 0, 0] },
+        "right_paw": { "rotation": ["-3 * variable.stride", 0, 0] }
+      }
+    },
+    "animation.poppy_playtime_kit.dogday.reach": {
+      "animation_length": 1,
+      "bones": {
+        "body": {
+          "position": { "0.0": [0,0,0], "0.25": [0,0,1.5], "0.55": [0,0,-4], "0.73": [0,0,-4], "1.0": [0,0,0] },
+          "rotation": { "0.0": [0,0,0], "0.25": [0,-9,0], "0.55": [0,10,0], "1.0": [0,0,0] }
+        },
+        "head": { "rotation": { "0.0": [0,0,0], "0.25": [4,8,-8], "0.55": [-6,-10,12], "1.0": [0,0,0] } },
+        "right_arm": { "rotation": { "0.0": [0,0,0], "0.25": [-24,0,20], "0.55": [-77,0,4], "0.7": [-68,0,4], "1.0": [0,0,0] } },
+        "right_forearm": { "rotation": { "0.0": [0,0,0], "0.25": [-26,0,0], "0.55": [54,0,-16], "0.7": [53,0,-16], "1.0": [0,0,0] } },
+        "right_paw": { "rotation": { "0.0": [0,0,0], "0.25": [18,0,0], "0.55": [-51,0,12], "0.73": [21,0,5], "1.0": [0,0,0] } },
+        "left_ear": { "rotation": { "0.0": [0,0,0], "0.45": [28,0,-8], "0.7": [-12,0,0], "1.0": [0,0,0] } },
+        "right_ear": { "rotation": { "0.0": [0,0,0], "0.45": [28,0,8], "0.7": [-12,0,0], "1.0": [0,0,0] } },
+        "sun": { "rotation": { "0.0": [0,0,0], "0.4": [24,0,0], "0.7": [-21,0,0], "1.0": [0,0,0] } }
+      }
+    }
+  }
+}

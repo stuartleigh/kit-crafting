@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { checkDogDayEgg, hangDogDay } from "../poppy_playtime_kit_bp/scripts/dogday.js";
 import { wakeToy } from "../poppy_playtime_kit_bp/scripts/factory.js";
 
 function readPack(path) {
@@ -17,10 +18,11 @@ function factoryTile(toy) {
         typeId: tile.description.identifier,
         permutation: { getState: key => key === "poppy_playtime_kit:toy" ? toy : undefined },
         location: { x: -5, y: 61, z: 12 },
-        offset: () => ({ isAir: true }),
+        offset: ({ y }) => ({ isAir: toy !== "dogday" || (y > 0 && y <= 8) }),
         setType(typeId) { this.typeId = typeId; },
     };
     const dimension = {
+        getBlock({ y }) { return block.offset({ x: 0, y: y - block.location.y, z: 0 }); },
         getPlayers({ location, maxDistance }) {
             return players.filter(({ location: p }) =>
                 Math.hypot(p.x - location.x, p.y - location.y, p.z - location.z) <= maxDistance);
@@ -31,7 +33,7 @@ function factoryTile(toy) {
 }
 
 test("every toy wakes once when players arrive together and stays gone on revisits", () => {
-    assert.equal(new Set(toys).size, 14);
+    assert.equal(new Set(toys).size, 15);
     assert.equal(tile.components["minecraft:tick"].looping, true);
     for (const toy of toys) {
         const event = factoryTile(toy);
@@ -48,7 +50,7 @@ test("every toy wakes once when players arrive together and stays gone on revisi
         wakeToy(event);
         players.push({ location: { x: -10, y: 62, z: 12.5 } });
         wakeToy(event);
-        assert.deepEqual(spawned, [{ id, location: { x: -4.5, y: 62, z: 12.5 } }]);
+        assert.deepEqual(spawned, [{ id, location: { x: -4.5, y: toy === "dogday" ? 67 : 62, z: 12.5 } }]);
     }
 });
 
@@ -97,6 +99,131 @@ test("Miss Delight still fits under the new lab floor", () => {
     event.players.push({ location: { x: 0, y: 62, z: 12 } });
     wakeToy(event);
     assert.equal(event.spawned.length, 1);
+});
+
+test("DogDay waits for the whole drop beneath the factory ceiling to be clear", () => {
+    const event = factoryTile("dogday");
+    const components = readPack("entities/dogday.json")["minecraft:entity"].components;
+    assert.ok(components["minecraft:collision_box"].height < 2);
+    event.players.push({ location: { x: 0, y: 62, z: 12 } });
+    event.block.offset = ({ y }) => ({ isAir: y !== 7 });
+    wakeToy(event);
+    assert.equal(event.spawned.length, 0);
+    event.block.offset = ({ y }) => ({ isAir: y > 0 });
+    wakeToy(event);
+    assert.equal(event.spawned.length, 0);
+    assert.equal(event.block.typeId, tile.description.identifier);
+    event.block.offset = ({ y }) => ({ isAir: y > 0 && y <= 8 });
+    wakeToy(event);
+    wakeToy(event);
+    assert.deepEqual(event.spawned, [{
+        id: "poppy_playtime_kit:dogday",
+        location: { x: -4.5, y: 67, z: 12.5 },
+    }]);
+});
+
+function room(height) {
+    return {
+        getBlock({ x, y, z }) {
+            return { isAir: x === -5 && z === 12 && y >= 62 && y < 62 + height };
+        },
+        getPlayers: () => [{ location: { x: 2, y: 62, z: 12 } }],
+    };
+}
+
+test("DogDay's egg checks the space against the tapped face before it is used", () => {
+    for (const [blockFace, x, y, z] of [
+        ["Up", -5, 61, 12], ["Down", -5, 70, 12],
+        ["North", -5, 63, 13], ["South", -5, 63, 11],
+        ["West", -4, 63, 12], ["East", -6, 63, 12],
+    ]) {
+        const event = {
+            blockFace, block: { location: { x, y, z }, dimension: room(8) },
+            itemStack: { typeId: "poppy_playtime_kit:dogday_spawn_egg" }, cancel: false,
+        };
+        checkDogDayEgg(event);
+        assert.equal(event.cancel, false, blockFace);
+        event.block.dimension = room(Infinity);
+        checkDogDayEgg(event);
+        assert.equal(event.cancel, true, blockFace);
+        event.cancel = false;
+        event.itemStack.typeId = "poppy_playtime_kit:bobby_bearhug_spawn_egg";
+        checkDogDayEgg(event);
+        assert.equal(event.cancel, false);
+    }
+});
+
+function spawnDogDay(height, start = 62, canHang = true) {
+    const entity = {
+        location: { x: -4.5, y: start, z: 12.5 },
+        dimension: room(height),
+        tryTeleport(anchor, options) {
+            if (!canHang) return false;
+            this.location = anchor;
+            this.facing = options.facingLocation;
+            return true;
+        },
+        clearVelocity() { this.still = true; },
+        remove() { this.removed = true; },
+    };
+    hangDogDay(entity);
+    return entity;
+}
+
+test("DogDay hangs three blocks below the roof from floor and ceiling egg spawns", () => {
+    for (const height of [5, 8, 12]) {
+        for (const start of [62, 61 + height]) {
+            const entity = spawnDogDay(height, start);
+            assert.ok(!entity.removed);
+            assert.equal(entity.still, true);
+            assert.equal(entity.location.y, 62 + height - 3);
+            assert.equal(entity.facing.x, 2);
+        }
+    }
+});
+
+test("DogDay cannot spawn on the ground if the ceiling or teleport check fails", () => {
+    for (const height of [2, 4, 13, Infinity]) {
+        assert.ok(spawnDogDay(height).removed);
+    }
+    assert.ok(spawnDogDay(8, 62, false).removed);
+});
+
+test("DogDay waits for players, drops safely and only starts chasing after landing", () => {
+    const dog = readPack("entities/dogday.json")["minecraft:entity"];
+    const groups = new Set();
+    const poseKey = "poppy_playtime_kit:pose";
+    let pose = dog.description.properties[poseKey].default;
+    function fire(name) {
+        const event = dog.events[name];
+        for (const key of event.remove?.component_groups ?? []) groups.delete(key);
+        for (const key of event.add?.component_groups ?? []) groups.add(key);
+        pose = event.set_property?.[poseKey] ?? pose;
+        return Object.assign({}, ...[...groups].map(key => dog.component_groups[key]));
+    }
+    const hanging = fire("minecraft:entity_spawned");
+    assert.equal(pose, "hang");
+    assert.equal(hanging["minecraft:physics"].has_gravity, false);
+    assert.ok(!hanging["minecraft:behavior.delayed_attack"]);
+    const timer = hanging["minecraft:timer"];
+    assert.ok(timer.time >= 1 && !timer.looping);
+    const watching = fire(timer.time_down_event.event);
+    const sensor = watching["minecraft:entity_sensor"];
+    assert.ok(sensor.find_players_only);
+    const [nearby] = sensor.subsensors;
+    assert.deepEqual(nearby.range, [5, 12]);
+    const falling = fire(nearby.event);
+    assert.equal(pose, "fall");
+    assert.ok(falling["minecraft:physics"].has_gravity);
+    assert.equal(falling["minecraft:damage_sensor"].triggers[0].deals_damage, "no");
+    assert.ok(!falling["minecraft:behavior.nearest_attackable_target"]);
+    const landing = falling["minecraft:environment_sensor"].triggers[0];
+    assert.ok(landing.filters.any_of.some(f => f.test === "on_ground"));
+    const chasing = fire(landing.event);
+    assert.equal(pose, "crawl");
+    assert.ok(chasing["minecraft:behavior.nearest_attackable_target"]);
+    assert.ok(chasing["minecraft:behavior.delayed_attack"]);
+    assert.equal(groups.size, 1);
 });
 
 test("Bobby only targets attackers, keeps her hug and cannot be led", () => {

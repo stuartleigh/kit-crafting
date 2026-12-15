@@ -1,0 +1,97 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:dogday",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "poppy_playtime_kit:pose": { "type": "enum", "values": ["crawl", "hang", "fall"], "default": "hang", "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["poppy_playtime_kit", "mob"] },
+      "minecraft:persistent": {},
+      "minecraft:nameable": {},
+      "minecraft:health": { "value": 40, "max": 40 },
+      "minecraft:collision_box": { "width": 0.98, "height": 1.8 }
+    },
+    "component_groups": {
+      "poppy_playtime_kit:suspended": {
+        "minecraft:physics": { "has_gravity": false },
+        "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+        "minecraft:knockback_resistance": { "value": 1 },
+        "minecraft:timer": {
+          "looping": false, "time": 1.25,
+          "time_down_event": { "event": "poppy_playtime_kit:watch", "target": "self" }
+        }
+      },
+      "poppy_playtime_kit:watching": {
+        "minecraft:entity_sensor": {
+          "find_players_only": true, "relative_range": false,
+          "subsensors": [{
+            "range": [5, 12],
+            "event_filters": { "test": "is_family", "subject": "other", "value": "player" },
+            "event": "poppy_playtime_kit:drop"
+          }]
+        }
+      },
+      "poppy_playtime_kit:falling": {
+        "minecraft:physics": { "has_gravity": true },
+        "minecraft:damage_sensor": { "triggers": [{ "cause": "fall", "deals_damage": "no" }] },
+        "minecraft:environment_sensor": {
+          "triggers": [{
+            "filters": { "any_of": [{ "test": "on_ground" }, { "test": "in_water" }] },
+            "event": "poppy_playtime_kit:land"
+          }]
+        }
+      },
+      "poppy_playtime_kit:crawling": {
+        "minecraft:physics": { "has_gravity": true },
+        "minecraft:movement": { "value": 0.23 },
+        "minecraft:movement.basic": {},
+        "minecraft:navigation.walk": { "avoid_water": true },
+        "minecraft:jump.static": {},
+        "minecraft:behavior.float": { "priority": 0 },
+        "minecraft:follow_range": { "value": 16 },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 1,
+          "must_see": true,
+          "entity_types": [{
+            "max_dist": 16,
+            "reevaluate_description": true,
+            "filters": {
+              "all_of": [
+                { "test": "is_family", "subject": "other", "value": "player" },
+                { "test": "is_difficulty", "operator": "!=", "value": "peaceful" }
+              ]
+            }
+          }]
+        },
+        "minecraft:attack": { "damage": 5 },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 2, "attack_duration": 1, "hit_delay_pct": 0.55, "track_target": true
+        },
+        "minecraft:behavior.look_at_player": { "priority": 3, "look_distance": 10 }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["poppy_playtime_kit:suspended"] }
+      },
+      "poppy_playtime_kit:watch": {
+        "add": { "component_groups": ["poppy_playtime_kit:watching"] }
+      },
+      "poppy_playtime_kit:drop": {
+        "remove": { "component_groups": ["poppy_playtime_kit:suspended", "poppy_playtime_kit:watching"] },
+        "add": { "component_groups": ["poppy_playtime_kit:falling"] },
+        "set_property": { "poppy_playtime_kit:pose": "fall" }
+      },
+      "poppy_playtime_kit:land": {
+        "remove": { "component_groups": ["poppy_playtime_kit:falling"] },
+        "add": { "component_groups": ["poppy_playtime_kit:crawling"] },
+        "set_property": { "poppy_playtime_kit:pose": "crawl" }
+      }
+    }
+  }
+}

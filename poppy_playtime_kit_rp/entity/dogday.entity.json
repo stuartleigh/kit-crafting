@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "poppy_playtime_kit:dogday",
+      "materials": { "default": "entity_emissive" },
+      "textures": { "default": "textures/entity/dogday" },
+      "geometry": { "default": "geometry.poppy_playtime_kit.dogday" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#E68A31", "overlay_color": "#873625" },
+      "animations": {
+        "hang": "animation.poppy_playtime_kit.dogday.hang",
+        "fall": "animation.poppy_playtime_kit.dogday.fall",
+        "crawl": "animation.poppy_playtime_kit.dogday.crawl",
+        "reach": "animation.poppy_playtime_kit.dogday.reach",
+        "attack": "controller.animation.poppy_playtime_kit.dogday.attack"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = query.is_delayed_attacking ? 0 : math.sin(query.modified_distance_moved * 148) * math.clamp(query.modified_move_speed, 0, 1);"
+        ],
+        "animate": [
+          { "hang": "query.property('poppy_playtime_kit:pose') == 'hang'" },
+          { "fall": "query.property('poppy_playtime_kit:pose') == 'fall'" },
+          { "crawl": "query.property('poppy_playtime_kit:pose') == 'crawl'" },
+          "attack"
+        ]
+      }
+    }
+  }
+}

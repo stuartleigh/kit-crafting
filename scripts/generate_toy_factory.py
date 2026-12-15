@@ -32,6 +32,7 @@ TOYS = {
     (5, 6, 10): "doctor",
     (24, 2, 8): "yarnaby",
     (23, 8, 28): "bobby_bearhug",
+    (16, 2, 14): "dogday",
 }
 RED, BLUE, NAVY = "red_concrete", "light_blue_concrete", "blue_concrete"
 WHITE, YELLOW, BLACK = "white_concrete", "yellow_concrete", "black_concrete"
@@ -220,6 +221,10 @@ def secret_lab():
 
 
 def assembly_line():
+    # Sun rays around the tile directly below DogDay.
+    for dx, dz in product(range(-1, 2), repeat=2):
+        blocks[16 + dx, 2, 14 + dz] = "orange_concrete" if dx and dz else YELLOW
+
     # Hazard stripes flank the rollers. Three toy robots in stages of assembly.
     for x in range(10, 26):
         for z in (16, 20):
@@ -324,6 +329,10 @@ def check_access():
     assert TOYS[24, 2, 8] == "yarnaby" and blocks[24, 2, 9] == BLUE
     for x, y, z in product(range(21, 25), (3, 4), (8, 9)):
         assert blocks[x, y, z] == "air", "Blocked gift doorway"
+    assert (16, 14) in reachable and TOYS[16, 2, 14] == "dogday"
+    for x in range(15, 18):
+        assert blocks[x, 11, 14] != "air", "Missing ceiling above DogDay"
+        assert all(blocks[x, y, 14] == "air" for y in range(3, 11)), "Blocked DogDay drop"
     # Check both the headroom for each jump and the path to the two benches.
     for x, y, z in LAB_STEPS:
         assert blocks[x, y, z] == LIGHT

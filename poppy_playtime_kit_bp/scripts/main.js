@@ -1,12 +1,25 @@
 import { system, world } from "@minecraft/server";
 import "./doey.js";
 import { startGulp } from "./gulp.js";
+import { checkDogDayEgg, hangDogDay } from "./dogday.js";
 import { wakeToy } from "./factory.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
     blockComponentRegistry.registerCustomComponent("poppy_playtime_kit:wake_toy", {
         onTick: wakeToy,
     });
+});
+
+world.beforeEvents.playerInteractWithBlock.subscribe(event => {
+    if (!checkDogDayEgg(event) || !event.isFirstEvent) return;
+    const player = event.player;
+    system.run(() => {
+        if (player.isValid) player.onScreenDisplay.setActionBar("DogDay needs a ceiling! Try a room 5 to 12 blocks high.");
+    });
+});
+
+world.afterEvents.entitySpawn.subscribe(({ entity }) => {
+    if (entity.typeId === "poppy_playtime_kit:dogday") hangDogDay(entity);
 });
 
 world.afterEvents.entityHurt.subscribe(event => {

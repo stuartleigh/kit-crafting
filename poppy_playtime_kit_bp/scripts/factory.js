@@ -1,5 +1,7 @@
+import { dogDayAnchor } from "./dogday.js";
+
 const wideToys = new Set(["pj_pug_a_pillar", "mommy_long_legs", "angry_mommy_long_legs", "monster_doey"]);
-const minimumHeight = { prototype: 9, doctor: 3, miss_delight: 3 };
+const minimumHeight = { prototype: 9, doctor: 3, miss_delight: 3, dogday: 8 };
 
 // The adjacent blue stripe turns with the present. Centre the mane in the
 // two-block entrance and face out along the trail for all four rotations.
@@ -48,7 +50,10 @@ export function wakeToy({ block, dimension }) {
             if (!block.offset({ x: stripe.x, y, z: stripe.z })?.isAir) return;
         }
     }
-    const entity = dimension.spawnEntity("poppy_playtime_kit:" + toy, location);
+    // Leave the tile armed if someone has broken the roof.
+    const spawn = toy === "dogday" ? dogDayAnchor(dimension, location) : location;
+    if (!spawn) return;
+    const entity = dimension.spawnEntity("poppy_playtime_kit:" + toy, spawn);
     block.setType("minecraft:sea_lantern");
     if (stripe) entity.setRotation({ x: 0, y: stripe.yaw });
 }
