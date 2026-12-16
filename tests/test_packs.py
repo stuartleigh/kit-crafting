@@ -62,7 +62,8 @@ class PackTests(unittest.TestCase):
         self.assertNotIn("{{", html)
         links = Links(html).downloads
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
-                                        "horror-server", "poppy-playtime-kit-version", "harry-disease"})
+                                        "horror-server", "poppy-playtime-kit-version", "harry-disease",
+                                        "folklore-legends"})
         self.assertEqual(len(links), len(MODS))
         for mod, link in zip(MODS, links):
             metadata_path = "version.json" if mod.id == "kit-crafting" else f"{mod.id}-version.json"
@@ -73,6 +74,100 @@ class PackTests(unittest.TestCase):
             self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
             self.assertEqual(metadata["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
             self.assertEqual(catalog[mod.id], {"name": mod.name, **metadata})
+
+    def test_folklore_legends_spawn_eggs_and_models(self):
+        mod = next(mod for mod in MODS if mod.id == "folklore-legends")
+        self.assertEqual(mod.tag(self.root), "folklore-legends-v" + mod.version(self.root))
+        self.assertTrue((self.root / "_site/folklore-legends.png").is_file())
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            self.assertEqual(bp.read("pack_icon.png"), rp.read("pack_icon.png"))
+            clips = json.loads(rp.read("animations/folklore_legends.animation.json"))["animations"]
+            manifest = json.loads(bp.read("manifest.json"))
+            script, = (module for module in manifest["modules"] if module["type"] == "script")
+            self.assertIn('from "./brewing.js"', bp.read(script["entry"]).decode())
+            self.assertIn('from "./cauldrons.js"', bp.read(script["entry"]).decode())
+            self.assertIn("scripts/cauldrons.js", bp.namelist())
+            pour = "animation.folklore_legends.cuca.pour"
+            self.assertIn(pour, bp.read("scripts/brewing.js").decode())
+            languages = json.loads(rp.read("texts/languages.json"))
+            self.assertTrue({"en_US", "pt_BR"} <= set(languages))
+            for name in ("curupira", "saci", "cuca"):
+                with self.subTest(legend=name):
+                    ident = "folklore_legends:" + name
+                    mob = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
+                    self.assertEqual(mob["description"]["identifier"], ident)
+                    self.assertTrue(mob["description"]["is_spawnable"])
+                    self.assertTrue(mob["description"]["is_summonable"])
+                    client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
+                    self.assertEqual(client["identifier"], ident)
+                    self.assertIn("spawn_egg", client)
+                    for lang in languages:
+                        labels = dict(line.split("=", 1) for line in rp.read(f"texts/{lang}.lang").decode().splitlines())
+                        self.assertIn(name.title(), labels[f"entity.{ident}.name"])
+                        self.assertIn(name.title(), labels[f"item.spawn_egg.entity.{ident}.name"])
+                    path = f"models/entity/folklore_legends/{name}.geo.json"
+                    model, = json.loads(rp.read(path))["minecraft:geometry"]
+                    desc = model["description"]
+                    self.assertEqual(client["geometry"]["default"], desc["identifier"])
+                    skin = rp.read(client["textures"]["default"] + ".png")
+                    width, height = desc["texture_width"], desc["texture_height"]
+                    self.assertEqual(int.from_bytes(skin[16:20], "big"), width)
+                    self.assertEqual(int.from_bytes(skin[20:24], "big"), height)
+                    bones = {bone["name"] for bone in model["bones"]}
+                    if name == "cuca":
+                        self.assertIn("gourd", clips[pour]["bones"])
+                        self.assertLessEqual(set(clips[pour]["bones"]), bones)
+                    if name == "saci":
+                        self.assertEqual({b for b in bones if b.endswith("leg")}, {"leg"})
+                    for bone in model["bones"]:
+                        if "parent" in bone:
+                            self.assertIn(bone["parent"], bones)
+                        for cube in bone.get("cubes", []):
+                            for face in cube["uv"].values():
+                                x, y = face["uv"]
+                                w, h = face["uv_size"]
+                                self.assertTrue(0 <= x < x+w <= width and 0 <= y < y+h <= height)
+                    for layer in client["scripts"]["animate"]:
+                        alias = layer if isinstance(layer, str) else next(iter(layer))
+                        clip = clips[client["animations"][alias]]
+                        self.assertLessEqual(set(clip["bones"]), bones)
+
+    def test_folklore_legends_encounters(self):
+        mod = next(mod for mod in MODS if mod.id == "folklore-legends")
+        with self.packed(mod, "bp") as bp:
+            for name in ("curupira", "saci", "cuca"):
+                with self.subTest(legend=name):
+                    mob = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
+                    rule = json.loads(bp.read(f"spawn_rules/{name}.json"))["minecraft:spawn_rules"]
+                    self.assertEqual(rule["description"]["identifier"], mob["description"]["identifier"])
+                    condition, = rule["conditions"]
+                    self.assertIn("minecraft:spawns_on_surface", condition)
+                    biome = condition["minecraft:biome_filter"]
+                    tags = {tag["value"] for tag in biome.get("any_of", [biome])}
+                    self.assertEqual(tags, {"swamp"} if name == "cuca" else {"forest", "jungle"})
+                    event = mob["events"][condition["minecraft:spawn_event"]["event"]]
+                    natural, = event["add"]["component_groups"]
+                    manual, = mob["events"]["minecraft:entity_spawned"]["add"]["component_groups"]
+                    self.assertIn(manual, event["remove"]["component_groups"])
+                    self.assertIn("minecraft:despawn", mob["component_groups"][natural])
+                    self.assertIn("minecraft:persistent", mob["component_groups"][manual])
+                    components = mob["components"]
+                    if name == "saci":
+                        self.assertIn("minecraft:movement.skip", components)
+                        self.assertIn("minecraft:behavior.avoid_mob_type", components)
+                        self.assertNotIn("minecraft:attack", components)
+                        continue
+                    target, = components["minecraft:behavior.nearest_attackable_target"]["entity_types"]
+                    filters = target["filters"]["all_of"]
+                    family = "player" if name == "cuca" else "monster"
+                    self.assertIn({"test": "is_family", "subject": "other", "value": family}, filters)
+                    if name == "cuca":
+                        self.assertEqual(condition["minecraft:difficulty_filter"]["min"], "easy")
+                        self.assertIn("minecraft:behavior.ranged_attack", components)
+                        self.assertEqual(components["minecraft:shooter"]["def"], "minecraft:splash_potion")
+                    else:
+                        self.assertIn("minecraft:behavior.melee_attack", components)
+                        self.assertEqual(components["minecraft:attack"]["damage"], 6)
 
     def test_harry_disease_pack_icons(self):
         mod = next(mod for mod in MODS if mod.id == "harry-disease")

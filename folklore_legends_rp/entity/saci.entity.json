@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "folklore_legends:saci",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/folklore_legends/saci"
+      },
+      "geometry": {
+        "default": "geometry.folklore_legends.saci"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#C01931",
+        "overlay_color": "#42212B"
+      },
+      "animations": {
+        "look": "animation.folklore_legends.look",
+        "idle": "animation.folklore_legends.saci.idle",
+        "skip": "animation.folklore_legends.saci.skip"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.breath = math.sin(query.life_time * 142.0);"
+        ],
+        "animate": [
+          "look",
+          "idle",
+          {
+            "skip": "query.modified_move_speed > 0.01 || !query.is_on_ground"
+          }
+        ]
+      }
+    }
+  }
+}

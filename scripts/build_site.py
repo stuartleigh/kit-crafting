@@ -11,8 +11,8 @@ def build_site(root=ROOT):
     site = root / "_site"
     site.mkdir(exist_ok=True)
     template = (root / "site/index.html").read_text()
-    shutil.copyfile(root / "site/horror-server-lineup.jpg", site / "horror-server-lineup.jpg")
-    shutil.copyfile(root / "site/harry-disease.png", site / "harry-disease.png")
+    for image in ("horror-server-lineup.jpg", "harry-disease.png", "folklore-legends.png"):
+        shutil.copyfile(root / "site" / image, site / image)
     catalog = {}
     for mod in MODS:
         version = mod.version(root)

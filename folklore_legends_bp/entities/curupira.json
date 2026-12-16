@@ -1,0 +1,128 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "folklore_legends:curupira",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "folklore_legends:manual": {
+        "minecraft:persistent": {}
+      },
+      "folklore_legends:natural": {
+        "minecraft:despawn": {
+          "despawn_from_distance": {}
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "curupira",
+          "folklore_legends",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.65,
+        "height": 1.85
+      },
+      "minecraft:health": {
+        "value": 36,
+        "max": 36
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:movement": {
+        "value": 0.3
+      },
+      "minecraft:navigation.walk": {
+        "can_walk": true,
+        "can_path_over_water": true
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:follow_range": {
+        "value": 24
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "must_see_forget_duration": 4,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "monster"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "creeper"
+                }
+              ]
+            },
+            "max_dist": 16,
+            "reevaluate_description": true
+          }
+        ]
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:attack": {
+        "damage": 6
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 2,
+        "track_target": true,
+        "speed_multiplier": 1.1
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 5,
+        "speed_multiplier": 0.75,
+        "interval": 60
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 9,
+        "probability": 0.06
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 7
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "folklore_legends:manual"
+          ]
+        }
+      },
+      "folklore_legends:natural_spawn": {
+        "remove": {
+          "component_groups": [
+            "folklore_legends:manual"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "folklore_legends:natural"
+          ]
+        }
+      }
+    }
+  }
+}

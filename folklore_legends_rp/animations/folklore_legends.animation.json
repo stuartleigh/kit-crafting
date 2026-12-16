@@ -1,0 +1,116 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.folklore_legends.look": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": ["math.clamp(query.target_x_rotation, -22, 22)", "math.clamp(query.target_y_rotation, -48, 48)", 0] }
+      }
+    },
+    "animation.folklore_legends.walk": {
+      "loop": true,
+      "bones": {
+        "left_leg": { "rotation": ["32 * variable.stride", 0, 0] },
+        "right_leg": { "rotation": ["-32 * variable.stride", 0, 0] },
+        "left_arm": { "rotation": ["-19 * variable.stride", 0, 0] },
+        "right_arm": { "rotation": ["19 * variable.stride", 0, 0] },
+        "body": { "rotation": [0, "6 * variable.stride", 0], "position": [0, "0.7 * math.abs(variable.stride)", 0] }
+      }
+    },
+    "animation.folklore_legends.curupira.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "position": [0, "0.23 * variable.breath", 0] },
+        "left_arm": { "rotation": [-5, 0, "-9 - 3 * variable.breath"] },
+        "right_arm": { "rotation": [-5, 0, "9 + 3 * variable.breath"] },
+        "flames": {
+          "rotation": ["3 * math.sin(query.life_time * 297)", 0, "6 * math.sin(query.life_time * 325)"],
+          "scale": [1, "1 + 0.1 * math.sin(query.life_time * 600) + 0.04 * math.sin(query.life_time * 829)", 1]
+        }
+      }
+    },
+    "animation.folklore_legends.curupira.strike": {
+      "loop": true,
+      "bones": {
+        "body": { "rotation": [0, "-22 * math.sin(variable.attack_time * 360)", 0] },
+        "right_arm": { "rotation": ["-118 * math.sin(math.sqrt(variable.attack_time) * 180)", 0, 0] }
+      }
+    },
+    "animation.folklore_legends.saci.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "rotation": [0, "5 * variable.breath", "-4 + 3 * variable.breath"] },
+        "right_arm": { "rotation": [-14, 0, "38 + 6 * variable.breath"] },
+        "left_arm": { "rotation": [10, 0, "-26 - 6 * variable.breath"] },
+        "cap": { "rotation": [0, 0, "6 * variable.breath"] },
+        "sash": { "rotation": ["9 * variable.breath", "12 * variable.breath", 0] },
+        "wind": { "rotation": [0, "query.life_time * 218", 0], "position": [0, "0.45 * variable.breath", 0] }
+      }
+    },
+    "animation.folklore_legends.saci.skip": {
+      "loop": true,
+      "bones": {
+        "body": { "rotation": [13, 0, 0] },
+        "leg": { "rotation": ["query.is_on_ground ? 0 : 32", 0, 0] },
+        "right_arm": { "rotation": [-32, 0, 20] },
+        "left_arm": { "rotation": [32, 0, -20] },
+        "cap": { "rotation": ["query.is_on_ground ? -8 : 12", 0, 0] },
+        "sash": { "rotation": [0, -32, -20] },
+        "wind": { "rotation": [0, "query.life_time * 320", 0] }
+      }
+    },
+    "animation.folklore_legends.cuca.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "rotation": ["3 + 2 * variable.breath", 0, 0] },
+        "right_arm": { "rotation": ["-12 + 5 * variable.breath", 0, 10] },
+        "left_arm": { "rotation": ["-24 - 4 * variable.breath", 0, -9] },
+        "jaw": { "rotation": ["4 + 3 * variable.breath", 0, 0] },
+        "left_hair": { "rotation": ["3 * variable.breath", 0, -5] },
+        "right_hair": { "rotation": ["3 * variable.breath", 0, 5] },
+        "tail": { "rotation": [0, "18 * math.sin(query.life_time * 105)", 0] }
+      }
+    },
+    "animation.folklore_legends.cuca.pour": {
+      "animation_length": 1.0,
+      "override_previous_animation": true,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [3, 0, 0],
+            "0.45": [8, 3, 0],
+            "0.7": [8, 3, 0],
+            "1.0": [3, 0, 0]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [-24, 0, -9],
+            "0.3": [-86, 0, -9],
+            "0.5": [-88, 16, 0],
+            "0.7": [-88, 16, 0],
+            "1.0": [-24, 0, -9]
+          }
+        },
+        "gourd": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.3": [38, 0, 0],
+            "0.5": [112, 0, 0],
+            "0.7": [112, 0, 0],
+            "0.9": [0, 0, 0]
+          }
+        },
+        "jaw": { "rotation": { "0.0": [4, 0, 0], "0.5": [16, 0, 0], "1.0": [4, 0, 0] } }
+      }
+    },
+    "animation.folklore_legends.cuca.cast": {
+      "loop": true,
+      "bones": {
+        "left_arm": { "rotation": ["-34 - 4 * variable.breath", -12, -13] },
+        "right_arm": { "rotation": [-28, 0, 5] },
+        "jaw": { "rotation": ["9 + 5 * variable.breath", 0, 0] }
+      }
+    }
+  }
+}

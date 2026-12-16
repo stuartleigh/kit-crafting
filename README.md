@@ -12,6 +12,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
 | Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 | Harry Disease | Elder Wand, Cloak of Invisibility and Resurrection Stone | `harry_disease_bp/`, `harry_disease_rp/` |
+| Folklore Legends | Curupira, Saci and Cuca the crocodile witch from Brazilian folklore | `folklore_legends_bp/`, `folklore_legends_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -20,6 +21,56 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Folklore Legends
+
+![Curupira, Saci and Cuca in the forest](site/folklore-legends.png)
+
+[Watch the three models in motion](artifacts/folklore-legends-motion.gif)
+
+Search Creative for each legend’s spawn egg or use the commands below with
+cheats on. Mob and egg names are available in English and Brazilian Portuguese.
+
+| Legend | Encounter | Command |
+| --- | --- | --- |
+| Curupira | Follow the flame crest in bright forests and jungles. His feet point backwards. He has 18 hearts, resists fire and strikes nearby monsters for 6 base damage. He leaves creepers alone. | `/summon folklore_legends:curupira` |
+| Saci | Look for a red cap and swirling leaves in bright forests and jungles. He has 8 hearts and skips away on one leg when you come within 5 blocks. | `/summon folklore_legends:saci` |
+| Cuca the Crocodile Witch | Look for white hair and yellow eyes in dark swamps on Easy or higher. She has 20 hearts and throws splash potions of Slowness at a distance and Harming up close. | `/summon folklore_legends:cuca` |
+
+**[Watch Cuca brew a potion](artifacts/folklore-legends-brewing.gif)** (model preview).
+Fill a cauldron with water and spawn Cuca beside it. Once a second she looks
+for the nearest water-filled cauldron she can see within two blocks. When
+she tips her gourd, watch the sparks above the cauldron for a clue. The
+liquid keeps Minecraft’s own potion colour. **Jump into the centre of the
+cauldron** to get the effect yourself, or collect a splash potion with a
+glass bottle.
+
+| Sparks | Potion | Chance per batch |
+| --- | --- | --- |
+| Blue | Slowness | 16% |
+| Red | Healing | 16% |
+| Green | Poison | 16% |
+| Gold | Fire Resistance | 16% |
+| Purple | Harming | 16% |
+| Rainbow | Swiftness, Leaping, Regeneration, Strength or Water Breathing | 20% total, 4% each |
+
+Each player gets the effect once per landing. Jump out and back in for
+another dose. Jumping leaves the liquid in place, and everyone gets the
+same effect, even with rainbow sparks. Healing and Harming act immediately.
+After upgrading from 0.3.0, have Cuca brew a fresh batch to enable jumping.
+
+Every bottle from one batch has the same effect. Empty the cauldron and
+refill it with water for another roll. Cuca leaves empty cauldrons, lava,
+powder snow and existing potions alone.
+
+With mob spawning enabled, the legends can appear alone on the surface.
+Wild legends can despawn at a distance. Eggs and summons give you persistent
+legends. Keep Curupira and Cuca apart if you want to see both up close.
+
+Rebuild the three models and skins with `uv run scripts/generate_folklore_legends.py`.
+Brewing uses the stable `@minecraft/server` 2.4.0 API. The lineup is a model
+render. Natural spawns, movement, combat, brewing and cauldron landings
+still need an in-game check in Minecraft Education.
 
 ## Harry Disease
 
@@ -605,6 +656,7 @@ the other mods' versions stay unchanged. `make` always builds all mods:
 - `dist/Horror-Kids-<version>.mcaddon`
 - `dist/Cat-in-the-Hat-Deep-Down-Secrets-<version>.mcaddon`
 - `dist/Harry-Disease-<version>.mcaddon`
+- `dist/Folklore-Legends-<version>.mcaddon`
 
 Each `.mcaddon` contains that mod's two `.mcpack` files for one-step import.
 Every build recreates its archives, removing files deleted or moved since a
@@ -624,6 +676,8 @@ development_behavior_packs/DeepDownSecrets/
 development_resource_packs/DeepDownSecrets-Resources/
 development_behavior_packs/HarryDisease/
 development_resource_packs/HarryDisease-Resources/
+development_behavior_packs/FolkloreLegends/
+development_resource_packs/FolkloreLegends-Resources/
 ```
 
 Stale files are deleted only inside these development-pack directories.
@@ -678,7 +732,8 @@ make publish MOD=horror-kids
 `main` and the selected mod's tag atomically. Kit Crafting uses `vX.Y.Z` tags;
 Horror Kids uses `horror-kids-vX.Y.Z`, Deep Down Secrets uses
 `deep-down-secrets-vX.Y.Z`, Horror Server uses `horror-server-vX.Y.Z`, Poppy Playtime Kit Version uses
-`poppy-playtime-kit-version-vX.Y.Z`, and Harry Disease uses `harry-disease-vX.Y.Z`.
+`poppy-playtime-kit-version-vX.Y.Z`, Harry Disease uses `harry-disease-vX.Y.Z`
+and Folklore Legends uses `folklore-legends-vX.Y.Z`.
 Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.

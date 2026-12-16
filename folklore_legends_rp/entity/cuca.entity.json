@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "folklore_legends:cuca",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/folklore_legends/cuca"
+      },
+      "geometry": {
+        "default": "geometry.folklore_legends.cuca"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#275742",
+        "overlay_color": "#D1DBED"
+      },
+      "animations": {
+        "look": "animation.folklore_legends.look",
+        "idle": "animation.folklore_legends.cuca.idle",
+        "walk": "animation.folklore_legends.walk",
+        "cast": "animation.folklore_legends.cuca.cast"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.breath = math.sin(query.life_time * 142.0);",
+          "variable.stride = math.sin(query.modified_distance_moved * 48.0) * math.clamp(query.modified_move_speed, 0.0, 1.0);"
+        ],
+        "animate": [
+          "look",
+          "idle",
+          "walk",
+          {
+            "cast": "query.has_target"
+          }
+        ]
+      }
+    }
+  }
+}

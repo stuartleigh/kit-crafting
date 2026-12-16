@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "folklore_legends:curupira",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/folklore_legends/curupira"
+      },
+      "geometry": {
+        "default": "geometry.folklore_legends.curupira"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#5C291B",
+        "overlay_color": "#FF9E17"
+      },
+      "animations": {
+        "look": "animation.folklore_legends.look",
+        "idle": "animation.folklore_legends.curupira.idle",
+        "walk": "animation.folklore_legends.walk",
+        "strike": "animation.folklore_legends.curupira.strike"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.breath = math.sin(query.life_time * 142.0);",
+          "variable.stride = math.sin(query.modified_distance_moved * 48.0) * math.clamp(query.modified_move_speed, 0.0, 1.0);"
+        ],
+        "animate": [
+          "look",
+          "idle",
+          "walk",
+          {
+            "strike": "variable.attack_time > 0.0"
+          }
+        ]
+      }
+    }
+  }
+}

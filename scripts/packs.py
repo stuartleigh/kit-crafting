@@ -45,6 +45,8 @@ MODS = (
         (("@minecraft/server", "2.0.0"),)),
     Mod("harry-disease", "Harry Disease", "Harry-Disease", "harry_disease", "HarryDisease",
         "harry-disease-v", (("@minecraft/server", "2.0.0"),)),
+    Mod("folklore-legends", "Folklore Legends", "Folklore-Legends", "folklore_legends",
+        "FolkloreLegends", "folklore-legends-v", (("@minecraft/server", "2.4.0"),)),
 )
 
 

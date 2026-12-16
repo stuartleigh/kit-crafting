@@ -1,0 +1,118 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "folklore_legends:saci",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "folklore_legends:manual": {
+        "minecraft:persistent": {}
+      },
+      "folklore_legends:natural": {
+        "minecraft:despawn": {
+          "despawn_from_distance": {}
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "saci",
+          "folklore_legends",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 1.5
+      },
+      "minecraft:health": {
+        "value": 16,
+        "max": 16
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:movement": {
+        "value": 0.32
+      },
+      "minecraft:navigation.walk": {
+        "can_walk": true,
+        "can_path_over_water": true
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:movement.skip": {},
+      "minecraft:jump.dynamic": {
+        "regular_skip_data": {
+          "animation_duration": 6,
+          "height": 0.25,
+          "distance_scale": 1.1,
+          "jump_delay": 7
+        },
+        "fast_skip_data": {
+          "animation_duration": 4,
+          "height": 0.32,
+          "distance_scale": 1.5,
+          "jump_delay": 2
+        }
+      },
+      "minecraft:behavior.avoid_mob_type": {
+        "priority": 1,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            "max_dist": 5,
+            "walk_speed_multiplier": 1.2,
+            "sprint_speed_multiplier": 1.5
+          }
+        ]
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 5,
+        "speed_multiplier": 0.75,
+        "interval": 60
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 9,
+        "probability": 0.06
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 7
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "folklore_legends:manual"
+          ]
+        }
+      },
+      "folklore_legends:natural_spawn": {
+        "remove": {
+          "component_groups": [
+            "folklore_legends:manual"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "folklore_legends:natural"
+          ]
+        }
+      }
+    }
+  }
+}
