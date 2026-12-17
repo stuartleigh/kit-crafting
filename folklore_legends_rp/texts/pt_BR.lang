@@ -4,3 +4,5 @@ entity.folklore_legends:saci.name=Saci
 item.spawn_egg.entity.folklore_legends:saci.name=Invocar Saci
 entity.folklore_legends:cuca.name=Cuca, a Bruxa Jacaré
 item.spawn_egg.entity.folklore_legends:cuca.name=Invocar Cuca, a Bruxa Jacaré
+entity.folklore_legends:mula_sem_cabeca.name=Mula sem Cabeça
+item.spawn_egg.entity.folklore_legends:mula_sem_cabeca.name=Invocar Mula sem Cabeça

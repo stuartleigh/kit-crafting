@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Folklore Legends",
-    "description": "Meet Curupira, Saci and Cuca the crocodile witch from Brazilian folklore.",
+    "description": "Meet Curupira, Saci, Cuca and Mula sem Cabe\u00e7a from Brazilian folklore.",
     "uuid": "082a5989-33fc-4cac-b9b2-371535f42eb7",
     "version": [
       0,
-      4,
-      1
+      5,
+      0
     ],
     "min_engine_version": [
       1,
@@ -21,8 +21,8 @@
       "uuid": "3ac1a2c7-8e9b-4283-b98e-b75bbb09f2a4",
       "version": [
         0,
-        4,
-        1
+        5,
+        0
       ]
     },
     {
@@ -31,8 +31,8 @@
       "uuid": "a1c9b38d-b369-487c-8ce9-72ec96e0798d",
       "version": [
         0,
-        4,
-        1
+        5,
+        0
       ],
       "entry": "scripts/main.js"
     }
@@ -42,8 +42,8 @@
       "uuid": "ccf7ebd8-3de0-4ad6-871a-da3675199179",
       "version": [
         0,
-        4,
-        1
+        5,
+        0
       ]
     },
     {

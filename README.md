@@ -12,7 +12,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
 | Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 | Harry Disease | Elder Wand, Cloak of Invisibility and Resurrection Stone | `harry_disease_bp/`, `harry_disease_rp/` |
-| Folklore Legends | Curupira, Saci and Cuca the crocodile witch from Brazilian folklore | `folklore_legends_bp/`, `folklore_legends_rp/` |
+| Folklore Legends | Curupira, Saci, Cuca and Mula sem Cabeça from Brazilian folklore | `folklore_legends_bp/`, `folklore_legends_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -24,9 +24,9 @@ and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
 
 ## Folklore Legends
 
-![Curupira, Saci and Cuca in the forest](site/folklore-legends.png)
+![Curupira, Saci, Cuca and Mula sem Cabeça in the forest](site/folklore-legends.png)
 
-[Watch the three models in motion](artifacts/folklore-legends-motion.gif)
+[Watch Mula sem Cabeça gallop and rear](artifacts/mula-sem-cabeca.gif) · [Watch Curupira, Saci and Cuca](artifacts/folklore-legends-motion.gif)
 
 Search Creative for each legend’s spawn egg or use the commands below with
 cheats on. Mob and egg names are available in English and Brazilian Portuguese.
@@ -36,6 +36,7 @@ cheats on. Mob and egg names are available in English and Brazilian Portuguese.
 | Curupira | Follow the flame crest in bright forests and jungles. His feet point backwards. He has 18 hearts, resists fire and strikes nearby monsters for 6 base damage. He leaves creepers alone. | `/summon folklore_legends:curupira` |
 | Saci | Look for a red cap and swirling leaves in bright forests and jungles. He has 8 hearts and skips away on one leg when you come within 5 blocks. | `/summon folklore_legends:saci` |
 | Cuca the Crocodile Witch | Look for white hair and yellow eyes in dark swamps on Easy or higher. She has 20 hearts and throws splash potions of Slowness at a distance and Harming up close. | `/summon folklore_legends:cuca` |
+| Mula sem Cabeça (Headless Mule) | Look for glowing hooves in dark plains and savannas on Easy or higher. She has 24 hearts and charges players she spots within 20 blocks. When she rears up, dodge the 6-damage hoof strike. She is immune to fire and her flames leave the terrain untouched. | `/summon folklore_legends:mula_sem_cabeca` |
 
 **[Watch Cuca brew a potion](artifacts/folklore-legends-brewing.gif)** (model preview).
 Fill a cauldron with water and spawn Cuca beside it. Once a second she looks
@@ -65,9 +66,10 @@ powder snow and existing potions alone.
 
 With mob spawning enabled, the legends can appear alone on the surface.
 Wild legends can despawn at a distance. Eggs and summons give you persistent
-legends. Keep Curupira and Cuca apart if you want to see both up close.
+legends. Keep Curupira away from Cuca and Mula sem Cabeça while inspecting
+their models. He targets both as monsters.
 
-Rebuild the three models and skins with `uv run scripts/generate_folklore_legends.py`.
+Rebuild the four models and skins with `uv run scripts/generate_folklore_legends.py`.
 Brewing uses the stable `@minecraft/server` 2.4.0 API. The lineup is a model
 render. Natural spawns, movement, combat, brewing and cauldron landings
 still need an in-game check in Minecraft Education.

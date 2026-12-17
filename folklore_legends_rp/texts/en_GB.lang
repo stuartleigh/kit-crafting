@@ -4,3 +4,5 @@ entity.folklore_legends:saci.name=Saci
 item.spawn_egg.entity.folklore_legends:saci.name=Spawn Saci
 entity.folklore_legends:cuca.name=Cuca the Crocodile Witch
 item.spawn_egg.entity.folklore_legends:cuca.name=Spawn Cuca the Crocodile Witch
+entity.folklore_legends:mula_sem_cabeca.name=Mula sem Cabeça (Headless Mule)
+item.spawn_egg.entity.folklore_legends:mula_sem_cabeca.name=Spawn Mula sem Cabeça (Headless Mule)

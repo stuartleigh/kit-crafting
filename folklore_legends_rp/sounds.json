@@ -1,0 +1,17 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "folklore_legends:mula_sem_cabeca": {
+        "volume": 0.8,
+        "pitch": [0.68, 0.85],
+        "events": {
+          "ambient": "mob.horse.donkey.angry",
+          "hurt": "mob.horse.donkey.hit",
+          "death": "mob.horse.donkey.death",
+          "step": "mob.horse.soft",
+          "attack.strong": "mob.horse.angry"
+        }
+      }
+    }
+  }
+}

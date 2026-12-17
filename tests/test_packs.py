@@ -91,7 +91,7 @@ class PackTests(unittest.TestCase):
             self.assertIn(pour, bp.read("scripts/brewing.js").decode())
             languages = json.loads(rp.read("texts/languages.json"))
             self.assertTrue({"en_US", "pt_BR"} <= set(languages))
-            for name in ("curupira", "saci", "cuca"):
+            for name in ("curupira", "saci", "cuca", "mula_sem_cabeca"):
                 with self.subTest(legend=name):
                     ident = "folklore_legends:" + name
                     mob = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
@@ -101,10 +101,11 @@ class PackTests(unittest.TestCase):
                     client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
                     self.assertEqual(client["identifier"], ident)
                     self.assertIn("spawn_egg", client)
+                    label = "Mula sem Cabeça" if name == "mula_sem_cabeca" else name.title()
                     for lang in languages:
                         labels = dict(line.split("=", 1) for line in rp.read(f"texts/{lang}.lang").decode().splitlines())
-                        self.assertIn(name.title(), labels[f"entity.{ident}.name"])
-                        self.assertIn(name.title(), labels[f"item.spawn_egg.entity.{ident}.name"])
+                        self.assertIn(label, labels[f"entity.{ident}.name"])
+                        self.assertIn(label, labels[f"item.spawn_egg.entity.{ident}.name"])
                     path = f"models/entity/folklore_legends/{name}.geo.json"
                     model, = json.loads(rp.read(path))["minecraft:geometry"]
                     desc = model["description"]
@@ -132,10 +133,37 @@ class PackTests(unittest.TestCase):
                         clip = clips[client["animations"][alias]]
                         self.assertLessEqual(set(clip["bones"]), bones)
 
+    def test_mula_sem_cabeca_rears_before_striking(self):
+        mod = next(mod for mod in MODS if mod.id == "folklore-legends")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            mob = json.loads(bp.read("entities/mula_sem_cabeca.json"))["minecraft:entity"]
+            components = mob["components"]
+            self.assertIn("minecraft:fire_immune", components)
+            self.assertEqual(components["minecraft:health"]["max"], 48)
+            self.assertEqual(components["minecraft:attack"]["damage"], 6)
+            attack = components["minecraft:behavior.delayed_attack"]
+            self.assertTrue(attack["track_target"])
+            self.assertAlmostEqual(attack["attack_duration"] * attack["hit_delay_pct"], 0.9)
+            sounds = json.loads(rp.read("sounds.json"))["entity_sounds"]["entities"]
+            self.assertIn(attack["sound_event"], sounds[mob["description"]["identifier"]]["events"])
+            client = json.loads(rp.read("entity/mula_sem_cabeca.entity.json"))["minecraft:client_entity"]["description"]
+            self.assertIn("query.is_delayed_attacking", " ".join(client["scripts"]["pre_animation"]))
+            self.assertEqual(client["materials"]["default"], "entity_emissive")
+            skin = rp.read(client["textures"]["default"] + ".png")
+            self.assertEqual(skin[25], 6)  # RGBA PNG carries the glow mask in its alpha channel.
+            clips = json.loads(rp.read("animations/folklore_legends.animation.json"))["animations"]
+            gallop = clips[client["animations"]["gallop"]]["bones"]
+            rear = clips[client["animations"]["rear"]]["bones"]
+            for side in ("left", "right"):
+                self.assertIn(f"fore_{side}_hoof", gallop)
+                self.assertIn(f"hind_{side}_hoof", gallop)
+                self.assertIn(f"fore_{side}_knee", rear)
+                self.assertNotIn(f"hind_{side}", rear)
+
     def test_folklore_legends_encounters(self):
         mod = next(mod for mod in MODS if mod.id == "folklore-legends")
         with self.packed(mod, "bp") as bp:
-            for name in ("curupira", "saci", "cuca"):
+            for name in ("curupira", "saci", "cuca", "mula_sem_cabeca"):
                 with self.subTest(legend=name):
                     mob = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
                     rule = json.loads(bp.read(f"spawn_rules/{name}.json"))["minecraft:spawn_rules"]
@@ -144,7 +172,8 @@ class PackTests(unittest.TestCase):
                     self.assertIn("minecraft:spawns_on_surface", condition)
                     biome = condition["minecraft:biome_filter"]
                     tags = {tag["value"] for tag in biome.get("any_of", [biome])}
-                    self.assertEqual(tags, {"swamp"} if name == "cuca" else {"forest", "jungle"})
+                    habitats = {"cuca": {"swamp"}, "mula_sem_cabeca": {"plains", "savanna"}}
+                    self.assertEqual(tags, habitats.get(name, {"forest", "jungle"}))
                     event = mob["events"][condition["minecraft:spawn_event"]["event"]]
                     natural, = event["add"]["component_groups"]
                     manual, = mob["events"]["minecraft:entity_spawned"]["add"]["component_groups"]
@@ -159,13 +188,16 @@ class PackTests(unittest.TestCase):
                         continue
                     target, = components["minecraft:behavior.nearest_attackable_target"]["entity_types"]
                     filters = target["filters"]["all_of"]
-                    family = "player" if name == "cuca" else "monster"
+                    family = "monster" if name == "curupira" else "player"
                     self.assertIn({"test": "is_family", "subject": "other", "value": family}, filters)
-                    if name == "cuca":
+                    if family == "player":
                         self.assertEqual(condition["minecraft:difficulty_filter"]["min"], "easy")
+                        self.assertEqual(condition["minecraft:brightness_filter"]["max"], 7)
+                        self.assertIn({"test": "is_difficulty", "operator": "!=", "value": "peaceful"}, filters)
+                    if name == "cuca":
                         self.assertIn("minecraft:behavior.ranged_attack", components)
                         self.assertEqual(components["minecraft:shooter"]["def"], "minecraft:splash_potion")
-                    else:
+                    elif name == "curupira":
                         self.assertIn("minecraft:behavior.melee_attack", components)
                         self.assertEqual(components["minecraft:attack"]["damage"], 6)
 

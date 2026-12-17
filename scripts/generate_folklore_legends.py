@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["pillow"]
 # ///
-"""Build the three Folklore Legends models and their pixel texture atlases.
+"""Build the Folklore Legends models and their pixel texture atlases.
 
 Run with uv run scripts/generate_folklore_legends.py. Coordinates are in
 sixteenths of a block. Boxes are centred on x/z and measured from the feet.
@@ -29,7 +29,11 @@ PALETTE = {
     "silver": "b1bdd5", "snow": "e6ecf6", "grey": "818eac",
     "cocoa": "553040", "robe": "844238", "trim": "bc643a", "amber": "b25316",
     "breeze": "92dfc4",
+    "basalt": "2c1b25", "cinder": "50302e", "iron": "231926", "copper": "a45124",
+    "lava": "f7490c", "blaze": "ff9812", "lemon": "ffdb32", "whitehot": "fffaae",
 }
+# The headless mule uses entity_emissive. Lower alpha means more light.
+HEAT = {"lava": 80, "blaze": 36, "lemon": 18, "whitehot": 8}
 INK = {"k": "black", "w": "cream", "i": "ivory", "y": "sun", "s": "shade",
        "g": "gold", "o": "ember", "a": "sienna"}
 
@@ -91,10 +95,10 @@ CHEST = """
 
 
 class Model:
-    def __init__(self, name):
+    def __init__(self, name, emissive=False):
         self.name = name
         self.bones = {}
-        self.skin = Image.new("RGB", (SIZE, SIZE), "#26192a")
+        self.skin = Image.new("RGBA" if emissive else "RGB", (SIZE, SIZE), "#26192a")
         self.tiles = {}
         self.x = self.y = self.row = 0
         self.random = Random(name)
@@ -108,6 +112,9 @@ class Model:
 
     def tile(self, color, w, h, panel=None):
         w, h = max(1, round(w*2)), max(1, round(h*2))
+        # Share a few sizes of luminous swatch across the tapered flame tips.
+        if color in HEAT:
+            w, h = min(w, 6), min(h, 6)
         key = color, w, h, panel
         if key in self.tiles:
             return self.tiles[key]
@@ -118,7 +125,7 @@ class Model:
             self.x = self.row = 0
         if self.y + h + 2 > SIZE:
             raise ValueError("Texture atlas full")
-        tile = Image.new("RGB", (w, h))
+        tile = Image.new(self.skin.mode, (w, h))
         for j, row in enumerate(rows):
             for i, mark in enumerate(row):
                 material = color if mark == "." else INK[mark]
@@ -129,7 +136,12 @@ class Model:
                     light += .09 - .16*j/h - .09*(j == h-1)
                 if w > 4 and i in (0, w-1):
                     light -= .07
-                tile.putpixel((i, j), tuple(min(255, round(c*(1+light))) for c in rgb))
+                pixel = tuple(min(255, round(c*(1+light))) for c in rgb)
+                if tile.mode == "RGBA":
+                    pixel += (HEAT.get(material, 255),)
+                tile.putpixel((i, j), pixel)
+        if color in ("basalt", "cinder") and min(w, h) >= 8:
+            self.fissures(tile)
         x, y = self.x+1, self.y+1
         self.skin.paste(tile.resize((w+2, h+2), Image.Resampling.NEAREST), (x-1, y-1))
         self.skin.paste(tile, (x, y))
@@ -137,6 +149,22 @@ class Model:
         self.row = max(self.row, h+2)
         self.tiles[key] = {"uv": [x, y], "uv_size": [w, h]}
         return self.tiles[key]
+
+    def fissures(self, tile):
+        """Branching, one-texel seams with hotter cores on the mule's coat."""
+        w, h = tile.size
+        for _ in range(max(1, w*h//175)):
+            x, y = self.random.randrange(w), self.random.randrange(h)
+            dx = self.random.choice([-1, 1])
+            for step in range(min(w, h)):
+                if not (0 <= x < w and 0 <= y < h):
+                    break
+                tile.putpixel((x, y), self.random.choice([
+                    (172, 52, 10, 125), (239, 82, 7, 75), (255, 145, 22, 40)]))
+                if step == 3 and 1 <= x < w-1 and y+1 < h:
+                    tile.putpixel((x-dx, y+1), (225, 70, 6, 85))
+                x += self.random.choice([0, dx, dx])
+                y += self.random.choice([0, 1, 1])
 
     def box(self, bone, color, x, y, z, w, h, d, panel=None, tilt=None):
         uv = {"north": self.tile(color, w, h, panel), "south": self.tile(color, w, h),
@@ -152,6 +180,8 @@ class Model:
                 "texture_width": SIZE, "texture_height": SIZE,
                 "visible_bounds_width": 4, "visible_bounds_height": 4,
                 "visible_bounds_offset": [0, 1.25, 0]}
+        if self.name == "mula_sem_cabeca":
+            desc.update(visible_bounds_width=5, visible_bounds_height=5, visible_bounds_offset=[0, 1.75, 0])
         model = {"format_version": "1.12.0", "minecraft:geometry": [
             {"description": desc, "bones": list(self.bones.values())}]}
         geo = RP / f"models/entity/folklore_legends/{self.name}.geo.json"
@@ -348,6 +378,101 @@ def cuca():
     return m
 
 
+def mule_leg(m, sign, side, front):
+    """Separate shoulder/hip, knee/hock and hoof pivots for each leg."""
+    box = m.box
+    name = ("fore_" if front else "hind_") + side
+    knee, hoof = name + "_knee", name + "_hoof"
+    x, z = sign*4.1, -9 if front else 9
+    joint = z + (0 if front else 1.5)
+    m.bone(name, "body" if front else "root", x, 19, z)
+    box(name, "cinder", x, 13, z, 4.9, 10, 6 if front else 7.5, tilt=[-9 if front else 12, 0, 0])
+    box(name, "basalt", x, 8.2, (joint+z)/2, 3.8, 7.2, 4.15, tilt=[0 if front else 16, 0, 0])
+    m.bone(knee, name, x, 8.8, joint)
+    box(knee, "iron", x, 7.5, joint, 4.15, 2.65, 4.6)
+    box(knee, "cinder", x, 2.5, joint, 3, 5.6, 3.3)
+    box(knee, "copper", x, 6.8, joint, 3.8, .85, 4)
+    box(knee, "iron", x, 4, joint, 3.8, 2.8, 4.15)
+    box(knee, "blaze", x, 4.3, joint, 3.9, .48, 4.26)
+    box(knee, "copper", x, 5.3, joint-2.4, 1.6, 1.6, 2.25, tilt=[-24, 0, 0])
+    box(knee, "lemon", x, 6.05, joint-3.45, .8, .85, .95, tilt=[-24, 0, 0])
+    m.bone(hoof, knee, x, 3.2, joint)
+    for y, width, height, color in [(2.5, 3.4, 1.55, "lava"), (1.45, 3.9, 1.25, "blaze"),
+                                     (.48, 4.4, 1, "lemon"), (0, 4.55, .5, "whitehot")]:
+        box(hoof, color, x, y, joint-.65+y*.2, width, height, width+1.05)
+
+
+def mula_sem_cabeca():
+    m = Model("mula_sem_cabeca", emissive=True)
+    box = m.box
+    # The trunk rears about the hips so both back hooves stay planted.
+    m.bone("body", "root", 0, 19, 9)
+    box("body", "basalt", 0, 14.5, 0, 11.6, 10.8, 24)
+    box("body", "cinder", 0, 15.6, 9, 12.6, 10.7, 9)
+    box("body", "cinder", 0, 15.4, -8.6, 12.3, 11, 9.2)
+    box("body", "basalt", 0, 16, -12.65, 9, 9.3, 3, tilt=[-12, 0, 0])
+    box("body", "iron", 0, 13.4, -.5, 9.4, 3, 15)
+    box("body", "iron", 0, 24.8, 0, 6.7, 1.25, 18)
+    for sign, side in SIDES:
+        mule_leg(m, sign, side, True)
+        mule_leg(m, sign, side, False)
+
+    # Three tarnished collar plates with incandescent edges.
+    m.bone("collar", "body", 0, 24, -9.5)
+    for i in range(3):
+        width, y, z = 12-i*1.35, 23.6+2.32*i, -10.5-i*1.3
+        box("collar", "iron", 0, y, z, width, 3.7, width-.4, tilt=[26, 0, 0])
+        box("collar", "copper", 0, y+1.8, z-.25, width+.45, 1.3, width, tilt=[26, 0, 0])
+        box("collar", "blaze", 0, y+2.8, z-.74, width+.25, .45, width-.15, tilt=[26, 0, 0])
+    for sign, _ in SIDES:
+        box("collar", "copper", sign*6.1, 24.8, -11.8, .7, 2.1, 2.1, tilt=[45, 0, 0])
+        box("collar", "lemon", sign*6.5, 25.3, -11.8, .4, 1.1, 1.1, tilt=[45, 0, 0])
+
+    # No solid head. A white-hot core and swept ribbons form the apparition.
+    m.bone("flame", "collar", 0, 30, -14)
+    box("flame", "blaze", 0, 29, -14, 7.3, 8, 7.4, tilt=[19, 0, 0])
+    box("flame", "lemon", 0, 32, -15.3, 8.2, 6.5, 8, tilt=[-9, 0, 0])
+    box("flame", "whitehot", 0, 32.3, -18.95, 2.5, 5.8, 1.9)
+    box("flame", "lemon", 0, 36, -17.5, 5.8, 4.5, 4, tilt=[-20, 0, 0])
+    for sign, _ in SIDES:
+        box("flame", "whitehot", sign*3.8, 34, -17, 1.35, 1.55, 4.9, tilt=[-24, 0, 0])
+        box("flame", "blaze", sign*3.85, 36, -16.6, 1.6, 1.4, 5.6, tilt=[-24, 0, 0])
+    for i, (z, y, width, length) in enumerate([(-12, 36.6, 8, 10), (-5, 37.2, 6, 9),
+                                               (1.7, 36.1, 4.8, 8), (8, 35.4, 3, 6.7),
+                                               (13, 36.3, 1.6, 4.8)]):
+        bone = "plume_" + str(i)
+        m.bone(bone, "flame" if i == 0 else "plume_" + str(i-1), 0, y, z-length/2)
+        for k, color in enumerate(("lava", "blaze", "lemon")):
+            if i+k > 4:
+                continue
+            box(bone, color, 0, y+width*(.3-.26*k), z-k*.85, width+.25*k,
+                width*.46, length+.45, tilt=[(14, -7, -13, 6, 24)[i], 0, 0])
+        if i < 4:
+            # Stagger the fire tips so the plume reads as flowing fire in profile.
+            for s, _ in SIDES:
+                lift = (3, 1.4, 2.3, 1.1)[i] + s*.55
+                box(bone, "blaze", s*width*.34, y+width*.38, z+s*1.8,
+                    width*.44, lift+1.7, 2.75, tilt=[-43, 0, 0])
+                box(bone, "lemon", s*width*.45, y+width*.29, z+s*1.8-1,
+                    width*.25, lift+1, 1.6, tilt=[-47, 0, 0])
+                box(bone, "whitehot", s*width*.59, y+width*.04, z-1,
+                    .8, 1, length*.61, tilt=[14-i*6, 0, 0])
+                box(bone, "lava", s*(width*.42), y+width*.57+lift+.85,
+                    z+2+s*1.8, .86, 1.2, .92, tilt=[-40, 0, 0])
+        box(bone, "lemon", 1-i*.4, y+width+1.6, z+2, .82, .86, 1.3)
+    m.bone("tail", "body", 0, 23, 12)
+    box("tail", "iron", 0, 20.8, 15, 4.1, 4.5, 6, tilt=[12, 0, 0])
+    for i, (z, y, pitch) in enumerate([(18, 21, -10), (21.8, 19.2, -32),
+                                       (25.4, 17.3, -19), (29, 17, 9)]):
+        bone = "tail_tip" if i >= 2 else "tail"
+        if i == 2:
+            m.bone(bone, "tail", 0, 19, 23)
+        box(bone, "cinder", 0, y-1.5, z, 4-i*.65, 4.65-i*.8, 5, tilt=[pitch, 0, 0])
+        box(bone, "lava", 0, y+.85-i*.42, z, 4.2-i*.65, 1.3, 5.2, tilt=[pitch, 0, 0])
+        box(bone, "blaze", 0, y+1.85-i*.5, z, 3.9-i*.65, .8, 5.1, tilt=[pitch, 0, 0])
+    return m
+
+
 if __name__ == "__main__":
-    for create in (curupira, saci, cuca):
+    for create in (curupira, saci, cuca, mula_sem_cabeca):
         create().save()
