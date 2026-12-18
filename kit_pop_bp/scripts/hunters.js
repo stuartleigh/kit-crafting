@@ -2,7 +2,7 @@ const DISC = "kitpop:encore";
 const RADIUS = 12;
 
 /** @param {typeof import("@minecraft/server")} server */
-export function registerKitPop({ world, system, EntityDamageCause }) {
+export function registerKitPop({ world, system, GameMode }) {
     const jukeboxes = new Map();
 
     // Track positions, never hold a Block across chunk unloads. Read the actual
@@ -34,24 +34,14 @@ export function registerKitPop({ world, system, EntityDamageCause }) {
         }
     }, 4);
 
-    system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
-        itemComponentRegistry.registerCustomComponent("kitpop:throw", {
-            onUse({ source, itemStack }) {
-                itemStack?.getComponent("minecraft:cooldown")?.startCooldown(source);
-                source.playSound("random.bow", { pitch: 1.5 });
-                const [hit] = source.getEntitiesFromViewDirection({
-                    families: ["monster"], maxDistance: 18, ignoreBlockCollision: false,
-                }).sort((a, b) => a.distance - b.distance);
-                if (!hit) return;
-                const start = source.getHeadLocation();
-                const aim = source.getViewDirection();
-                for (let d = 0.75; d < hit.distance; d += 0.75) {
-                    source.dimension.spawnParticle("minecraft:endrod", {
-                        x: start.x + aim.x * d, y: start.y + aim.y * d, z: start.z + aim.z * d,
-                    });
-                }
-                hit.entity.applyDamage(7, { cause: EntityDamageCause.entityAttack, damagingEntity: source });
-            },
-        });
+    // The native throwable handles launch, collision and damage even on a miss.
+    // Return the single-use stack to its own slot, preserving enchantments.
+    world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
+        if (itemStack.typeId !== "kitpop:star_knives") return;
+        source.playSound("random.bow", { pitch: 1.5 });
+        if (source.getGameMode() === GameMode.Creative) return;
+        const inventory = source.getComponent("minecraft:inventory")?.container;
+        const slot = source.selectedSlotIndex;
+        if (inventory && !inventory.getItem(slot)) inventory.setItem(slot, itemStack);
     });
 }

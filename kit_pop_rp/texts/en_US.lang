@@ -12,3 +12,7 @@ entity.kitpop:bass_drop.name=Bass Drop Demon
 item.spawn_egg.entity.kitpop:bass_drop.name=Spawn Bass Drop Demon
 entity.kitpop:hollow_conductor.name=Gwi-ma
 item.spawn_egg.entity.kitpop:hollow_conductor.name=Spawn Gwi-ma
+item.kitpop:gwi_ma_egg.name=Gwi-ma Spawn Egg (Kit-Pop)
+item.kitpop:feedback_egg.name=Feedback Demon Spawn Egg (Kit-Pop)
+item.kitpop:static_egg.name=Static Demon Spawn Egg (Kit-Pop)
+item.kitpop:bass_drop_egg.name=Bass Drop Demon Spawn Egg (Kit-Pop)

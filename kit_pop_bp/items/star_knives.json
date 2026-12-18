@@ -28,7 +28,13 @@
         "category": "kitpop_knives",
         "duration": 0.5
       },
-      "kitpop:throw": {}
+      "minecraft:interact_button": "Throw",
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "kitpop:throwing_star"
+      }
     }
   }
 }

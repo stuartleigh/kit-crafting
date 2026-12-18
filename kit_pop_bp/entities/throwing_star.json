@@ -1,0 +1,51 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "kitpop:throwing_star",
+      "is_spawnable": false,
+      "is_summonable": false,
+      "spawn_category": "misc"
+    },
+    "component_groups": {
+      "kitpop:expired": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "power": 1.5,
+        "gravity": 0,
+        "inertia": 1,
+        "angle_offset": 0,
+        "on_hit": {
+          "impact_damage": {
+            "damage": 7,
+            "filter": "monster"
+          },
+          "remove_on_hit": {}
+        }
+      },
+      "minecraft:timer": {
+        "looping": false,
+        "time": 0.6,
+        "time_down_event": {
+          "event": "kitpop:expire",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "kitpop:expire": {
+        "add": {
+          "component_groups": ["kitpop:expired"]
+        }
+      }
+    }
+  }
+}

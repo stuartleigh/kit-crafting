@@ -66,6 +66,43 @@ def encore():
     return pic
 
 
+def spawn_eggs():
+    # Each shell has a distinct glyph so the eggs are recognizable in the hotbar.
+    shell = (
+        "      ####      ",
+        "     #hbbc#     ",
+        "    #hhbbbc#    ",
+        "   #hhbbbbbc#   ",
+        "   #hbbbbbbc#   ",
+        "  #hbbbbbbbbc#  ",
+        "  #bbbbbbbbbc#  ",
+        " #hbbbbbbbbbbc# ",
+        " #bbbbbbbbbbbc# ",
+        " #bbbbbbbbbbbc# ",
+        " #bbbbbbbbbbcc# ",
+        " #cbbbbbbbbccc# ",
+        "  #cbbbbbbccc#  ",
+        "  #ccbbbccccc#  ",
+        "   ##cccccc##   ",
+        "     ######     ",
+    )
+    for name, base, accent, glyph in (
+        ("gwi_ma", "6923b8", "ff48d3", ("*       *", "**     **", "*********", " *#*#*#* ", "  *****  ")),
+        ("feedback", "862669", "ff89c3", (" **   ** ", "**** ****", "*********", "  *****  ", "    *    ")),
+        ("static", "393b9f", "70fff1", ("    ***  ", "   ***   ", "  *****  ", "    **   ", "   **    ")),
+        ("bass_drop", "622a8c", "ffbc48", ("    *    ", "   ***   ", "  *****  ", "   ***   ", "    *    ")),
+    ):
+        palette = {"#": tint(ink), "h": tint(base, 1.7), "b": tint(base), "c": tint(base, 0.6), "*": tint(accent)}
+        egg = Image.new("RGBA", (16, 16))
+        for art, dx, dy in ((shell, 0, 0), (glyph, 3, 6)):
+            for y, row in enumerate(art, dy):
+                for x, pixel in enumerate(row, dx):
+                    if pixel != " ":
+                        egg.putpixel((x, y), palette[pixel])
+        egg.putpixel((6, 2), tint(white))
+        save(egg, RP / "textures/items/kitpop" / f"{name}_egg.png")
+
+
 def stage(w, h):
     image = Image.new("RGB", (w, h))
     p = ImageDraw.Draw(image)
@@ -103,6 +140,7 @@ if __name__ == "__main__":
     items = {"star_knives": zoey(), "prism_sword": rumi(), "comet_glaive": mira(), "encore": encore()}
     for name, sprite in items.items():
         save(sprite, RP / "textures/items/kitpop" / f"{name}.png")
+    spawn_eggs()
     labels = dict(
         line.split("=", 1) for line in (RP / "texts/en_US.lang").read_text().splitlines() if "=" in line
     )

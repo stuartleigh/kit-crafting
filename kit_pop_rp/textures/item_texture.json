@@ -13,6 +13,18 @@
     },
     "kitpop_encore": {
       "textures": "textures/items/kitpop/encore"
+    },
+    "kitpop_gwi_ma_egg": {
+      "textures": "textures/items/kitpop/gwi_ma_egg"
+    },
+    "kitpop_feedback_egg": {
+      "textures": "textures/items/kitpop/feedback_egg"
+    },
+    "kitpop_static_egg": {
+      "textures": "textures/items/kitpop/static_egg"
+    },
+    "kitpop_bass_drop_egg": {
+      "textures": "textures/items/kitpop/bass_drop_egg"
     }
   }
 }

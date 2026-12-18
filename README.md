@@ -35,8 +35,9 @@ of the Saja Boys (Romance, Baby Saja, Jinu, Abby or Mystery) in the skin picker.
 
 [![Romance, Baby Saja, Jinu, Abby and Mystery from left to right](artifacts/kit-pop-saja-boys.png)](artifacts/kit-pop-saja-boys-views.png)
 
-With cheats on, run `/function kitpop` for all three weapons, **Encore** and a
-jukebox. Place the jukebox and use the disc on it by hand. During the 48-second
+With cheats on, run `/function kitpop` for all three weapons, four kinds of
+spawn egg, **Encore** and a jukebox. Place the jukebox and insert the disc
+by hand. During the 48-second
 instrumental, any Kit-Pop demon within 12 blocks of the jukebox centre dies,
 including the boss. Players, pets and other monsters are safe. Eject the disc
 to stop the effect, then put it back to play again.
@@ -53,8 +54,10 @@ website keep Encore and do not include the supplied recording.
 
 Look for long black hair, purple faces and concert shirts. On Easy or higher,
 the demons appear outdoors after dark in groups of three to five.
-Each has just one health point. Find all four spawn eggs in Creative or try
-these commands in an open area.
+Each has just one health point. Search Creative for **Kit-Pop** under Nature
+or run `/function kitpop_eggs` for one Gwi-ma egg and eight eggs for each
+demon. Use an egg on the ground in an open area away from the playing disc.
+To summon a mob directly, use one of these commands.
 
 | Command | Encounter |
 | --- | --- |
@@ -72,8 +75,11 @@ the centre of his grin. His outer flames extend beyond the hitbox. The original
 ![Zoey's Throwing Knives, Rumi's Sword and Mira's Glaive](artifacts/kit-pop-weapons.png)
 
 Try the boss outside the disc's range for a fight. Use **Rumi's Sword**
-or **Mira's Glaive** up close. Aim **Zoey's Throwing Knives** at a visible monster
-and use them to hit it from up to 18 blocks away, once every half second.
+or **Mira's Glaive** up close. With **Zoey's Throwing Knives** equipped, aim at
+a monster and press Use (right-click, left trigger or the touch Throw button).
+Attack still swings them in melee. Each throw sends a spinning projectile
+about 18 blocks, with a half-second cooldown. A hit deals 7 damage to monsters.
+The script returns the knives to the used slot in Survival and Adventure.
 
 Crafting table patterns use A for amethyst shard, D for diamond, S for stick,
 I for iron ingot, R for redstone dust and a dash for an empty slot.

@@ -5,20 +5,17 @@ import { registerKitPop } from "../kit_pop_bp/scripts/hunters.js";
 function setup() {
     const hooks = {};
     registerKitPop({
-        world: { afterEvents: { playerInteractWithBlock: { subscribe(fn) { hooks.interact = fn; } } } },
+        world: { afterEvents: {
+            playerInteractWithBlock: { subscribe(fn) { hooks.interact = fn; } },
+            itemUse: { subscribe(fn) { hooks.use = fn; } },
+        } },
         system: {
             runInterval(fn, ticks) {
                 assert.equal(ticks, 4);
                 hooks.pulse = fn;
             },
-            beforeEvents: { startup: { subscribe(fn) {
-                fn({ itemComponentRegistry: { registerCustomComponent(id, component) {
-                    assert.equal(id, "kitpop:throw");
-                    hooks.throw = component.onUse;
-                } } });
-            } } },
         },
-        EntityDamageCause: { entityAttack: "entityAttack" },
+        GameMode: { Creative: "Creative" },
     });
     return hooks;
 }
@@ -100,22 +97,33 @@ for (const [event, change] of Object.entries({
     });
 }
 
-test("Zoey's Throwing Knives hit the first visible monster and start cooldown even on misses", () => {
-    const hooks = setup();
-    let uses = 0;
-    const damage = [];
-    const hit = distance => ({ distance, entity: { applyDamage(n) { damage.push([distance,n]); } } });
-    const itemStack = { getComponent: () => ({ startCooldown() { uses++; } }) };
-    const source = {
-        dimension: { spawnParticle() {} }, playSound() {},
-        getHeadLocation: () => ({ x: 0, y: 1, z: 0 }), getViewDirection: () => ({ x: 1, y: 0, z: 0 }),
-        getEntitiesFromViewDirection(query) {
-            assert.deepEqual(query, { families: ["monster"], maxDistance: 18, ignoreBlockCollision: false });
-            return uses === 1 ? [hit(15), hit(6)] : [];
-        },
+test("Zoey's native throws restore the original enchanted stack only in an empty used slot", () => {
+    const { use } = setup();
+    const knives = { typeId: "kitpop:star_knives", nameTag: "Encore" };
+    const other = { typeId: "minecraft:snowball" };
+    const slots = [other, undefined];
+    const writes = [];
+    const container = {
+        getItem: i => slots[i],
+        setItem(i, stack) { writes.push(i); slots[i] = stack; },
     };
-    hooks.throw({ itemStack, source });
-    hooks.throw({ itemStack, source });
-    assert.deepEqual(damage, [[6, 7]]);
-    assert.equal(uses, 2);
+    const source = {
+        selectedSlotIndex: 1,
+        getGameMode: () => "Survival",
+        getComponent(id) { assert.equal(id, "minecraft:inventory"); return { container }; },
+        playSound() {},
+    };
+    use({ source, itemStack: other });
+    assert.equal(slots[1], undefined);
+    use({ source, itemStack: knives });
+    assert.equal(slots[1], knives);
+    use({ source, itemStack: knives });
+    source.selectedSlotIndex = 0;
+    use({ source, itemStack: knives });
+    assert.equal(slots[0], other);
+    source.getGameMode = () => "Creative";
+    source.selectedSlotIndex = 1;
+    slots[1] = undefined;
+    use({ source, itemStack: knives });
+    assert.deepEqual(writes, [1]);
 });

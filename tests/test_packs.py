@@ -117,6 +117,60 @@ class PackTests(unittest.TestCase):
                         self.assertIn(b"Music Disc - Takedown", local.read("texts/en_US.lang"))
                         self.assertEqual(local.read("texts/en_US.lang").count(b"HUNTR/X - Takedown"), 2)
 
+    def test_kit_pop_eggs_are_creative_items_and_place_the_right_mob(self):
+        mod = next(m for m in MODS if m.id == "kit-pop-demon-hunters")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            self.assertIn(b"function kitpop_eggs", bp.read("functions/kitpop.mcfunction").splitlines())
+            grants = bp.read("functions/kitpop_eggs.mcfunction").decode().splitlines()
+            self.assertEqual(len(grants), 4)
+            textures = json.loads(rp.read("textures/item_texture.json"))["texture_data"]
+            labels = dict(line.split("=", 1) for line in rp.read("texts/en_US.lang").decode().splitlines())
+            icons = set()
+            for mob in ("hollow_conductor", "feedback", "static", "bass_drop"):
+                boss = mob == "hollow_conductor"
+                name = "gwi_ma_egg" if boss else mob + "_egg"
+                item = json.loads(bp.read(f"items/{name}.json"))["minecraft:item"]
+                self.assertEqual(item["description"]["identifier"], "kitpop:" + name)
+                self.assertEqual(item["description"]["menu_category"],
+                                 {"category": "nature", "group": "minecraft:itemGroup.name.mobEgg"})
+                self.assertIn(f"give @s kitpop:{name} {1 if boss else 8}", grants)
+                components = item["components"]
+                target = components["minecraft:entity_placer"]["entity"]
+                entity = json.loads(bp.read(f"entities/{mob}.json"))["minecraft:entity"]["description"]
+                self.assertEqual(target, entity["identifier"])
+                self.assertTrue(entity["is_summonable"])
+                self.assertTrue(entity["is_spawnable"])
+                label = labels[components["minecraft:display_name"]["value"]]
+                self.assertEqual(label, labels[f"entity.{target}.name"] + " Spawn Egg (Kit-Pop)")
+                key = components["minecraft:icon"]["textures"]["default"]
+                icons.add(rp.read(textures[key]["textures"] + ".png"))
+            self.assertEqual(len(icons), 4)
+
+    def test_kit_pop_native_throwing_star(self):
+        mod = next(m for m in MODS if m.id == "kit-pop-demon-hunters")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            item = json.loads(bp.read("items/star_knives.json"))["minecraft:item"]["components"]
+            self.assertTrue(item["minecraft:throwable"]["do_swing_animation"])
+            self.assertEqual(item["minecraft:cooldown"]["duration"], 0.5)
+            self.assertEqual(item["minecraft:max_stack_size"], 1)
+            self.assertNotIn("kitpop:throw", item)
+            star = json.loads(bp.read("entities/throwing_star.json"))["minecraft:entity"]
+            client = json.loads(rp.read("entity/throwing_star.entity.json"))["minecraft:client_entity"]["description"]
+            self.assertEqual(item["minecraft:projectile"]["projectile_entity"], star["description"]["identifier"])
+            self.assertEqual(client["identifier"], star["description"]["identifier"])
+            self.assertFalse(star["description"]["is_spawnable"])
+            self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
+            clips = json.loads(rp.read("animations/throwing_star.animation.json"))["animations"]
+            self.assertIn(client["animations"]["spin"], clips)
+            projectile = star["components"]["minecraft:projectile"]
+            self.assertEqual(projectile["on_hit"]["impact_damage"], {"damage": 7, "filter": "monster"})
+            self.assertIn("remove_on_hit", projectile["on_hit"])
+            timer = star["components"]["minecraft:timer"]
+            self.assertAlmostEqual(timer["time"] * 20 * projectile["power"], 18)
+            event = star["events"][timer["time_down_event"]["event"]]
+            group, = event["add"]["component_groups"]
+            self.assertIn("minecraft:instant_despawn", star["component_groups"][group])
+
     def test_kit_pop_disc_weapons_and_encounters(self):
         mod = next(mod for mod in MODS if mod.id == "kit-pop-demon-hunters")
         self.assertEqual(mod.tag(self.root), "kit-pop-demon-hunters-v" + mod.version(self.root))
@@ -152,8 +206,6 @@ class PackTests(unittest.TestCase):
                     self.assertEqual(png[25], 6)  # RGBA
                     self.assertTrue(components["minecraft:hand_equipped"])
                     self.assertGreater(components["minecraft:damage"], 1)
-                if name == "star_knives":
-                    self.assertIn("kitpop:throw", components)
 
             record = json.loads(bp.read("items/encore.json"))["minecraft:item"]["components"]["minecraft:record"]
             events = json.loads(rp.read("sounds.json"))["individual_event_sounds"]["events"]

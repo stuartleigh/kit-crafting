@@ -164,7 +164,9 @@ def mira():
     p.polygon([(37, 21), (39, 19), (42, 22), (40, 24)], SUN)
     s.glint(40, 21, 4)
     s.glint(53, 10, 4)
-    return s.finish()
+    # Mirror across the shaft (x + y = 63). The curved edge leads the swing
+    # while the grip stays bottom-left in Minecraft's hand_equipped pose.
+    return s.finish().transpose(Image.Transpose.TRANSVERSE)
 
 
 def showcase(weapons, hunters):
