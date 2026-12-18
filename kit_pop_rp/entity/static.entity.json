@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "kitpop:static",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/kitpop/static"
+      },
+      "geometry": {
+        "default": "geometry.kitpop.static"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#27204E",
+        "overlay_color": "#9583FB"
+      },
+      "animations": {
+        "idle": "animation.kitpop.idle",
+        "walk": "animation.kitpop.walk",
+        "cheer": "animation.kitpop.static.cheer"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.modified_move_speed, 0.0, 1.0)"
+          },
+          "cheer"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.kitpop.idle": {
+      "loop": true,
+      "bones": {
+        "body": { "position": [0, "0.35 * math.sin(query.life_time * 200)", 0] },
+        "head": { "rotation": ["math.clamp(query.target_x_rotation * 0.4, -10, 10)", "math.clamp(query.target_y_rotation * 0.5, -18, 18)", "3 * math.sin(query.life_time * 140)"] },
+        "hair": { "rotation": [0, 0, "2 * math.sin(query.life_time * 140 - 40)"] },
+        "left_arm": { "rotation": [0, 0, "4 * math.sin(query.life_time * 205)"] },
+        "right_arm": { "rotation": [0, 0, "-4 * math.sin(query.life_time * 205)"] }
+      }
+    },
+    "animation.kitpop.feedback.cheer": {
+      "loop": true,
+      "bones": {
+        "left_arm": { "position": [0, "0.8 * math.sin(query.life_time * 360)", 0] },
+        "right_arm": { "position": [0, "-0.8 * math.sin(query.life_time * 360)", 0] },
+        "left_lightstick": { "rotation": [0, 0, "12 * math.sin(query.life_time * 360)"] },
+        "right_lightstick": { "rotation": [0, 0, "-12 * math.sin(query.life_time * 360)"] }
+      }
+    },
+    "animation.kitpop.static.cheer": {
+      "loop": true,
+      "bones": {
+        "left_lightstick": { "rotation": [0, 0, "9 * math.sin(query.life_time * 240)"] }
+      }
+    },
+    "animation.kitpop.walk": {
+      "loop": true,
+      "bones": {
+        "left_leg": { "rotation": ["40 * math.sin(query.modified_distance_moved * 140)", 0, 0] },
+        "right_leg": { "rotation": ["-40 * math.sin(query.modified_distance_moved * 140)", 0, 0] },
+        "left_arm": { "rotation": ["-10 * math.sin(query.modified_distance_moved * 140)", 0, 0] },
+        "right_arm": { "rotation": ["10 * math.sin(query.modified_distance_moved * 140)", 0, 0] }
+      }
+    }
+  }
+}

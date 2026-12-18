@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "kitpop:bass_drop",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/kitpop/bass_drop"
+      },
+      "geometry": {
+        "default": "geometry.kitpop.bass_drop"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#4C226F",
+        "overlay_color": "#FFBB62"
+      },
+      "animations": {
+        "idle": "animation.kitpop.idle",
+        "walk": "animation.kitpop.walk"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.modified_move_speed, 0.0, 1.0)"
+          }
+        ]
+      }
+    }
+  }
+}

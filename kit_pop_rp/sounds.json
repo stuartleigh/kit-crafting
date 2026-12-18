@@ -1,0 +1,46 @@
+{
+  "individual_event_sounds": {
+    "events": {
+      "ambient.tame": {
+        "sound": "record.kitpop_encore",
+        "volume": 1,
+        "pitch": 1
+      }
+    }
+  },
+  "entity_sounds": {
+    "entities": {
+      "kitpop:static": {
+        "volume": 0.6,
+        "pitch": 1,
+        "events": {
+          "death": "kitpop.static"
+        }
+      },
+      "kitpop:feedback": {
+        "volume": 0.6,
+        "pitch": 1,
+        "events": {
+          "death": "kitpop.feedback"
+        }
+      },
+      "kitpop:bass_drop": {
+        "volume": 0.6,
+        "pitch": 1,
+        "events": {
+          "death": "kitpop.bass_drop"
+        }
+      },
+      "kitpop:hollow_conductor": {
+        "volume": 1,
+        "pitch": 1,
+        "events": {
+          "death": "kitpop.finale",
+          "cast.spell": "kitpop.summon",
+          "hurt": "mob.shulker.hurt",
+          "attack.strong": "mob.ravager.bite"
+        }
+      }
+    }
+  }
+}

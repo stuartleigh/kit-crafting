@@ -8,12 +8,14 @@ import shutil
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from packs import MODS, ROOT, bump, package, validate
 from build_site import build_site
+from kit_pop_takedown import build_takedown
 
 
 class Links(HTMLParser):
@@ -35,7 +37,7 @@ class PackTests(unittest.TestCase):
         cls.addClassCleanup(cls.temporary.cleanup)
         cls.root = Path(cls.temporary.name)
         for mod in MODS:
-            for kind in ("bp", "rp"):
+            for kind in mod.kinds:
                 shutil.copytree(mod.pack_dir(ROOT, kind), mod.pack_dir(cls.root, kind))
         shutil.copytree(ROOT / "site", cls.root / "site")
         package(cls.root)
@@ -43,7 +45,7 @@ class PackTests(unittest.TestCase):
 
     def preserve_manifests(self):
         for mod in MODS:
-            for kind in ("bp", "rp"):
+            for kind in mod.kinds:
                 path = mod.pack_dir(self.root, kind) / "manifest.json"
                 self.addCleanup(path.write_bytes, path.read_bytes())
 
@@ -60,10 +62,14 @@ class PackTests(unittest.TestCase):
         catalog = json.loads((site / "mods.json").read_text())
         html = (site / "index.html").read_text()
         self.assertNotIn("{{", html)
-        links = Links(html).downloads
+        downloads = Links(html).downloads
+        links = [link for link in downloads if link["download"].endswith(".mcaddon")]
+        skin_links = [link for link in downloads if link["download"].endswith(".mcpack")]
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
                                         "horror-server", "poppy-playtime-kit-version", "harry-disease",
-                                        "folklore-legends"})
+                                        "folklore-legends", "kit-pop-demon-hunters"})
+        self.assertEqual(len(skin_links), 1)
+        self.assertEqual(len(downloads), len(MODS) + 1)
         self.assertEqual(len(links), len(MODS))
         for mod, link in zip(MODS, links):
             metadata_path = "version.json" if mod.id == "kit-crafting" else f"{mod.id}-version.json"
@@ -74,6 +80,198 @@ class PackTests(unittest.TestCase):
             self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
             self.assertEqual(metadata["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
             self.assertEqual(catalog[mod.id], {"name": mod.name, **metadata})
+            if mod.has_skins:
+                skins = metadata["skins"]
+                target = urlsplit(skin_links[0]["href"])
+                self.assertEqual(target.path, skins["file"])
+                self.assertEqual(skin_links[0]["download"], target.path)
+                self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
+                self.assertEqual(skins["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
+
+    def test_takedown_edition_replaces_only_the_local_disc(self):
+        # Exercise the release packaging without needing a private MP3 or audio libraries in CI.
+        def encode(source, destination):
+            destination.write_bytes(source.read_bytes())
+            return 182.5
+
+        with TemporaryDirectory() as tmp, patch("kit_pop_takedown.encode", encode):
+            source = Path(tmp) / "track.mp3"
+            source.write_bytes(b"private song")
+            addon = build_takedown(source, self.root)
+        mod = next(m for m in MODS if m.id == "kit-pop-demon-hunters")
+        self.assertEqual(addon.name, f"{mod.package}-Takedown-{mod.version(self.root)}.mcaddon")
+        with ZipFile(addon) as outer:
+            for kind in ("bp", "rp"):
+                name = f"{mod.package}-{kind.upper()}-{mod.version(self.root)}.mcpack"
+                with ZipFile(BytesIO(outer.read(name))) as local, self.packed(mod, kind) as standard:
+                    self.assertEqual(local.namelist(), standard.namelist())
+                    changes = {path for path in local.namelist() if local.read(path) != standard.read(path)}
+                    if kind == "bp":
+                        self.assertEqual(changes, {"items/encore.json"})
+                        disc = json.loads(local.read("items/encore.json"))["minecraft:item"]
+                        self.assertEqual(disc["description"]["identifier"], "kitpop:encore")
+                        self.assertEqual(disc["components"]["minecraft:record"]["duration"], 182.5)
+                    else:
+                        self.assertEqual(changes, {"texts/en_US.lang", "sounds/kitpop/encore.ogg"})
+                        self.assertEqual(local.read("sounds/kitpop/encore.ogg"), b"private song")
+                        self.assertIn(b"Music Disc - Takedown", local.read("texts/en_US.lang"))
+                        self.assertEqual(local.read("texts/en_US.lang").count(b"HUNTR/X - Takedown"), 2)
+
+    def test_kit_pop_disc_weapons_and_encounters(self):
+        mod = next(mod for mod in MODS if mod.id == "kit-pop-demon-hunters")
+        self.assertEqual(mod.tag(self.root), "kit-pop-demon-hunters-v" + mod.version(self.root))
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            self.assertEqual(bp.read("pack_icon.png"), rp.read("pack_icon.png"))
+            script = next(m for m in json.loads(bp.read("manifest.json"))["modules"] if m["type"] == "script")
+            self.assertIn('from "./hunters.js"', bp.read(script["entry"]).decode())
+            self.assertIn("scripts/hunters.js", bp.namelist())
+            labels = rp.read("texts/en_US.lang").decode()
+            items = json.loads(rp.read("textures/item_texture.json"))["texture_data"]
+            kit = bp.read("functions/kitpop.mcfunction").decode().splitlines()
+            self.assertIn("give @s minecraft:jukebox", kit)
+            weapons = {"star_knives": "Zoey's Throwing Knives", "prism_sword": "Rumi's Sword",
+                       "comet_glaive": "Mira's Glaive"}
+            for name in (*weapons, "encore"):
+                item = json.loads(bp.read(f"items/{name}.json"))["minecraft:item"]
+                ident = "kitpop:" + name
+                self.assertEqual(item["description"]["identifier"], ident)
+                self.assertIn(f"give @s {ident}", kit)
+                recipe = json.loads(bp.read(f"recipes/{name}.json"))["minecraft:recipe_shaped"]
+                self.assertEqual(recipe["result"]["item"], ident)
+                self.assertEqual(set("".join(recipe["pattern"])) - {" "}, set(recipe["key"]))
+                components = item["components"]
+                self.assertIn(components["minecraft:display_name"]["value"] + "=", labels)
+                texture = items[components["minecraft:icon"]["textures"]["default"]]["textures"]
+                self.assertIn(texture + ".png", rp.namelist())
+                if name in weapons:
+                    label = components["minecraft:display_name"]["value"]
+                    self.assertIn(f"{label}={weapons[name]}", labels.splitlines())
+                    self.assertEqual(texture, f"textures/items/kitpop/{name}")
+                    png = rp.read(texture + ".png")
+                    self.assertEqual(png[16:24], (64).to_bytes(4, "big") * 2)
+                    self.assertEqual(png[25], 6)  # RGBA
+                    self.assertTrue(components["minecraft:hand_equipped"])
+                    self.assertGreater(components["minecraft:damage"], 1)
+                if name == "star_knives":
+                    self.assertIn("kitpop:throw", components)
+
+            record = json.loads(bp.read("items/encore.json"))["minecraft:item"]["components"]["minecraft:record"]
+            events = json.loads(rp.read("sounds.json"))["individual_event_sounds"]["events"]
+            sound = events[record["sound_event"]]["sound"]
+            definitions = json.loads(rp.read("sounds/sound_definitions.json"))["sound_definitions"]
+            self.assertEqual(definitions[sound]["category"], "record")
+            entities = json.loads(rp.read("sounds.json"))["entity_sounds"]["entities"]
+            for mob in entities.values():
+                for cue in mob["events"].values():
+                    if cue.startswith("kitpop."):
+                        path, = definitions[cue]["sounds"]
+                        self.assertTrue(rp.read(path + ".ogg").startswith(b"OggS"))
+            audio = rp.read(definitions[sound]["sounds"][0]["name"] + ".ogg")
+            # Vorbis identification header, then the final Ogg page's sample count.
+            self.assertEqual(audio[28:35], b"\x01vorbis")
+            rate = int.from_bytes(audio[40:44], "little")
+            end = audio.rindex(b"OggS")
+            frames = int.from_bytes(audio[end+6:end+14], "little")
+            self.assertEqual(frames / rate, record["duration"])
+            self.assertEqual(record["duration"], 48)
+
+            clips = json.loads(rp.read("animations/kitpop.animation.json"))["animations"]
+            clips.update(json.loads(rp.read("animations/gwi_ma.animation.json"))["animations"])
+            for name in ("static", "bass_drop", "feedback", "hollow_conductor"):
+                mob = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
+                client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
+                self.assertEqual(mob["description"]["identifier"], client["identifier"])
+                self.assertIn(f"item.spawn_egg.entity.kitpop:{name}.name=", labels)
+                self.assertIn("spawn_egg", client)
+                self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
+                model, = json.loads(rp.read(f"models/entity/kitpop/{name}.geo.json"))["minecraft:geometry"]
+                self.assertEqual(client["geometry"]["default"], model["description"]["identifier"])
+                bones = {bone["name"] for bone in model["bones"]}
+                for clip in client["animations"].values():
+                    self.assertLessEqual(set(clips[clip]["bones"]), bones)
+                comp = mob["components"]
+                self.assertIn("kitpop_demon", comp["minecraft:type_family"]["family"])
+                desc = model["description"]
+                atlas = rp.read(client["textures"]["default"] + ".png")
+                width, height = desc["texture_width"], desc["texture_height"]
+                self.assertEqual(atlas[16:24], width.to_bytes(4, "big") + height.to_bytes(4, "big"))
+                for bone in model["bones"]:
+                    if "parent" in bone:
+                        self.assertIn(bone["parent"], bones)
+                    for cube in bone["cubes"]:
+                        self.assertTrue(all(n > 0 for n in cube["size"]))
+                        for face in cube["uv"].values():
+                            u, v = face["uv"]
+                            w, h = face["uv_size"]
+                            self.assertTrue(0 <= u < u+w <= width and 0 <= v < v+h <= height)
+                if name == "hollow_conductor":
+                    self.assertEqual(comp["minecraft:boss"]["name"], "Gwi-ma")
+                    self.assertEqual(comp["minecraft:health"]["max"], 180)
+                    self.assertIn("entity.kitpop:hollow_conductor.name=Gwi-ma", labels.splitlines())
+                    self.assertIn("item.spawn_egg.entity.kitpop:hollow_conductor.name=Spawn Gwi-ma", labels.splitlines())
+                    self.assertEqual(bp.read("functions/gwi_ma.mcfunction").decode().strip(),
+                                     "summon kitpop:hollow_conductor ~ ~ ~8")
+                    self.assertEqual(client["materials"]["default"], "entity_emissive")
+                    self.assertIn({"bite": "query.is_delayed_attacking"}, client["scripts"]["animate"])
+                    attack = comp["minecraft:behavior.delayed_attack"]
+                    bite = clips[client["animations"]["bite"]]
+                    self.assertEqual(bite["animation_length"], attack["attack_duration"])
+                    impact = attack["attack_duration"] * attack["hit_delay_pct"]
+                    for jaw in ("upper_jaw", "lower_jaw"):
+                        keys = bite["bones"][jaw]["position"]
+                        self.assertNotEqual(keys["0.62"][1], 0)
+                        self.assertEqual(keys[f"{impact:.2f}"], [0, 0, 0])
+                    choice, = comp["minecraft:behavior.summon_entity"]["summon_choices"]
+                    self.assertEqual(choice["sequence"][0]["entity_type"], "kitpop:feedback")
+                    self.assertNotIn(f"spawn_rules/{name}.json", bp.namelist())
+                else:
+                    self.assertEqual(comp["minecraft:health"]["max"], 1)
+                    self.assertEqual(client["materials"]["default"], "entity_emissive")
+                    self.assertIn("hair", bones)
+                    sticks = {bone["name"]: bone["parent"] for bone in model["bones"]
+                              if bone["name"].endswith("_lightstick")}
+                    expected = {"feedback": {"left", "right"}, "static": {"left"}, "bass_drop": set()}
+                    self.assertEqual(sticks, {side + "_lightstick": side + "_arm" for side in expected[name]})
+                    if sticks:
+                        self.assertIn("cheer", client["scripts"]["animate"])
+                        self.assertLessEqual(set(sticks), set(clips[client["animations"]["cheer"]]["bones"]))
+                    rule = json.loads(bp.read(f"spawn_rules/{name}.json"))["minecraft:spawn_rules"]
+                    self.assertEqual(rule["description"]["identifier"], client["identifier"])
+                    self.assertGreaterEqual(rule["conditions"][0]["minecraft:herd"]["min_size"], 3)
+
+    def test_kit_pop_skin_download_and_version_bump(self):
+        mod = next(mod for mod in MODS if mod.id == "kit-pop-demon-hunters")
+        with ZipFile(self.root / "_site" / f"{mod.package}-SKINS.mcpack") as pack:
+            self.assertIsNone(pack.testzip())
+            icon = pack.read("pack_icon.png")
+            self.assertEqual(icon[16:24], (256).to_bytes(4, "big") * 2)
+            with self.packed(mod, "rp") as rp:
+                self.assertEqual(icon, rp.read("pack_icon.png"))
+            self.assertEqual(json.loads(pack.read("manifest.json"))["modules"][0]["type"], "skin_pack")
+            skins = json.loads(pack.read("skins.json"))["skins"]
+            labels = pack.read("texts/en_US.lang").decode()
+            self.assertEqual(len(skins), 8)
+            self.assertEqual(len({pack.read(s["texture"]) for s in skins}), 8)
+            self.assertEqual({s["texture"] for s in skins} | {"pack_icon.png"},
+                             {path for path in pack.namelist() if path.endswith(".png")})
+            hunters = ["Zoey", "Rumi", "Mira"]
+            boys = ["Romance", "Baby Saja", "Jinu", "Abby", "Mystery"]
+            for label, skin in zip(hunters + boys, skins):
+                name = label.lower().replace(" ", "_")
+                group = "Hunters" if label in hunters else "Saja Boys"
+                geometry = "geometry.humanoid.customSlim" if label in hunters else "geometry.humanoid.custom"
+                self.assertEqual(skin["localization_name"], name)
+                self.assertEqual(skin["texture"], name + ".png")
+                self.assertEqual(skin["geometry"], geometry)
+                self.assertIn(f"skin.kitpop.{name}={label} - {group}", labels.splitlines())
+                self.assertEqual(skin["type"], "free")
+                png = pack.read(skin["texture"])
+                self.assertEqual(png[16:24], (64).to_bytes(4, "big") * 2)
+        self.preserve_manifests()
+        bump(mod, "patch", self.root)
+        validate(self.root)
+        self.assertEqual(mod.manifest(self.root, "skins")["header"]["version"],
+                         mod.manifest(self.root, "bp")["header"]["version"])
 
     def test_folklore_legends_spawn_eggs_and_models(self):
         mod = next(mod for mod in MODS if mod.id == "folklore-legends")

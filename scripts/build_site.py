@@ -11,7 +11,7 @@ def build_site(root=ROOT):
     site = root / "_site"
     site.mkdir(exist_ok=True)
     template = (root / "site/index.html").read_text()
-    for image in ("horror-server-lineup.jpg", "harry-disease.png", "folklore-legends.png"):
+    for image in ("horror-server-lineup.jpg", "harry-disease.png", "folklore-legends.png", "kit-pop.png"):
         shutil.copyfile(root / "site" / image, site / image)
     catalog = {}
     for mod in MODS:
@@ -21,6 +21,11 @@ def build_site(root=ROOT):
         shutil.copyfile(source, site / filename)
         metadata = {"version": version, "file": filename,
                     "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+        if mod.has_skins:
+            skins = root / "dist" / f"{mod.package}-SKINS-{version}.mcpack"
+            skin_file = f"{mod.package}-SKINS.mcpack"
+            shutil.copyfile(skins, site / skin_file)
+            metadata["skins"] = {"file": skin_file, "sha256": hashlib.sha256(skins.read_bytes()).hexdigest()}
         catalog[mod.id] = {"name": mod.name, **metadata}
         # Preserve the original Kit Crafting version.json URL and schema.
         metadata_file = "version.json" if mod.id == "kit-crafting" else f"{mod.id}-version.json"

@@ -119,7 +119,7 @@ class LightSaverTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
         for addon in MODS:
-            for kind in ("bp", "rp"):
+            for kind in addon.kinds:
                 shutil.copytree(addon.pack_dir(ROOT, kind), addon.pack_dir(root, kind))
         package(root)
         mod = MODS[1]

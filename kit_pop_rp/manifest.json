@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kit-Pop Demon Hunters Resources",
+    "description": "Battle Gwi-ma and turn the jukebox into a demon trap.",
+    "uuid": "203e0c49-2230-439f-9b05-80f2d4f196c4",
+    "version": [
+      1,
+      0,
+      7
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      10
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "977fcc7d-0122-4a6b-a515-b5e6bcfb1e0e",
+      "version": [
+        1,
+        0,
+        7
+      ]
+    }
+  ]
+}

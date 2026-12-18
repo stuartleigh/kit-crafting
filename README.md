@@ -13,6 +13,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
 | Harry Disease | Elder Wand, Cloak of Invisibility and Resurrection Stone | `harry_disease_bp/`, `harry_disease_rp/` |
 | Folklore Legends | Curupira, Saci, Cuca and Mula sem Cabeça from Brazilian folklore | `folklore_legends_bp/`, `folklore_legends_rp/` |
+| Kit-Pop Demon Hunters | Eight skins, three weapons, demon packs, Gwi-ma and the Encore disc | `kit_pop_bp/`, `kit_pop_rp/`, `kit_pop_skins/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -21,6 +22,78 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Kit-Pop Demon Hunters
+
+![The Hunters, three demons, Gwi-ma and the Saja Boys above the weapons and disc](site/kit-pop.png)
+
+Open the Kit-Pop **.mcaddon** in Minecraft Education and activate both world packs.
+Open the separate **SKINS .mcpack** to choose a Hunter (Zoey, Rumi or Mira) or one
+of the Saja Boys (Romance, Baby Saja, Jinu, Abby or Mystery) in the skin picker.
+
+![Zoey, Rumi and Mira from left to right, each shown from the front and back](artifacts/kit-pop-hunters.png)
+
+[![Romance, Baby Saja, Jinu, Abby and Mystery from left to right](artifacts/kit-pop-saja-boys.png)](artifacts/kit-pop-saja-boys-views.png)
+
+With cheats on, run `/function kitpop` for all three weapons, **Encore** and a
+jukebox. Place the jukebox and use the disc on it by hand. During the 48-second
+instrumental, any Kit-Pop demon within 12 blocks of the jukebox centre dies,
+including the boss. Players, pets and other monsters are safe. Eject the disc
+to stop the effect, then put it back to play again.
+
+For a local **Takedown** edition, run
+`uv run scripts/kit_pop_takedown.py "/path/to/Takedown.mp3"`.
+Open `dist/Kit-Pop-Demon-Hunters-Takedown-<version>.mcaddon` in Minecraft.
+It uses the same pack and disc IDs, so existing Encore discs become Takedown
+discs. The effect lasts for the recording's full duration unless you eject
+the disc. Rebuild this edition after updates. The standard package and
+website keep Encore and do not include the supplied recording.
+
+![Three Jelly-inspired demon models wearing concert tees](artifacts/kit-pop-demons.png)
+
+Look for long black hair, purple faces and concert shirts. On Easy or higher,
+the demons appear outdoors after dark in groups of three to five.
+Each has just one health point. Find all four spawn eggs in Creative or try
+these commands in an open area.
+
+| Command | Encounter |
+| --- | --- |
+| `/summon kitpop:feedback` | Follow the tears and two glowing pink lightsticks. Listen for a high chime when it falls. |
+| `/summon kitpop:static` | The fastest demon wears a worried expression and waves one lightstick. |
+| `/summon kitpop:bass_drop` | Look for raised claws on both sides of its face. The slowest demon hits hardest for 3 base damage. |
+| `/function gwi_ma` | Gwi-ma appears eight blocks south of you. He has 90 hearts and calls up four Feedback Demons. Listen for rising notes before they appear and dodge when his grin opens. |
+
+![Gwi-ma’s purple flames and snapping pink jaws, animated model preview](artifacts/kit-pop-gwi-ma.gif)
+
+Give Gwi-ma room for his flames to spread about nine blocks across. Aim for
+the centre of his grin. His outer flames extend beyond the hitbox. The original
+`/summon kitpop:hollow_conductor` command still works at your location.
+
+![Zoey's Throwing Knives, Rumi's Sword and Mira's Glaive](artifacts/kit-pop-weapons.png)
+
+Try the boss outside the disc's range for a fight. Use **Rumi's Sword**
+or **Mira's Glaive** up close. Aim **Zoey's Throwing Knives** at a visible monster
+and use them to hit it from up to 18 blocks away, once every half second.
+
+Crafting table patterns use A for amethyst shard, D for diamond, S for stick,
+I for iron ingot, R for redstone dust and a dash for an empty slot.
+
+```text
+Zoey's Throwing Knives    Rumi's Sword    Mira's Glaive    Encore
+        I - I                - A -            - A D        - I -
+        - A -                - D -            - S A        I A I
+        I - I                - S -            S - -        - R -
+```
+
+Rebuild the skins, models and sprites with `uv run scripts/generate_kit_pop.py`.
+Run `uv run scripts/compose_encore.py` for the original score, mob sounds and
+a WAV preview in `dist/`. The record uses the standalone `ambient.tame` event
+in `sounds.json` to route playback to `record.kitpop_encore`. No vanilla disc
+files are replaced. The script checks the inserted disc and playback state
+every four ticks after a player uses the jukebox. Hopper insertion doesn't
+start the effect. Reinsert the disc after unloading the area or reloading the
+world. Check audio routing, early ejection, skin import and combat in Education
+26.32 in game. The automated tests use simulated gameplay events.
 
 ## Folklore Legends
 
@@ -659,6 +732,8 @@ the other mods' versions stay unchanged. `make` always builds all mods:
 - `dist/Cat-in-the-Hat-Deep-Down-Secrets-<version>.mcaddon`
 - `dist/Harry-Disease-<version>.mcaddon`
 - `dist/Folklore-Legends-<version>.mcaddon`
+- `dist/Kit-Pop-Demon-Hunters-<version>.mcaddon`
+- `dist/Kit-Pop-Demon-Hunters-SKINS-<version>.mcpack` (import separately)
 
 Each `.mcaddon` contains that mod's two `.mcpack` files for one-step import.
 Every build recreates its archives, removing files deleted or moved since a
@@ -680,6 +755,8 @@ development_behavior_packs/HarryDisease/
 development_resource_packs/HarryDisease-Resources/
 development_behavior_packs/FolkloreLegends/
 development_resource_packs/FolkloreLegends-Resources/
+development_behavior_packs/KitPopDemonHunters/
+development_resource_packs/KitPopDemonHunters-Resources/
 ```
 
 Stale files are deleted only inside these development-pack directories.
@@ -734,8 +811,9 @@ make publish MOD=horror-kids
 `main` and the selected mod's tag atomically. Kit Crafting uses `vX.Y.Z` tags;
 Horror Kids uses `horror-kids-vX.Y.Z`, Deep Down Secrets uses
 `deep-down-secrets-vX.Y.Z`, Horror Server uses `horror-server-vX.Y.Z`, Poppy Playtime Kit Version uses
-`poppy-playtime-kit-version-vX.Y.Z`, Harry Disease uses `harry-disease-vX.Y.Z`
-and Folklore Legends uses `folklore-legends-vX.Y.Z`.
+`poppy-playtime-kit-version-vX.Y.Z`, Harry Disease uses `harry-disease-vX.Y.Z`,
+Folklore Legends uses `folklore-legends-vX.Y.Z` and Kit-Pop Demon Hunters uses
+`kit-pop-demon-hunters-vX.Y.Z`.
 Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.

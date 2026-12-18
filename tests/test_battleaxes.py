@@ -72,7 +72,7 @@ class BattleaxeTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             for mod in MODS:
-                for kind in ("bp", "rp"):
+                for kind in mod.kinds:
                     shutil.copytree(mod.pack_dir(ROOT, kind), mod.pack_dir(root, kind))
             package(root)
             mod = MODS[0]

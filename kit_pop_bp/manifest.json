@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kit-Pop Demon Hunters",
+    "description": "Battle Gwi-ma and turn the jukebox into a demon trap.",
+    "uuid": "16cb92b1-6014-4341-9939-c71678dc3311",
+    "version": [
+      1,
+      0,
+      7
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      10
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e2828089-f3d4-4b01-8576-59f9e5f1769e",
+      "version": [
+        1,
+        0,
+        7
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "f66628c5-d166-4f2f-8d08-b9e29f007690",
+      "version": [
+        1,
+        0,
+        7
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "203e0c49-2230-439f-9b05-80f2d4f196c4",
+      "version": [
+        1,
+        0,
+        7
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    }
+  ]
+}

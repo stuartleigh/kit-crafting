@@ -1,0 +1,54 @@
+{
+  "serialize_name": "kitpop",
+  "localization_name": "kitpop",
+  "skins": [
+    {
+      "localization_name": "zoey",
+      "geometry": "geometry.humanoid.customSlim",
+      "texture": "zoey.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "rumi",
+      "geometry": "geometry.humanoid.customSlim",
+      "texture": "rumi.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "mira",
+      "geometry": "geometry.humanoid.customSlim",
+      "texture": "mira.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "romance",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "romance.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "baby_saja",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "baby_saja.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "jinu",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "jinu.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "abby",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "abby.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "mystery",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "mystery.png",
+      "type": "free"
+    }
+  ]
+}

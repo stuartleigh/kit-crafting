@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "header": {
+    "name": "Kit-Pop Demon Hunters Skins",
+    "description": "Zoey, Rumi, Mira and the Saja Boys.",
+    "uuid": "26e7d948-ee14-4fab-8ae6-319e81601972",
+    "version": [
+      1,
+      0,
+      7
+    ]
+  },
+  "modules": [
+    {
+      "type": "skin_pack",
+      "uuid": "5e10af67-16d2-48cd-8454-32847d4d0ac6",
+      "version": [
+        1,
+        0,
+        7
+      ]
+    }
+  ]
+}

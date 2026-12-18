@@ -1,0 +1,46 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "record.kitpop_encore": {
+      "max_distance": 64,
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/kitpop/encore",
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "kitpop.static": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/kitpop/static"
+      ]
+    },
+    "kitpop.feedback": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/kitpop/feedback"
+      ]
+    },
+    "kitpop.bass_drop": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/kitpop/bass_drop"
+      ]
+    },
+    "kitpop.summon": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/kitpop/summon"
+      ]
+    },
+    "kitpop.finale": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/kitpop/finale"
+      ]
+    }
+  }
+}

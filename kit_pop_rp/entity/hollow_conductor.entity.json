@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "kitpop:hollow_conductor",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/kitpop/hollow_conductor"
+      },
+      "geometry": {
+        "default": "geometry.kitpop.hollow_conductor"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#4C0B87",
+        "overlay_color": "#FF49CF"
+      },
+      "animations": {
+        "fire": "animation.kitpop.gwi_ma.fire",
+        "bite": "animation.kitpop.gwi_ma.bite"
+      },
+      "scripts": {
+        "animate": [
+          "fire",
+          {
+            "bite": "query.is_delayed_attacking"
+          }
+        ]
+      }
+    }
+  }
+}

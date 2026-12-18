@@ -18,6 +18,11 @@ class Mod:
     dev_name: str
     tag_prefix: str
     script_dependencies: tuple = ()
+    has_skins: bool = False
+
+    @property
+    def kinds(self):
+        return ("bp", "rp", "skins") if self.has_skins else ("bp", "rp")
 
     def pack_dir(self, root, kind):
         return root / f"{self.directory}_{kind}"
@@ -47,17 +52,20 @@ MODS = (
         "harry-disease-v", (("@minecraft/server", "2.0.0"),)),
     Mod("folklore-legends", "Folklore Legends", "Folklore-Legends", "folklore_legends",
         "FolkloreLegends", "folklore-legends-v", (("@minecraft/server", "2.4.0"),)),
+    Mod("kit-pop-demon-hunters", "Kit-Pop Demon Hunters", "Kit-Pop-Demon-Hunters", "kit_pop",
+        "KitPopDemonHunters", "kit-pop-demon-hunters-v", (("@minecraft/server", "2.4.0"),), has_skins=True),
 )
 
 
 def validate(root=ROOT):
     uuids = set()
     for mod in MODS:
-        bp, rp = (mod.manifest(root, kind) for kind in ("bp", "rp"))
+        manifests = {kind: mod.manifest(root, kind) for kind in mod.kinds}
+        bp, rp = manifests["bp"], manifests["rp"]
         version = bp["header"]["version"]
         if len(version) != 3 or any(type(n) is not int or n < 0 for n in version):
             raise ValueError(f"{mod.name}: invalid version {version}")
-        for kind, pack in (("bp", bp), ("rp", rp)):
+        for kind, pack in manifests.items():
             if any(section["version"] != version for section in [pack["header"], *pack["modules"]]):
                 raise ValueError(f"{mod.name}: pack/module versions differ")
             for section in [pack["header"], *pack["modules"]]:
@@ -81,19 +89,27 @@ def write_zip(path, entries):
     temporary.replace(path)
 
 
+def write_pack(output, directory):
+    write_zip(output, ((p, p.relative_to(directory).as_posix())
+                       for p in sorted(directory.rglob("*"))
+                       if p.is_file() and p.name != ".DS_Store" and not p.name.endswith(".tmp")))
+
+
 def package(root=ROOT):
     validate(root)
     dist = root / "dist"
     dist.mkdir(exist_ok=True)
     for mod in MODS:
         packs = []
-        for kind in ("bp", "rp"):
+        for kind in mod.kinds:
             directory = mod.pack_dir(root, kind)
             output = dist / f"{mod.package}-{kind.upper()}-{mod.version(root)}.mcpack"
-            write_zip(output, ((p, p.relative_to(directory).as_posix())
-                               for p in sorted(directory.rglob("*"))
-                               if p.is_file() and p.name != ".DS_Store" and not p.name.endswith(".tmp")))
-            packs.append(output)
+            write_pack(output, directory)
+            # Player skins are imported separately, outside the world packs.
+            if kind != "skins":
+                packs.append(output)
+            else:
+                print(f"Built {output}")
         addon = dist / f"{mod.package}-{mod.version(root)}.mcaddon"
         write_zip(addon, ((p, p.name) for p in packs))
         print(f"Built {addon}")
@@ -105,7 +121,7 @@ def bump(mod, part, root=ROOT):
     index = ("major", "minor", "patch").index(part)
     version[index] += 1
     version[index + 1:] = [0] * (2 - index)
-    for kind in ("bp", "rp"):
+    for kind in mod.kinds:
         manifest = mod.manifest(root, kind)
         for section in [manifest["header"], *manifest["modules"]]:
             section["version"] = version

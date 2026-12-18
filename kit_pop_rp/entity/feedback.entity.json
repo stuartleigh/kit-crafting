@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "kitpop:feedback",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/kitpop/feedback"
+      },
+      "geometry": {
+        "default": "geometry.kitpop.feedback"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#6E277D",
+        "overlay_color": "#FF4FAC"
+      },
+      "animations": {
+        "idle": "animation.kitpop.idle",
+        "walk": "animation.kitpop.walk",
+        "cheer": "animation.kitpop.feedback.cheer"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.modified_move_speed, 0.0, 1.0)"
+          },
+          "cheer"
+        ]
+      }
+    }
+  }
+}

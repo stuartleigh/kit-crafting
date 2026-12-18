@@ -1,0 +1,14 @@
+item.kitpop:prism_sword.name=Rumi's Sword
+item.kitpop:comet_glaive.name=Mira's Glaive
+item.kitpop:star_knives.name=Zoey's Throwing Knives
+item.kitpop:encore.name=Music Disc - Encore
+item.record_ambient.tame.desc=Kit-Pop - Encore
+item.record_tame.desc=Kit-Pop - Encore
+entity.kitpop:feedback.name=Feedback Demon
+item.spawn_egg.entity.kitpop:feedback.name=Spawn Feedback Demon
+entity.kitpop:static.name=Static Demon
+item.spawn_egg.entity.kitpop:static.name=Spawn Static Demon
+entity.kitpop:bass_drop.name=Bass Drop Demon
+item.spawn_egg.entity.kitpop:bass_drop.name=Spawn Bass Drop Demon
+entity.kitpop:hollow_conductor.name=Gwi-ma
+item.spawn_egg.entity.kitpop:hollow_conductor.name=Spawn Gwi-ma

@@ -1,7 +1,7 @@
 name: Publish mods
 on:
   push:
-    tags: ['v*', 'horror-kids-v*', 'deep-down-secrets-v*', 'horror-server-v*', 'poppy-playtime-kit-version-v*', 'harry-disease-v*', 'folklore-legends-v*']
+    tags: ['v*', 'horror-kids-v*', 'deep-down-secrets-v*', 'horror-server-v*', 'poppy-playtime-kit-version-v*', 'harry-disease-v*', 'folklore-legends-v*', 'kit-pop-demon-hunters-v*']
 permissions:
   contents: read
 concurrency:
@@ -15,6 +15,7 @@ jobs:
       - name: Check release version
         run: |
           case "$GITHUB_REF_NAME" in
+            kit-pop-demon-hunters-v*) mod=kit-pop-demon-hunters ;;
             folklore-legends-v*) mod=folklore-legends ;;
             harry-disease-v*) mod=harry-disease ;;
             poppy-playtime-kit-version-v*) mod=poppy-playtime-kit-version ;;
