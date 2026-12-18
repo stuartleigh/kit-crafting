@@ -1,5 +1,5 @@
 {
-  "format_version": "1.10.0",
+  "format_version": "1.26.0",
   "minecraft:client_entity": {
     "description": {
       "identifier": "kitpop:hollow_conductor",
@@ -16,8 +16,7 @@
         "controller.render.default"
       ],
       "spawn_egg": {
-        "base_color": "#4C0B87",
-        "overlay_color": "#FF49CF"
+        "texture": "kitpop_gwi_ma_egg"
       },
       "animations": {
         "fire": "animation.kitpop.gwi_ma.fire",

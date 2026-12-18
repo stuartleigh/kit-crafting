@@ -5,7 +5,8 @@
       "identifier": "kitpop:hollow_conductor",
       "is_spawnable": true,
       "is_summonable": true,
-      "is_experimental": false
+      "is_experimental": false,
+      "spawn_category": "monster"
     },
     "components": {
       "minecraft:type_family": {
@@ -35,10 +36,6 @@
         "damage": 8
       },
       "minecraft:nameable": {},
-      "minecraft:pushable": {
-        "is_pushable": false,
-        "is_pushable_by_piston": false
-      },
       "minecraft:movement.basic": {},
       "minecraft:jump.static": {},
       "minecraft:navigation.walk": {

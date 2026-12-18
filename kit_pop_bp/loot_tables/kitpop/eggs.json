@@ -1,0 +1,30 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:spawn_egg",
+          "functions": [
+            { "function": "set_count", "count": 1 },
+            { "function": "set_actor_id", "id": "kitpop:hollow_conductor" }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:spawn_egg",
+          "functions": [
+            { "function": "set_count", "count": 24 },
+            { "function": "set_actor_id", "id": "kitpop:demon" }
+          ]
+        }
+      ]
+    }
+  ]
+}

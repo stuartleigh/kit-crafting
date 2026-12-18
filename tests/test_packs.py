@@ -117,34 +117,65 @@ class PackTests(unittest.TestCase):
                         self.assertIn(b"Music Disc - Takedown", local.read("texts/en_US.lang"))
                         self.assertEqual(local.read("texts/en_US.lang").count(b"HUNTR/X - Takedown"), 2)
 
-    def test_kit_pop_eggs_are_creative_items_and_place_the_right_mob(self):
+    def test_kit_pop_native_egg_grants_and_creative_inventory(self):
         mod = next(m for m in MODS if m.id == "kit-pop-demon-hunters")
         with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
             self.assertIn(b"function kitpop_eggs", bp.read("functions/kitpop.mcfunction").splitlines())
-            grants = bp.read("functions/kitpop_eggs.mcfunction").decode().splitlines()
-            self.assertEqual(len(grants), 4)
+            command = bp.read("functions/kitpop_eggs.mcfunction").decode().strip()
+            self.assertEqual(command, 'loot give @s loot "kitpop/eggs"')
+            pools = json.loads(bp.read("loot_tables/kitpop/eggs.json"))["pools"]
+            grants = {}
+            for pool in pools:
+                self.assertEqual(pool["rolls"], 1)
+                entry, = pool["entries"]
+                self.assertEqual(entry["name"], "minecraft:spawn_egg")
+                actions = {a["function"]: a for a in entry["functions"]}
+                grants[actions["set_actor_id"]["id"]] = actions["set_count"]["count"]
+            self.assertEqual(grants, {"kitpop:hollow_conductor": 1, "kitpop:demon": 24})
+            mobs = [json.loads(bp.read(path))["minecraft:entity"]["description"]
+                    for path in bp.namelist() if path.startswith("entities/")]
+            self.assertEqual({m["identifier"] for m in mobs if m["is_spawnable"]}, set(grants))
             textures = json.loads(rp.read("textures/item_texture.json"))["texture_data"]
             labels = dict(line.split("=", 1) for line in rp.read("texts/en_US.lang").decode().splitlines())
             icons = set()
-            for mob in ("hollow_conductor", "feedback", "static", "bass_drop"):
-                boss = mob == "hollow_conductor"
-                name = "gwi_ma_egg" if boss else mob + "_egg"
-                item = json.loads(bp.read(f"items/{name}.json"))["minecraft:item"]
-                self.assertEqual(item["description"]["identifier"], "kitpop:" + name)
-                self.assertEqual(item["description"]["menu_category"],
-                                 {"category": "nature", "group": "minecraft:itemGroup.name.mobEgg"})
-                self.assertIn(f"give @s kitpop:{name} {1 if boss else 8}", grants)
-                components = item["components"]
-                target = components["minecraft:entity_placer"]["entity"]
-                entity = json.loads(bp.read(f"entities/{mob}.json"))["minecraft:entity"]["description"]
-                self.assertEqual(target, entity["identifier"])
-                self.assertTrue(entity["is_summonable"])
-                self.assertTrue(entity["is_spawnable"])
-                label = labels[components["minecraft:display_name"]["value"]]
-                self.assertEqual(label, labels[f"entity.{target}.name"] + " Spawn Egg (Kit-Pop)")
-                key = components["minecraft:icon"]["textures"]["default"]
-                icons.add(rp.read(textures[key]["textures"] + ".png"))
-            self.assertEqual(len(icons), 4)
+            for target in grants:
+                name = target.split(":")[1]
+                client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
+                self.assertEqual(target, client["identifier"])
+                self.assertEqual(labels[f"item.spawn_egg.entity.{target}.name"],
+                                 labels[f"entity.{target}.name"] + " Spawn Egg (Kit-Pop)")
+                icons.add(rp.read(textures[client["spawn_egg"]["texture"]]["textures"] + ".png"))
+            self.assertEqual(len(icons), 2)
+            # Existing stacks remain registered, but they must not duplicate the native eggs.
+            for name in ("feedback", "static", "bass_drop", "gwi_ma"):
+                item = json.loads(bp.read(f"items/{name}_egg.json"))["minecraft:item"]
+                self.assertEqual(item["description"]["menu_category"]["category"], "none")
+                self.assertEqual(item["description"]["identifier"], f"kitpop:{name}_egg")
+                target = item["components"]["minecraft:entity_placer"]["entity"]
+                self.assertEqual(target, "kitpop:hollow_conductor" if name == "gwi_ma"
+                                 else "kitpop:demon<minecraft:entity_spawned>")
+
+    def test_kit_pop_demon_egg_turns_into_exactly_one_random_demon(self):
+        mod = next(m for m in MODS if m.id == "kit-pop-demon-hunters")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            demon = json.loads(bp.read("entities/demon.json"))["minecraft:entity"]
+            branches = demon["events"]["minecraft:entity_spawned"]["randomize"]
+            self.assertEqual([b["weight"] for b in branches], [1, 1, 1])
+            targets = []
+            for branch in branches:
+                group, = branch["add"]["component_groups"]
+                transform = demon["component_groups"][group]["minecraft:transformation"]
+                self.assertEqual(transform["delay"], 0)
+                target = transform["into"]
+                targets.append(target)
+                name = target.split(":")[1]
+                mob = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
+                self.assertEqual(mob["description"]["identifier"], target)
+                self.assertTrue(mob["description"]["is_summonable"])
+                self.assertNotIn("minecraft:transformation", mob["components"])
+                client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
+                self.assertNotIn("spawn_egg", client)
+            self.assertCountEqual(targets, ["kitpop:feedback", "kitpop:static", "kitpop:bass_drop"])
 
     def test_kit_pop_native_throwing_star(self):
         mod = next(m for m in MODS if m.id == "kit-pop-demon-hunters")
@@ -233,8 +264,11 @@ class PackTests(unittest.TestCase):
                 mob = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
                 client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
                 self.assertEqual(mob["description"]["identifier"], client["identifier"])
-                self.assertIn(f"item.spawn_egg.entity.kitpop:{name}.name=", labels)
-                self.assertIn("spawn_egg", client)
+                self.assertTrue(mob["description"]["is_summonable"])
+                self.assertEqual(mob["description"]["spawn_category"], "monster")
+                self.assertNotIn("minecraft:pushable", mob["components"])
+                for key in ("minecraft:pushable_by_entity", "minecraft:pushable_by_block"):
+                    self.assertEqual(key in mob["components"], name != "hollow_conductor")
                 self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
                 model, = json.loads(rp.read(f"models/entity/kitpop/{name}.geo.json"))["minecraft:geometry"]
                 self.assertEqual(client["geometry"]["default"], model["description"]["identifier"])
@@ -260,7 +294,6 @@ class PackTests(unittest.TestCase):
                     self.assertEqual(comp["minecraft:boss"]["name"], "Gwi-ma")
                     self.assertEqual(comp["minecraft:health"]["max"], 180)
                     self.assertIn("entity.kitpop:hollow_conductor.name=Gwi-ma", labels.splitlines())
-                    self.assertIn("item.spawn_egg.entity.kitpop:hollow_conductor.name=Spawn Gwi-ma", labels.splitlines())
                     self.assertEqual(bp.read("functions/gwi_ma.mcfunction").decode().strip(),
                                      "summon kitpop:hollow_conductor ~ ~ ~8")
                     self.assertEqual(client["materials"]["default"], "entity_emissive")

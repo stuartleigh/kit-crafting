@@ -35,10 +35,10 @@ of the Saja Boys (Romance, Baby Saja, Jinu, Abby or Mystery) in the skin picker.
 
 [![Romance, Baby Saja, Jinu, Abby and Mystery from left to right](artifacts/kit-pop-saja-boys.png)](artifacts/kit-pop-saja-boys-views.png)
 
-With cheats on, run `/function kitpop` for all three weapons, four kinds of
+With cheats on, run `/function kitpop` for all three weapons, both kinds of
 spawn egg, **Encore** and a jukebox. Place the jukebox and insert the disc
-by hand. During the 48-second
-instrumental, any Kit-Pop demon within 12 blocks of the jukebox centre dies,
+by hand. During the 48-second instrumental, any Kit-Pop demon within 12 blocks
+of the jukebox centre dies,
 including the boss. Players, pets and other monsters are safe. Eject the disc
 to stop the effect, then put it back to play again.
 
@@ -55,8 +55,14 @@ website keep Encore and do not include the supplied recording.
 Look for long black hair, purple faces and concert shirts. On Easy or higher,
 the demons appear outdoors after dark in groups of three to five.
 Each has just one health point. Search Creative for **Kit-Pop** under Nature
-or run `/function kitpop_eggs` for one Gwi-ma egg and eight eggs for each
-demon. Use an egg on the ground in an open area away from the playing disc.
+or run `/function kitpop_eggs` for one **Gwi-ma Spawn Egg** and 24 **Demon
+Spawn Eggs**. Each Demon egg picks one of Feedback, Static and Bass Drop
+with equal odds. Only the Gwi-ma egg spawns the boss.
+
+After updating from 1.0.8, activate both 1.0.9 world packs, reopen the world
+and get fresh eggs. Use them on open ground away from a playing disc.
+If `/function gwi_ma` is missing, check the behavior pack is active and try
+`/summon kitpop:hollow_conductor ~ ~ ~8` with cheats enabled.
 To summon a mob directly, use one of these commands.
 
 | Command | Encounter |

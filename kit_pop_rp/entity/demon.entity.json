@@ -1,0 +1,13 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "kitpop:demon",
+      "materials": { "default": "entity_emissive" },
+      "textures": { "default": "textures/entity/kitpop/feedback" },
+      "geometry": { "default": "geometry.kitpop.feedback" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "texture": "kitpop_feedback_egg" }
+    }
+  }
+}

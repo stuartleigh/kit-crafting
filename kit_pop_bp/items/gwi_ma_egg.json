@@ -4,13 +4,12 @@
     "description": {
       "identifier": "kitpop:gwi_ma_egg",
       "menu_category": {
-        "category": "nature",
-        "group": "minecraft:itemGroup.name.mobEgg"
+        "category": "none"
       }
     },
     "components": {
       "minecraft:display_name": {
-        "value": "item.kitpop:gwi_ma_egg.name"
+        "value": "item.spawn_egg.entity.kitpop:hollow_conductor.name"
       },
       "minecraft:icon": {
         "textures": {

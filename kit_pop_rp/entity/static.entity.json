@@ -1,5 +1,5 @@
 {
-  "format_version": "1.10.0",
+  "format_version": "1.26.0",
   "minecraft:client_entity": {
     "description": {
       "identifier": "kitpop:static",
@@ -15,10 +15,6 @@
       "render_controllers": [
         "controller.render.default"
       ],
-      "spawn_egg": {
-        "base_color": "#27204E",
-        "overlay_color": "#9583FB"
-      },
       "animations": {
         "idle": "animation.kitpop.idle",
         "walk": "animation.kitpop.walk",

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "kitpop:demon",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "spawn_category": "monster"
+    },
+    "component_groups": {
+      "kitpop:feedback": {
+        "minecraft:transformation": { "into": "kitpop:feedback", "delay": 0 }
+      },
+      "kitpop:static": {
+        "minecraft:transformation": { "into": "kitpop:static", "delay": 0 }
+      },
+      "kitpop:bass_drop": {
+        "minecraft:transformation": { "into": "kitpop:bass_drop", "delay": 0 }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["kitpop_demon", "mob", "monster"] },
+      "minecraft:collision_box": { "width": 0.65, "height": 1.18 },
+      "minecraft:health": { "value": 1, "max": 1 },
+      "minecraft:physics": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "randomize": [
+          { "weight": 1, "add": { "component_groups": ["kitpop:feedback"] } },
+          { "weight": 1, "add": { "component_groups": ["kitpop:static"] } },
+          { "weight": 1, "add": { "component_groups": ["kitpop:bass_drop"] } }
+        ]
+      }
+    }
+  }
+}
