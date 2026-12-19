@@ -291,6 +291,45 @@ test("a full rescue survives reload, awards exactly once and leaves a pet", asyn
     assert.equal(rescue.advance(p.state(),"claim",true,true).stage,5);
 });
 
+test("the book and Pip can call the player's own Bolt from the first search",async()=>{
+    const g=game(), p=g.join("A"), friend=g.join("B");
+    await p.select("Accept the rescue");
+    await friend.select("Accept the rescue");
+    const bolt=p.bolt(), otherSite=friend.bolt().location;
+    p.location={...base,x:4};
+    await p.select("Bring Bolt to me");
+    assert.equal(p.bolt(),bolt);
+    assert.ok(rescue.distance(p.location,bolt.location)<=3);
+    assert.match(p.notes.at(-1),/Bolt is here!/);
+    assert.deepEqual(p.state().home,base);
+    g.tick();
+    assert.equal(p.state().stage,2);
+    assert.equal(friend.state().stage,1);
+    assert.equal(friend.bolt().location,otherSite);
+    p.mine(); p.mine();
+    await p.select("Bring Bolt to me");
+    g.tick();
+    assert.equal(p.state().count,2);
+    assert.equal(p.xp,10);
+    const pip=g.npcs().find(n=>n.typeId==="wom:tinker_pip");
+    await friend.interact(pip,"Bring Bolt to me");
+    g.tick();
+    assert.equal(friend.state().stage,2);
+    assert.equal(g.bolts().length,2);
+});
+
+test("a blocked recall leaves Bolt and the original search intact",async()=>{
+    const g=game(), p=g.join("A");
+    await p.select("Accept the rescue");
+    const start=p.state(), original=p.bolt().location;
+    g.dim.getBlockFromRay=()=>({block:{typeId:"minecraft:stone"}});
+    await p.select("Bring Bolt to me");
+    assert.match(p.notes.at(-1),/open ground/);
+    assert.deepEqual(p.state(),start);
+    assert.equal(p.bolt().location,original);
+    assert.equal(g.bolts().length,1);
+});
+
 test("friends get separate chickens and stale actors retire on load",async()=>{
     const g=game(), a=g.join("A"), b=g.join("B");
     await a.select("Accept"); await b.select("Accept");

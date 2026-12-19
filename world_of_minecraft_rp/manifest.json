@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "World of Minecraft • Quests • Resources",
+    "name": "World of Minecraft \u2022 Quests \u2022 Resources",
     "description": "Meet Tinker Pip, Ranger Fern and Captain Flint. Rescue Bolt and take on adventures and Elite quests.",
     "uuid": "d1ab49a4-2b25-4ff5-ab25-ee0cb8a9fda2",
     "version": [
       1,
       4,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         1,
         4,
-        0
+        1
       ]
     }
   ]

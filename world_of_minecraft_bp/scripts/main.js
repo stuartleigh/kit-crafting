@@ -89,6 +89,16 @@ function safeSpot(p,far) {
                 if (!(feet.isAir || feet.typeId==="minecraft:short_grass")) continue;
                 const pos={x:x+.5,y,z:z+.5};
                 if (far && distance(pos,origin)<6) continue;
+                if (!far) {
+                    // Keep a recalled Bolt in sight and within the first quest's detection radius.
+                    if (distance(pos,origin)>3) continue;
+                    const eye=p.getHeadLocation(), target={...pos,y:y+.7};
+                    const length=distance(eye,target);
+                    if (length>.5) {
+                        const ray={x:(target.x-eye.x)/length,y:(target.y-eye.y)/length,z:(target.z-eye.z)/length};
+                        if (dim.getBlockFromRay(eye,ray,{maxDistance:length-.5,includePassableBlocks:false})) continue;
+                    }
+                }
                 return pos;
             }
         }
@@ -149,9 +159,9 @@ function where(p,s,b,compact=false) {
 function recall(p,s) {
     const spot=safeSpot(p,false);
     if (!spot) return message(p,"Move to open ground so Bolt can land.");
-    const b=robot(p,s);
+    let b=robot(p,s);
     s.stay=false;
-    if (!b) deploy(p,s,spot);
+    if (!b) b=deploy(p,s,spot);
     else {
         b.teleport(spot,{dimension:p.dimension});
         setup(b,s);
@@ -159,6 +169,7 @@ function recall(p,s) {
         save(p,s);
     }
     chime(p,"mob.chicken.say",1.4);
+    return b;
 }
 function progress(p,s,action,b,prize=0) {
     const next=advance(s,action,nearby(p,b),home(p,s));
@@ -372,7 +383,7 @@ async function journal(p,giver=undefined) {
         button("stay",s.stay ? "Follow me" : "Stay here");
     } else {
         const text=[
-            "", "Listen for beeps. Follow the directions and stand close to Bolt.",
+            "", "Follow the beeps and stand close to Bolt. Stuck? Choose Bring Bolt to me to call him here.",
             "Break stone or cobblestone with your pickaxe. Each block gives a spare cog. Bring all three back to Bolt.",
             "His motor runs on bounces! Stand close and press jump three separate times.",
             "Bolt will follow. Take him back to the spot where you accepted the rescue. Use the book there together."
@@ -387,8 +398,10 @@ async function journal(p,giver=undefined) {
                 button("pick","Cogbreaker • Diamond pickaxe",bang);
             }
             button("recall","Call Bolt to me");
-        } else if (stage>=2) button("recall","Bring Bolt to me");
-        else button("signal","Try a new signal");
+        } else {
+            button("recall","Bring Bolt to me");
+            if (stage===1) button("signal","Try a new signal");
+        }
         questButtons();
         button("hints",s.hints ? "Hide tracker" : "Show tracker","textures/items/wom_quest_book");
         button("exit","Back to the rescue");
@@ -428,7 +441,14 @@ async function journal(p,giver=undefined) {
         return;
     }
     const pet=robot(p,now);
-    if (action==="recall") return recall(p,now);
+    if (action==="recall") {
+        const called=recall(p,now);
+        if (called) {
+            updateTracker(p,now,called);
+            message(p,"Bolt is here! "+direction(p.location,p.getViewDirection(),called.location));
+        }
+        return;
+    }
     if (action==="stay") {
         if (!pet || !nearby(p,pet,12)) return message(p,"Call Bolt to you first.");
         now.stay=!now.stay;

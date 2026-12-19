@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "World of Minecraft • Quests • Behaviour",
+    "name": "World of Minecraft \u2022 Quests \u2022 Behaviour",
     "description": "Meet Tinker Pip, Ranger Fern and Captain Flint. Rescue Bolt and take on adventures and Elite quests.",
     "uuid": "e4d34048-710c-4b97-b376-6c458d736d50",
     "version": [
       1,
       4,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         1,
         4,
-        0
+        1
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         1,
         4,
-        0
+        1
       ]
     }
   ],
@@ -43,7 +43,7 @@
       "version": [
         1,
         4,
-        0
+        1
       ]
     },
     {
