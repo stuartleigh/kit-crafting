@@ -10,7 +10,6 @@
     "components": {
       "minecraft:type_family": {"family": ["light_saver", "monster", "mob"]},
       "minecraft:nameable": {},
-      "minecraft:persistent": {},
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:health": {"value": 8, "max": 8},
       "minecraft:attack": {"damage": 6},
@@ -61,6 +60,27 @@
       },
       "minecraft:behavior.look_at_player": {"priority": 8, "look_distance": 8},
       "minecraft:behavior.random_look_around": {"priority": 9}
+    },
+    "component_groups": {
+      "horror_kids:manual": {"minecraft:persistent": {}},
+      "horror_kids:automatic": {
+        "minecraft:type_family": {"family": ["light_saver", "monster", "mob", "horror_kids_automatic"]},
+        "minecraft:despawn": {"despawn_from_distance": {"min_distance": 32, "max_distance": 64}},
+        "minecraft:timer": {
+          "looping": false,
+          "time": 300,
+          "time_down_event": {"event": "horror_kids:cleanup", "target": "self"}
+        }
+      },
+      "horror_kids:cleanup": {"minecraft:instant_despawn": {}}
+    },
+    "events": {
+      "minecraft:entity_spawned": {"add": {"component_groups": ["horror_kids:manual"]}},
+      "horror_kids:automatic_spawn": {
+        "remove": {"component_groups": ["horror_kids:manual"]},
+        "add": {"component_groups": ["horror_kids:automatic"]}
+      },
+      "horror_kids:cleanup": {"add": {"component_groups": ["horror_kids:cleanup"]}}
     }
   }
 }

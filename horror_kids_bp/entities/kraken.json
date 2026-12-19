@@ -16,7 +16,6 @@
         ]
       },
       "minecraft:nameable": {},
-      "minecraft:persistent": {},
       "minecraft:boss": {
         "name": "Kraken",
         "hud_range": 55,
@@ -200,6 +199,13 @@
       }
     },
     "component_groups": {
+      "horror_kids:manual": {"minecraft:persistent": {}},
+      "horror_kids:automatic": {
+        "minecraft:despawn": {
+          "despawn_from_distance": {"min_distance": 64, "max_distance": 128},
+          "min_range_inactivity_timer": 60
+        }
+      },
       "horror_kids:kraken_swimming": {
         "minecraft:environment_sensor": {
           "triggers": [
@@ -265,6 +271,11 @@
       }
     },
     "events": {
+      "minecraft:entity_spawned": {"add": {"component_groups": ["horror_kids:manual"]}},
+      "horror_kids:automatic_spawn": {
+        "remove": {"component_groups": ["horror_kids:manual"]},
+        "add": {"component_groups": ["horror_kids:automatic"]}
+      },
       "horror_kids:kraken_beached": {
         "remove": {
           "component_groups": [

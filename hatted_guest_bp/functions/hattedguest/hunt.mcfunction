@@ -1,0 +1,1 @@
+scriptevent hattedguest:control hunt

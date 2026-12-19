@@ -15,6 +15,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from packs import MODS, ROOT, bump, package, validate
 from build_site import build_site
+from package_hatted_guest import validate as validate_hatted_guest
 from package_world_of_minecraft import verify as verify_world_of_minecraft
 from kit_pop_takedown import build_takedown
 
@@ -68,7 +69,8 @@ class PackTests(unittest.TestCase):
         skin_links = [link for link in downloads if link["download"].endswith(".mcpack")]
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
                                         "horror-server", "poppy-playtime-kit-version", "harry-disease",
-                                        "folklore-legends", "kit-pop-demon-hunters", "world-of-minecraft"})
+                                        "folklore-legends", "kit-pop-demon-hunters", "world-of-minecraft",
+                                        "hatted-guest"})
         self.assertEqual(len(skin_links), 1)
         self.assertEqual(len(downloads), len(MODS) + 1)
         self.assertEqual(len(links), len(MODS))
@@ -88,6 +90,14 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(skin_links[0]["download"], target.path)
                 self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
                 self.assertEqual(skins["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
+
+    def test_hatted_guest_release(self):
+        mod = next(m for m in MODS if m.id == "hatted-guest")
+        self.assertEqual(mod.tag(self.root), "hatted-guest-v" + mod.version(self.root))
+        self.assertTrue((self.root / "_site/hatted-guest.png").is_file())
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            validate_hatted_guest(bp, rp)
+            self.assertIn("SOUND-CREDITS.md", rp.namelist())
 
     def test_world_of_minecraft_release(self):
         mod = next(m for m in MODS if m.id == "world-of-minecraft")
@@ -685,7 +695,9 @@ class PackTests(unittest.TestCase):
             self.assertIn("blocks/chaos_table.json", bp.namelist())
             self.assertIn("scripts/main.js", bp.namelist())
         with self.packed(horror, "bp") as bp, self.packed(horror, "rp") as rp:
-            self.assertFalse(any(path.startswith(("recipes/", "blocks/", "scripts/")) for path in bp.namelist()))
+            self.assertFalse(any(path.startswith(("recipes/", "blocks/")) for path in bp.namelist()))
+            self.assertIn("scripts/main.js", bp.namelist())
+            self.assertNotIn("scripts/chaos_logic.js", bp.namelist())
             self.assertNotIn("chaos_table", rp.read("texts/en_US.lang").decode())
             entity = json.loads(bp.read("entities/toorantula_teerantula.json"))["minecraft:entity"]
             identifier = entity["description"]["identifier"]
@@ -864,9 +876,15 @@ class PackTests(unittest.TestCase):
         mod = MODS[1]
         with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
             manifest = json.loads(bp.read("manifest.json"))
-            self.assertEqual([m["type"] for m in manifest["modules"]], ["data"])
-            self.assertEqual(len(manifest["dependencies"]), 1)
-            self.assertFalse(any(p.startswith("spawn_rules/") for p in bp.namelist()))
+            self.assertEqual([m["type"] for m in manifest["modules"]], ["data", "script"])
+            self.assertEqual(manifest["dependencies"][1:],
+                             [{"module_name": "@minecraft/server", "version": "2.0.0"}])
+            script = manifest["modules"][1]
+            self.assertEqual(script["language"], "javascript")
+            self.assertIn(script["entry"], bp.namelist())
+            self.assertIn("scripts/spawning.js", bp.namelist())
+            self.assertEqual({p for p in bp.namelist() if p.startswith("spawn_rules/")},
+                             {"spawn_rules/kraken.json", "spawn_rules/toorantula_teerantula.json"})
             self.assertEqual({p for p in bp.namelist() if p.startswith("entities/")},
                              {"entities/kraken.json", "entities/toorantula_teerantula.json",
                               "entities/light_saver.json"})
@@ -892,7 +910,8 @@ class PackTests(unittest.TestCase):
                             components["minecraft:behavior.random_swim"]["priority"])
             self.assertFalse(any(key.startswith("minecraft:behavior.squid_") for key in components))
             self.assertNotIn("minecraft:despawn", components)
-            self.assertIn("minecraft:persistent", components)
+            self.assertNotIn("minecraft:persistent", components)
+            self.assertIn("minecraft:persistent", entity["component_groups"]["horror_kids:manual"])
             json.loads(bp.read(components["minecraft:loot"]["table"]))
             client = json.loads(rp.read("entity/kraken.entity.json"))["minecraft:client_entity"]["description"]
             self.assertEqual(client["identifier"], entity["description"]["identifier"])

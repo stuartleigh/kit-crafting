@@ -1,6 +1,6 @@
 # Kit's Minecraft Mods
 
-World of Minecraft targets Bedrock. The other packs target Minecraft Education 26.32.
+World of Minecraft and The Hatted Guest target Bedrock. The other packs target Minecraft Education 26.32.
 
 Each add-on has its own behavior pack, resource pack and version.
 
@@ -15,9 +15,11 @@ Each add-on has its own behavior pack, resource pack and version.
 | Folklore Legends | Curupira, Saci, Cuca and Mula sem Cabeça from Brazilian folklore | `folklore_legends_bp/`, `folklore_legends_rp/` |
 | Kit-Pop Demon Hunters | Eight skins, three weapons, demon packs, Gwi-ma and the Encore disc | `kit_pop_bp/`, `kit_pop_rp/`, `kit_pop_skins/` |
 | World of Minecraft | Bolt’s rescue, three quest givers and Elite challenges for Bedrock | `world_of_minecraft_bp/`, `world_of_minecraft_rp/` |
+| [The Hatted Guest](HATTED_GUEST.md) | A survival horror story with house visits and three co-op trials for Bedrock | `hatted_guest_bp/`, `hatted_guest_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
-not require Kit Crafting or its scripting module. Add future recipes to
+not require Kit Crafting. From Horror Kids 1.3.0, its own stable
+`@minecraft/server` 2.0.0 module handles midday swarms. Add future recipes to
 `kit_crafting_bp/recipes/` and future horror mobs to `horror_kids_bp/entities/`.
 All Horror Kids mobs use the `horror_kids:` namespace.
 
@@ -354,6 +356,70 @@ with Pillow installed.
 
 ## Horror Kids mobs
 
+### Automatic spawning (1.3.0)
+
+With Horror Kids enabled, mob spawning on and difficulty above Peaceful:
+
+| Mob | Automatic spawning |
+| --- | --- |
+| Toorantula Teerantula | Dark underground spaces in the Overworld, light level 0–7. Spawn weight 80 (ordinary spiders use 100), groups of 1–2, underground density limit 4. Its wide body needs room. |
+| Kraken | Underwater in **Warm Ocean** biomes only, not Lukewarm Ocean. Spawn weight 3, one at a time, surface density limit 1 and no underground spawning. Spawn origins at Y 56 or below leave room below normal sea level for its body. |
+| The Light Saver | One wave of **8–12** at Minecraft midday, near living Survival/Adventure players in the Overworld. Players within 48 blocks of a wave's centre share it. |
+
+Natural rates depend on valid space, loaded chunks and Minecraft's other mob
+population limits; weights are relative chances, not percentages or guaranteed
+numbers per minute. Cave rules also allow suitable dark player-made underground
+spaces. The warm-ocean filter uses the bundled Education biome tags `overworld`,
+`ocean` and `warm` together.
+
+The scheduler checks once per second in the first ten seconds after noon
+(ticks 6000–6199). It chooses open air about 12–24 blocks horizontally from a
+player, 1–3 blocks above their feet, including underground if there is room.
+Candidates need two air blocks and must be at least 12 blocks from every
+eligible player. Enclosed or unloaded areas can reduce the wave; if fewer than
+eight valid positions are found within the bounded attempts, it is skipped.
+Existing automatic Light Savers count toward limits of 12 within 48 blocks of
+each wave centre and 48 loaded in the Overworld. A wave is skipped if there is
+room for fewer than eight under these caps.
+
+The day is saved before attempting waves, so reopening the world, holding the
+clock at noon or a partial failure cannot repeat that day's event. Creative,
+Spectator and dead players and other dimensions do not receive waves. Disabled
+mob spawning, Peaceful, no eligible players, blocked locations or population
+caps consume that day's attempt. Skipping past noon does not produce a late
+catch-up swarm. Turning the calendar backwards will not produce another wave
+until it passes the last attempted day.
+
+**Cleanup applies only to automatic spawns.** Natural Toorantulas and Krakens
+use Minecraft's distance, inactivity and simulation-edge despawning; their
+configured distance ranges are 32–96 and 64–128 blocks respectively. Automatic
+Light Savers use a 32–64 block range and also disappear after **five minutes of
+simulated entity time**, even if still near a player. Native timers and component
+groups travel with saved entities; an unloaded mob's timer resumes when it is
+simulated again. Cleanup removes mobs without death loot or XP. Spawn eggs and
+ordinary `/summon` specimens remain persistent and have no timed cleanup.
+Existing manual specimens are not deliberately removed. Combat and death drops
+are unchanged.
+
+Offline tests cover wave sizes, placement rejection, shared waves, saved daily
+limits, caps, spawn filters, cleanup events and packaged scripts. **No in-game
+test was run for 1.3.0.** On the kids' laptop, import the new package and activate
+both Horror Kids packs in a disposable Normal Survival world:
+
+1. Explore roomy dark caves and a Warm Ocean. Check Toorantulas appear fairly
+   regularly and Krakens remain rare; compare with a Lukewarm Ocean. Natural
+   spawning needs mob spawning enabled and enough distance from the player.
+2. Use `/time set noon` to check one 8–12 Light Saver wave near you. Stand with
+   a second Survival player to check you share a wave; separate by well over
+   48 blocks to check separate waves, subject to caps and valid space.
+3. Reopen the world at the same noon and check there is no extra wave. Advance
+   to the next day with `/time add 24000` to check a fresh wave. Repeat with
+   mob spawning off, Peaceful and Creative to check suppression.
+4. Stay near automatic Light Savers for five simulated minutes and check
+   survivors disappear without sword drops or XP. Leave automatic mobs behind
+   and return to check distance cleanup. Keep manually summoned specimens for
+   comparison: they should remain. Check the Creator Content Log for errors.
+
 ### The Light Saver
 
 Added in Horror Kids **1.1.0**. A yellow zombie-style humanoid with red eyes
@@ -380,14 +446,14 @@ Equipment in Creative and can be placed in the inventory's offhand slot while
 holding the ordinary Golden Sword in the main hand. It also works as a main-hand
 weapon. Offhand equipping uses Minecraft's native item support; it does not add
 an offhand attack or extra damage to the main-hand sword. No Kit Crafting pack
-or scripting module is required.
+is required. Horror Kids' own scripting module supplies midday waves.
 
 It uses the `minecraft:vex` runtime and the bundled Vex movement/physics stack
 for native flight, wandering, block phasing and charging. The documented
 [charge attack goal](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/entitygoals/minecraftbehavior_charge_attack?view=minecraft-bedrock-stable)
 allows lunges up to its 24-block target range. The animation leans forward and
-raises both swords while charging. It is persistent, manually spawned, and
-has no owner, summoned lifespan or natural spawn rules. Unlike a zombie it
+raises both swords while charging. Manual specimens are persistent; automatic
+midday swarms use the cleanup described above. It has no owner. Unlike a zombie it
 does not burn in daylight. Vex runtime inheritance is deliberate here because
 its native flight and charge state drive this mob's behavior and animation.
 
@@ -459,8 +525,9 @@ in a test world and run:
 /summon horror_kids:toorantula_teerantula ~ ~ ~
 ```
 
-The enlarged spider prototype was confirmed working in-game by the user. It is
-persistent so a test specimen can be revisited and does not spawn naturally.
+The enlarged spider prototype was confirmed working in-game by the user. Manual
+specimens remain persistent; from 1.3.0 it also spawns naturally in dark caves,
+with cleanup as described above.
 
 It now seeks visible targets within **16 blocks**, chases them with spider-style
 navigation, and performs melee attacks with **10 base damage** and a one-second
@@ -543,7 +610,7 @@ separate fixed radial joints so animation cannot fold all eight underneath it.
 | Targets | Players and fish, squid, dolphins, turtles and axolotls in water; retaliates against underwater attackers except other Krakens |
 | Movement | Free swimming and underwater wandering; no walking, flying or deliberate breaching |
 | Breathing | A partly submerged body is safe, even with its head above water; 15 seconds fully out of water starts land damage |
-| Persistence | No distance despawn; manual spawn only, no natural spawn rules |
+| Persistence | Manual specimens stay; from 1.3.0 natural Warm Ocean spawns use distance cleanup |
 | Resistance | Full knockback resistance; not immune to land suffocation |
 | Rewards | Exactly 10 raw pork chops (with mob loot enabled); 50 XP when last hit by a player |
 
@@ -758,6 +825,7 @@ the other mods' versions stay unchanged. `make` always builds all mods:
 - `dist/Harry-Disease-<version>.mcaddon`
 - `dist/Folklore-Legends-<version>.mcaddon`
 - `dist/World-of-Minecraft-<version>.mcaddon`
+- `dist/Hatted-Guest-<version>.mcaddon`
 - `dist/Kit-Pop-Demon-Hunters-<version>.mcaddon`
 - `dist/Kit-Pop-Demon-Hunters-SKINS-<version>.mcpack` (import separately)
 
@@ -840,6 +908,7 @@ Horror Kids uses `horror-kids-vX.Y.Z`, Deep Down Secrets uses
 `poppy-playtime-kit-version-vX.Y.Z`, Harry Disease uses `harry-disease-vX.Y.Z`,
 Folklore Legends uses `folklore-legends-vX.Y.Z`, Kit-Pop Demon Hunters uses
 `kit-pop-demon-hunters-vX.Y.Z` and World of Minecraft uses `world-of-minecraft-vX.Y.Z`.
+The Hatted Guest uses `hatted-guest-vX.Y.Z`.
 Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.
@@ -854,7 +923,7 @@ lists all versions, filenames and SHA-256 checksums. `version.json` contains
 Kit Crafting's metadata; `horror-kids-version.json` contains Horror Kids' metadata.
 
 On Windows, save and exit the world, download the desired `.mcaddon` files,
-and open each with Minecraft Education. In world settings activate the selected
+and open World of Minecraft or The Hatted Guest in Bedrock. Open the other packs in Minecraft Education. In world settings activate the selected
 mod's Behavior Pack and matching Resources pack. Use updated Kit Crafting 1.3.0
 or later alongside Horror Kids; older Kit Crafting releases still include the
 prototype spider. Back up important worlds before updating. No development

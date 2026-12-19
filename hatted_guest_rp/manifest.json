@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "The Hatted Guest \u2022 Resources",
+    "description": "The curtain rises in 90 seconds. Adapted from RekerCraft\u2019s The Hatted Guest 0.11.0.",
+    "uuid": "c9590dd3-4697-4dcc-b671-b9eb498bc6e8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9c287404-6ef5-4692-9e59-a0f52146b511",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

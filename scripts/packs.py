@@ -40,7 +40,8 @@ class Mod:
 MODS = (
     Mod("kit-crafting", "Kit Crafting", "Kit-Crafting", "kit_crafting", "KitCrafting", "v",
         (("@minecraft/server", "2.0.0"),)),
-    Mod("horror-kids", "Horror Kids", "Horror-Kids", "horror_kids", "HorrorKids", "horror-kids-v"),
+    Mod("horror-kids", "Horror Kids", "Horror-Kids", "horror_kids", "HorrorKids", "horror-kids-v",
+        (("@minecraft/server", "2.0.0"),)),
     Mod("deep-down-secrets", "Cat in the Hat: Deep Down Secrets", "Cat-in-the-Hat-Deep-Down-Secrets",
         "deep_down_secrets", "DeepDownSecrets", "deep-down-secrets-v"),
     Mod("horror-server", "Cat In the Hat: Horror Server", "Cat-In-the-Hat-Horror-Server",
@@ -56,6 +57,9 @@ MODS = (
         "KitPopDemonHunters", "kit-pop-demon-hunters-v", (("@minecraft/server", "2.4.0"),), has_skins=True),
     Mod("world-of-minecraft", "World of Minecraft", "World-of-Minecraft", "world_of_minecraft",
         "WorldOfMinecraft", "world-of-minecraft-v",
+        (("@minecraft/server", "2.4.0"), ("@minecraft/server-ui", "2.0.0"))),
+    Mod("hatted-guest", "The Hatted Guest", "Hatted-Guest", "hatted_guest",
+        "HattedGuest", "hatted-guest-v",
         (("@minecraft/server", "2.4.0"), ("@minecraft/server-ui", "2.0.0"))),
 )
 

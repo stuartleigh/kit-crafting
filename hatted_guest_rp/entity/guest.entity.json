@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "hattedguest:guest",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/guest"
+      },
+      "geometry": {
+        "default": "geometry.hattedguest.guest"
+      },
+      "animations": {
+        "pose": "controller.animation.hattedguest.pose",
+        "idle": "animation.hattedguest.idle",
+        "walk": "animation.hattedguest.walk",
+        "run": "animation.hattedguest.run",
+        "peek": "animation.hattedguest.peek",
+        "climb": "animation.hattedguest.climb",
+        "attack": "animation.hattedguest.attack",
+        "crawl": "animation.hattedguest.crawl",
+        "swim": "animation.hattedguest.swim",
+        "reach": "animation.hattedguest.reach",
+        "saw": "animation.hattedguest.saw"
+      },
+      "scripts": {
+        "animate": [
+          "pose",
+          {
+            "saw": "query.property('hattedguest:saw')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.hattedguest.guest"
+      ],
+      "spawn_egg": {
+        "base_color": "#261819",
+        "overlay_color": "#ba3031"
+      }
+    }
+  }
+}

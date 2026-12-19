@@ -1,0 +1,298 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.hattedguest.pose": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "walk": "query.property('hattedguest:pose') == 1"
+            },
+            {
+              "run": "query.property('hattedguest:pose') == 2"
+            },
+            {
+              "peek": "query.property('hattedguest:pose') == 3"
+            },
+            {
+              "climb": "query.property('hattedguest:pose') == 4"
+            },
+            {
+              "attack": "query.property('hattedguest:pose') == 5"
+            },
+            {
+              "crawl": "query.property('hattedguest:pose') == 6"
+            },
+            {
+              "swim": "query.property('hattedguest:pose') == 7"
+            },
+            {
+              "reach": "query.property('hattedguest:pose') == 8"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "idle": "query.property('hattedguest:pose') == 0"
+            },
+            {
+              "run": "query.property('hattedguest:pose') == 2"
+            },
+            {
+              "peek": "query.property('hattedguest:pose') == 3"
+            },
+            {
+              "climb": "query.property('hattedguest:pose') == 4"
+            },
+            {
+              "attack": "query.property('hattedguest:pose') == 5"
+            },
+            {
+              "crawl": "query.property('hattedguest:pose') == 6"
+            },
+            {
+              "swim": "query.property('hattedguest:pose') == 7"
+            },
+            {
+              "reach": "query.property('hattedguest:pose') == 8"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "idle": "query.property('hattedguest:pose') == 0"
+            },
+            {
+              "walk": "query.property('hattedguest:pose') == 1"
+            },
+            {
+              "peek": "query.property('hattedguest:pose') == 3"
+            },
+            {
+              "climb": "query.property('hattedguest:pose') == 4"
+            },
+            {
+              "attack": "query.property('hattedguest:pose') == 5"
+            },
+            {
+              "crawl": "query.property('hattedguest:pose') == 6"
+            },
+            {
+              "swim": "query.property('hattedguest:pose') == 7"
+            },
+            {
+              "reach": "query.property('hattedguest:pose') == 8"
+            }
+          ]
+        },
+        "peek": {
+          "animations": [
+            "peek"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "idle": "query.property('hattedguest:pose') == 0"
+            },
+            {
+              "walk": "query.property('hattedguest:pose') == 1"
+            },
+            {
+              "run": "query.property('hattedguest:pose') == 2"
+            },
+            {
+              "climb": "query.property('hattedguest:pose') == 4"
+            },
+            {
+              "attack": "query.property('hattedguest:pose') == 5"
+            },
+            {
+              "crawl": "query.property('hattedguest:pose') == 6"
+            },
+            {
+              "swim": "query.property('hattedguest:pose') == 7"
+            },
+            {
+              "reach": "query.property('hattedguest:pose') == 8"
+            }
+          ]
+        },
+        "climb": {
+          "animations": [
+            "climb"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "idle": "query.property('hattedguest:pose') == 0"
+            },
+            {
+              "walk": "query.property('hattedguest:pose') == 1"
+            },
+            {
+              "run": "query.property('hattedguest:pose') == 2"
+            },
+            {
+              "peek": "query.property('hattedguest:pose') == 3"
+            },
+            {
+              "attack": "query.property('hattedguest:pose') == 5"
+            },
+            {
+              "crawl": "query.property('hattedguest:pose') == 6"
+            },
+            {
+              "swim": "query.property('hattedguest:pose') == 7"
+            },
+            {
+              "reach": "query.property('hattedguest:pose') == 8"
+            }
+          ]
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "idle": "query.property('hattedguest:pose') == 0"
+            },
+            {
+              "walk": "query.property('hattedguest:pose') == 1"
+            },
+            {
+              "run": "query.property('hattedguest:pose') == 2"
+            },
+            {
+              "peek": "query.property('hattedguest:pose') == 3"
+            },
+            {
+              "climb": "query.property('hattedguest:pose') == 4"
+            },
+            {
+              "crawl": "query.property('hattedguest:pose') == 6"
+            },
+            {
+              "swim": "query.property('hattedguest:pose') == 7"
+            },
+            {
+              "reach": "query.property('hattedguest:pose') == 8"
+            }
+          ]
+        },
+        "crawl": {
+          "animations": [
+            "crawl"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "idle": "query.property('hattedguest:pose') == 0"
+            },
+            {
+              "walk": "query.property('hattedguest:pose') == 1"
+            },
+            {
+              "run": "query.property('hattedguest:pose') == 2"
+            },
+            {
+              "peek": "query.property('hattedguest:pose') == 3"
+            },
+            {
+              "climb": "query.property('hattedguest:pose') == 4"
+            },
+            {
+              "attack": "query.property('hattedguest:pose') == 5"
+            },
+            {
+              "swim": "query.property('hattedguest:pose') == 7"
+            },
+            {
+              "reach": "query.property('hattedguest:pose') == 8"
+            }
+          ]
+        },
+        "swim": {
+          "animations": [
+            "swim"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "idle": "query.property('hattedguest:pose') == 0"
+            },
+            {
+              "walk": "query.property('hattedguest:pose') == 1"
+            },
+            {
+              "run": "query.property('hattedguest:pose') == 2"
+            },
+            {
+              "peek": "query.property('hattedguest:pose') == 3"
+            },
+            {
+              "climb": "query.property('hattedguest:pose') == 4"
+            },
+            {
+              "attack": "query.property('hattedguest:pose') == 5"
+            },
+            {
+              "crawl": "query.property('hattedguest:pose') == 6"
+            },
+            {
+              "reach": "query.property('hattedguest:pose') == 8"
+            }
+          ]
+        },
+        "reach": {
+          "animations": [
+            "reach"
+          ],
+          "blend_transition": 0.14,
+          "transitions": [
+            {
+              "idle": "query.property('hattedguest:pose') == 0"
+            },
+            {
+              "walk": "query.property('hattedguest:pose') == 1"
+            },
+            {
+              "run": "query.property('hattedguest:pose') == 2"
+            },
+            {
+              "peek": "query.property('hattedguest:pose') == 3"
+            },
+            {
+              "climb": "query.property('hattedguest:pose') == 4"
+            },
+            {
+              "attack": "query.property('hattedguest:pose') == 5"
+            },
+            {
+              "crawl": "query.property('hattedguest:pose') == 6"
+            },
+            {
+              "swim": "query.property('hattedguest:pose') == 7"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

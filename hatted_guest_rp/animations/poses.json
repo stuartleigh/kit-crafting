@@ -1,0 +1,249 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hattedguest.crawl": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            10,
+            15
+          ],
+          "rotation": [
+            72,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -62,
+            0,
+            0
+          ]
+        },
+        "thigh_l": {
+          "rotation": [
+            "-40 + 23 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "shin_l": {
+          "rotation": [
+            52,
+            0,
+            0
+          ]
+        },
+        "upper_arm_l": {
+          "rotation": [
+            "-127 + 40 * math.sin(query.anim_time * 360)",
+            0,
+            -15
+          ]
+        },
+        "forearm_l": {
+          "rotation": [
+            -35,
+            0,
+            0
+          ]
+        },
+        "thigh_r": {
+          "rotation": [
+            "-40 + -23 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "shin_r": {
+          "rotation": [
+            52,
+            0,
+            0
+          ]
+        },
+        "upper_arm_r": {
+          "rotation": [
+            "-127 + -40 * math.sin(query.anim_time * 360)",
+            0,
+            15
+          ]
+        },
+        "forearm_r": {
+          "rotation": [
+            -35,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.hattedguest.swim": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            9,
+            15
+          ],
+          "rotation": [
+            85,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -73,
+            0,
+            0
+          ]
+        },
+        "thigh_l": {
+          "rotation": [
+            "-9 + 23 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "shin_l": {
+          "rotation": [
+            15,
+            0,
+            0
+          ]
+        },
+        "upper_arm_l": {
+          "rotation": [
+            "-127 + 40 * math.sin(query.anim_time * 360)",
+            0,
+            -15
+          ]
+        },
+        "forearm_l": {
+          "rotation": [
+            -35,
+            0,
+            0
+          ]
+        },
+        "thigh_r": {
+          "rotation": [
+            "-9 + -23 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "shin_r": {
+          "rotation": [
+            15,
+            0,
+            0
+          ]
+        },
+        "upper_arm_r": {
+          "rotation": [
+            "-127 + -40 * math.sin(query.anim_time * 360)",
+            0,
+            15
+          ]
+        },
+        "forearm_r": {
+          "rotation": [
+            -35,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.hattedguest.saw": {
+      "loop": true,
+      "override_previous_animation": true,
+      "bones": {
+        "upper_arm_r": {
+          "rotation": [
+            14,
+            0,
+            17
+          ]
+        },
+        "forearm_r": {
+          "rotation": [
+            -100,
+            0,
+            0
+          ]
+        },
+        "hand_r": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "upper_arm_l": {
+          "rotation": [
+            -37,
+            -23,
+            -25
+          ]
+        },
+        "forearm_l": {
+          "rotation": [
+            -39,
+            0,
+            0
+          ]
+        },
+        "saw": {
+          "rotation": [
+            "1.2 * math.sin(query.life_time * 2500)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.hattedguest.reach": {
+      "loop": true,
+      "animation_length": 2,
+      "bones": {
+        "upper_arm_r": {
+          "rotation": [
+            -123,
+            0,
+            7
+          ]
+        },
+        "forearm_r": {
+          "rotation": [
+            -15,
+            0,
+            0
+          ]
+        },
+        "hand_r": {
+          "rotation": [
+            "-10 + 20 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -6,
+            0,
+            8
+          ]
+        }
+      }
+    }
+  }
+}

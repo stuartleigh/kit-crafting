@@ -1,0 +1,15 @@
+{
+  "resource_pack_name": "hattedguest",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "hattedguest_circus_programme": {
+      "textures": "textures/items/circus_programme"
+    },
+    "hattedguest_circus_gift": {
+      "textures": "textures/items/circus_gift"
+    },
+    "hattedguest_last_ticket": {
+      "textures": "textures/items/last_ticket"
+    }
+  }
+}

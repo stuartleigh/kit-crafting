@@ -12,7 +12,7 @@ def build_site(root=ROOT):
     site.mkdir(exist_ok=True)
     template = (root / "site/index.html").read_text()
     for image in ("horror-server-lineup.jpg", "harry-disease.png", "folklore-legends.png", "kit-pop.png",
-                  "world-of-minecraft.png"):
+                  "world-of-minecraft.png", "hatted-guest.png"):
         shutil.copyfile(root / "site" / image, site / image)
     catalog = {}
     for mod in MODS:

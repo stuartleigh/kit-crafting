@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "The Hatted Guest \u2022 Behaviour",
+    "description": "The curtain rises in 90 seconds. Adapted from RekerCraft\u2019s The Hatted Guest 0.11.0.",
+    "uuid": "ce3733e9-ada5-46b5-9f38-58308bda2804",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f2f765b9-9dbb-4cc5-976c-07078afa2424",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "66760b96-eb59-4f84-86ee-d90dfa57e6f4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c9590dd3-4697-4dcc-b671-b9eb498bc6e8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

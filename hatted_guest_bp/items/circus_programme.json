@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "hattedguest:circus_programme",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.hattedguest.circus_programme"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "hattedguest_circus_programme"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "hattedguest:use": {},
+      "minecraft:interact_button": true
+    }
+  }
+}
