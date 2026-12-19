@@ -1,0 +1,9 @@
+item.wom.quest_book=Quest Book
+entity.wom:bolt.name=Bolt the Robotic Chicken
+entity.wom:tinker_pip.name=Tinker Pip
+entity.wom:ranger_fern.name=Ranger Fern
+entity.wom:captain_flint.name=Captain Flint
+item.spawn_egg.entity.wom:tinker_pip.name=Spawn Tinker Pip
+item.spawn_egg.entity.wom:ranger_fern.name=Spawn Ranger Fern
+item.spawn_egg.entity.wom:captain_flint.name=Spawn Captain Flint
+action.interact.wom.talk=Talk

@@ -54,6 +54,9 @@ MODS = (
         "FolkloreLegends", "folklore-legends-v", (("@minecraft/server", "2.4.0"),)),
     Mod("kit-pop-demon-hunters", "Kit-Pop Demon Hunters", "Kit-Pop-Demon-Hunters", "kit_pop",
         "KitPopDemonHunters", "kit-pop-demon-hunters-v", (("@minecraft/server", "2.4.0"),), has_skins=True),
+    Mod("world-of-minecraft", "World of Minecraft", "World-of-Minecraft", "world_of_minecraft",
+        "WorldOfMinecraft", "world-of-minecraft-v",
+        (("@minecraft/server", "2.4.0"), ("@minecraft/server-ui", "2.0.0"))),
 )
 
 

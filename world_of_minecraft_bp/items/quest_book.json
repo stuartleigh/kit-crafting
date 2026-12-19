@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "wom:quest_book",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.wom.quest_book"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "wom_quest_book"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:interact_button": true,
+      "wom:read": {}
+    }
+  }
+}

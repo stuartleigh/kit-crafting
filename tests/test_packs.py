@@ -15,6 +15,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from packs import MODS, ROOT, bump, package, validate
 from build_site import build_site
+from package_world_of_minecraft import verify as verify_world_of_minecraft
 from kit_pop_takedown import build_takedown
 
 
@@ -67,7 +68,7 @@ class PackTests(unittest.TestCase):
         skin_links = [link for link in downloads if link["download"].endswith(".mcpack")]
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
                                         "horror-server", "poppy-playtime-kit-version", "harry-disease",
-                                        "folklore-legends", "kit-pop-demon-hunters"})
+                                        "folklore-legends", "kit-pop-demon-hunters", "world-of-minecraft"})
         self.assertEqual(len(skin_links), 1)
         self.assertEqual(len(downloads), len(MODS) + 1)
         self.assertEqual(len(links), len(MODS))
@@ -87,6 +88,13 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(skin_links[0]["download"], target.path)
                 self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
                 self.assertEqual(skins["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
+
+    def test_world_of_minecraft_release(self):
+        mod = next(m for m in MODS if m.id == "world-of-minecraft")
+        self.assertEqual(mod.tag(self.root), "world-of-minecraft-v" + mod.version(self.root))
+        self.assertTrue((self.root / "_site/world-of-minecraft.png").is_file())
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            verify_world_of_minecraft(bp, rp)
 
     def test_takedown_edition_replaces_only_the_local_disc(self):
         # Exercise the release packaging without needing a private MP3 or audio libraries in CI.

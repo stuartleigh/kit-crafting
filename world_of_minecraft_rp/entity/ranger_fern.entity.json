@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "wom:ranger_fern",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/wom_people"
+      },
+      "geometry": {
+        "default": "geometry.wom.ranger_fern"
+      },
+      "animations": {
+        "idle": "animation.wom.giver.idle"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#21573b",
+        "overlay_color": "#bcf979"
+      }
+    }
+  }
+}

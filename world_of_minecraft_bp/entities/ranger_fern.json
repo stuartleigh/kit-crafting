@@ -1,0 +1,73 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "wom:ranger_fern",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "wom_quest_giver",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 30,
+        "max": 30
+      },
+      "minecraft:physics": {},
+      "minecraft:persistent": {},
+      "minecraft:collision_box": {
+        "width": 0.72,
+        "height": 2
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:behavior.look_at_player": {
+        "priority": 1,
+        "look_distance": 9,
+        "probability": 1
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "action.interact.wom.talk",
+            "cooldown": 0.5,
+            "on_interact": {
+              "event": "wom:talk",
+              "target": "self",
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "events": {
+      "wom:talk": {
+        "play_sound": {
+          "sound": "random.orb"
+        }
+      }
+    }
+  }
+}

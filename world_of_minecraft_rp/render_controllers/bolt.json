@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.wom.bolt": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"],
+      "part_visibility": [
+        { "sleepy": "query.property('wom:power') == 0" },
+        { "awake": "query.property('wom:power') > 0" },
+        { "charged": "query.property('wom:power') == 2" }
+      ]
+    }
+  }
+}

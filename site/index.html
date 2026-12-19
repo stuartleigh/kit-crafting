@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Download Kit’s Minecraft Education add-ons, including Cat In the Hat: Horror Server, Deep Down Secrets, Horror Kids and Kit Crafting.">
+<meta name="description" content="Download World of Minecraft for Bedrock and Kit’s Minecraft Education add-ons, including Cat In the Hat: Horror Server, Deep Down Secrets, Horror Kids and Kit Crafting.">
 <title>Kit's Minecraft Mods — Downloads</title>
 <style>
   :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #14231c; color: #edf4ed; }
@@ -19,6 +19,9 @@
   .mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .mod { --accent: #b5ef83; display: flex; flex-direction: column; padding: 28px; border: 1px solid #516357; border-radius: 16px; background: #1b2d23; }
   .horror { --accent: #e2bbff; background: #292333; border-color: #665274; }
+  .quests { --accent: #ffda70; background: #17283b; border-color: #56708c; grid-column: 1 / -1; scroll-margin-top: 20px; }
+  .quests .details { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
+  @media (max-width: 700px) { .quests .details { grid-template-columns: 1fr; gap: 0; } }
   .mod img { display: block; width: 100%; height: auto; border-radius: 8px; }
   .mod h2 { color: var(--accent); }
   .version { margin: 0; font-size: .9rem; }
@@ -37,9 +40,9 @@
 <body>
 <main>
   <header>
-    <p class="eyebrow">Minecraft Education · Kit's mods</p>
+    <p class="eyebrow">Minecraft Education &amp; Bedrock · Kit's mods</p>
     <h1>Craft something.<br>Meet something scary.</h1>
-    <p>Choose a Minecraft Education add-on below, or jump to <a href="#server-title">Horror Server</a> or <a href="#cat-title">Deep Down Secrets</a>.</p>
+    <p>Rescue a robotic chicken in <a href="#world-of-minecraft">World of Minecraft</a> for Bedrock, or jump to <a href="#server-title">Horror Server</a> or <a href="#cat-title">Deep Down Secrets</a>.</p>
   </header>
   <div class="mods">
     <section class="mod" aria-labelledby="crafting-title">
@@ -165,18 +168,31 @@
       <a class="download" href="Kit-Pop-Demon-Hunters.mcaddon?v={{KIT_POP_DEMON_HUNTERS_VERSION}}" download="Kit-Pop-Demon-Hunters.mcaddon">Download Kit-Pop Demon Hunters</a>
       <a class="download" href="Kit-Pop-Demon-Hunters-SKINS.mcpack?v={{KIT_POP_DEMON_HUNTERS_VERSION}}" download="Kit-Pop-Demon-Hunters-SKINS.mcpack">Download all eight skins</a>
     </section>
+    <section class="mod quests" id="world-of-minecraft" aria-labelledby="quests-title">
+      <p class="version">Version {{WORLD_OF_MINECRAFT_VERSION}} · Minecraft Bedrock · Quests</p>
+      <h2 id="quests-title">World of Minecraft</h2>
+      <div class="details">
+        <img src="world-of-minecraft.png" width="900" height="430" loading="lazy" alt="Tinker Pip, Ranger Fern and Captain Flint with gold exclamation marks above their heads">
+        <div>
+          <p><strong>Bzzt… CLUCK!</strong> Bolt the robotic chicken fell out of an airship. Find him, fix his motor and lead him home to earn a diamond tool.</p>
+          <p>Look for a gold <strong>!</strong> on open ground in the Overworld. Talk to <strong>Tinker Pip</strong> to start the rescue, join <strong>Ranger Fern</strong> for six adventures or brave <strong>Captain Flint’s [Elite]</strong> challenges against the Warden and Ender Dragon.</p>
+          <p>Take several quests at once and track them on the right of your screen. Lost the camp? Open your <strong>Quest Book</strong> and choose <strong>Find quest givers</strong>.</p>
+        </div>
+      </div>
+      <a class="download" href="World-of-Minecraft.mcaddon?v={{WORLD_OF_MINECRAFT_VERSION}}" download="World-of-Minecraft.mcaddon">Download World of Minecraft</a>
+    </section>
   </div>
   <section class="install" aria-labelledby="install-title">
     <h2 id="install-title">Install or update</h2>
     <ol>
       <li>Save and exit your Minecraft world. Back up important worlds before updating.</li>
-      <li>Download the mod you want, then open the downloaded <strong>.mcaddon</strong> file with <strong>Minecraft Education</strong>. Repeat for any other mods you want.</li>
+      <li>Download the mod you want, then open the downloaded <strong>.mcaddon</strong> file in <strong>Minecraft Bedrock</strong> for World of Minecraft or <strong>Minecraft Education</strong> for the other mods.</li>
       <li>Wait for each import to finish. In the world's Behavior Packs, activate the mods you want. Check that the matching <strong>Resources</strong> packs are active too.</li>
       <li>Reopen your world. If an update hasn't appeared, check its active pack versions in world settings.</li>
     </ol>
     <p>No GitHub account or development tools needed. Bookmark this page for future updates.</p>
   </section>
-  <aside>Designed for Minecraft Education 26.32. Netherite Stairs are experimental: loading is not yet confirmed, and placement and collision are currently simplified. This is an unofficial project, not an official Minecraft product.</aside>
+  <aside>World of Minecraft targets Bedrock and still needs in-game testing. The other mods target Minecraft Education 26.32. Netherite Stairs are experimental: loading is not yet confirmed, and placement and collision are currently simplified. This is an unofficial project, not an official Minecraft product.</aside>
 </main>
 </body>
 </html>

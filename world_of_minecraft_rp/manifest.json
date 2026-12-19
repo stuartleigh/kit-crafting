@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "World of Minecraft • Quests • Resources",
+    "description": "Meet Tinker Pip, Ranger Fern and Captain Flint. Rescue Bolt and take on adventures and Elite quests.",
+    "uuid": "d1ab49a4-2b25-4ff5-ab25-ee0cb8a9fda2",
+    "version": [
+      1,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8b6446b3-c54c-4c90-8e85-06848f37da3e",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    }
+  ]
+}

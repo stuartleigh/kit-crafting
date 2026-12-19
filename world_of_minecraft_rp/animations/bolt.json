@@ -1,0 +1,41 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.wom.bolt.sleep": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": ["18 + 3 * math.sin(query.life_time * 110)", 0, 9] },
+        "aerial": { "rotation": [0, 0, "12 * math.sin(query.life_time * 180)"] },
+        "body": { "position": [0, -1, 0] }
+      }
+    },
+    "animation.wom.bolt.wind": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": ["6 * math.sin(query.life_time * 240)", 0, -8] },
+        "key": { "rotation": [0, 0, "query.life_time * 160"] },
+        "left_wing": { "rotation": [0, 0, "18 * math.sin(query.life_time * 450)"] },
+        "right_wing": { "rotation": [0, 0, "-18 * math.sin(query.life_time * 450)"] }
+      }
+    },
+    "animation.wom.bolt.idle": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": ["4 * math.sin(query.life_time * 240)", "13 * math.sin(query.life_time * 90)", 0] },
+        "aerial": { "rotation": [0, 0, "5 * math.sin(query.life_time * 270)"] },
+        "key": { "rotation": [0, 0, "query.life_time * 70"] },
+        "body": { "position": [0, "0.18 * math.sin(query.life_time * 210)", 0] }
+      }
+    },
+    "animation.wom.bolt.walk": {
+      "loop": true,
+      "bones": {
+        "left_leg": { "rotation": ["38 * math.cos(query.modified_distance_moved * 115)", 0, 0] },
+        "right_leg": { "rotation": ["-38 * math.cos(query.modified_distance_moved * 115)", 0, 0] },
+        "left_wing": { "rotation": [0, 0, "22 + 16 * math.sin(query.life_time * 720)"] },
+        "right_wing": { "rotation": [0, 0, "-22 - 16 * math.sin(query.life_time * 720)"] },
+        "head": { "position": [0, 0, "0.6 * math.sin(query.modified_distance_moved * 230)"] }
+      }
+    }
+  }
+}

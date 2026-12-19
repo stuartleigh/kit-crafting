@@ -1,0 +1,62 @@
+{
+  "namespace": "hud",
+  "hud_actionbar_text": {
+    "$wom_raw": "$actionbar_text",
+    "visible": "($wom_raw = ($wom_raw - '§0§6§b§r'))"
+  },
+  "wom_stack_fade": {
+    "anim_type": "alpha",
+    "easing": "in_expo",
+    "duration": 4,
+    "from": 1,
+    "to": 0,
+    "destroy_at_end": "wom_stack"
+  },
+  "wom_stack": {
+    "type": "image",
+    "$wom_raw": "$actionbar_text",
+    "visible": "(not ($wom_raw = ($wom_raw - '§0§6§b§r')))",
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "$wom_inset|default": [-6, -44],
+    "variables": [
+      { "requires": "$touch", "$wom_inset": [-6, -88] }
+    ],
+    "offset": "$wom_inset",
+    "size": ["100%c + 12px", "100%c + 8px"],
+    "texture": "textures/ui/hud_tip_text_background",
+    "layer": 30,
+    "alpha": "@hud.wom_stack_fade",
+    "propagate_alpha": true,
+    "controls": [
+      {
+        "wom_rows": {
+          "type": "label",
+          "text": "$actionbar_text",
+          "text_alignment": "right",
+          "localize": false,
+          "shadow": true,
+          "layer": 1
+        }
+      }
+    ]
+  },
+  "wom_stack_factory": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "factory": {
+      "name": "hud_actionbar_text_factory",
+      "max_children_size": 1,
+      "control_ids": { "hud_actionbar_text": "wom_stack@hud.wom_stack" }
+    }
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [{ "wom_stack_factory@hud.wom_stack_factory": {} }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.wom.giver.idle": {
+      "loop": true,
+      "bones": {
+        "quest_mark": {
+          "position": [
+            0,
+            "0.65 * math.sin(query.life_time * 145)",
+            0
+          ],
+          "rotation": [
+            0,
+            "query.life_time * 60",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.clamp(query.target_x_rotation,-18,18)",
+            "math.clamp(query.target_y_rotation,-40,40)",
+            0
+          ]
+        },
+        "left_arm": {
+          "rotation": [
+            "-7 + 3 * math.sin(query.life_time * 120)",
+            0,
+            3
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            "-4 - 3 * math.sin(query.life_time * 120)",
+            0,
+            -3
+          ]
+        },
+        "torso": {
+          "position": [
+            0,
+            "0.13 * math.sin(query.life_time * 110)",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

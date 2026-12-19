@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "wom",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "wom_quest_book": {
+      "textures": "textures/items/wom_quest_book"
+    }
+  }
+}

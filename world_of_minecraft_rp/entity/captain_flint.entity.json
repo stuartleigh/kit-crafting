@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "wom:captain_flint",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/wom_people"
+      },
+      "geometry": {
+        "default": "geometry.wom.captain_flint"
+      },
+      "animations": {
+        "idle": "animation.wom.giver.idle"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#393954",
+        "overlay_color": "#d73d36"
+      }
+    }
+  }
+}

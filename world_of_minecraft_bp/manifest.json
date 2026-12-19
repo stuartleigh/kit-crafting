@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "World of Minecraft • Quests • Behaviour",
+    "description": "Meet Tinker Pip, Ranger Fern and Captain Flint. Rescue Bolt and take on adventures and Elite quests.",
+    "uuid": "e4d34048-710c-4b97-b376-6c458d736d50",
+    "version": [
+      1,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "41d51d86-fabc-499c-a1c2-bfcd2a8a4cdc",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "d7af8445-7424-42f2-bb3b-6861e227f05f",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d1ab49a4-2b25-4ff5-ab25-ee0cb8a9fda2",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

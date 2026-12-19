@@ -1,6 +1,6 @@
 # Kit's Minecraft Mods
 
-Minecraft Education behavior packs for version 26.32.
+World of Minecraft targets Bedrock. The other packs target Minecraft Education 26.32.
 
 Each add-on has its own behavior pack, resource pack and version.
 
@@ -14,6 +14,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Harry Disease | Elder Wand, Cloak of Invisibility and Resurrection Stone | `harry_disease_bp/`, `harry_disease_rp/` |
 | Folklore Legends | Curupira, Saci, Cuca and Mula sem Cabeça from Brazilian folklore | `folklore_legends_bp/`, `folklore_legends_rp/` |
 | Kit-Pop Demon Hunters | Eight skins, three weapons, demon packs, Gwi-ma and the Encore disc | `kit_pop_bp/`, `kit_pop_rp/`, `kit_pop_skins/` |
+| World of Minecraft | Bolt’s rescue, three quest givers and Elite challenges for Bedrock | `world_of_minecraft_bp/`, `world_of_minecraft_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting or its scripting module. Add future recipes to
@@ -22,6 +23,18 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## World of Minecraft
+
+[Download World of Minecraft](https://stuartleigh.github.io/kit-crafting/#world-of-minecraft)
+and open the add-on in Minecraft Bedrock. Activate both packs. On open ground
+in the Overworld, look for gold **!** marks. Talk to Tinker Pip to rescue Bolt,
+Ranger Fern for adventures or Captain Flint for Elite challenges. Use **Find
+quest givers** in the Quest Book to locate the camp. Friends can share a camp
+while keeping their own progress and rewards.
+
+Run `make publish MOD=world-of-minecraft` from a clean release on main.
+Automated tests simulate gameplay. In-game compatibility still needs checking.
 
 ## Kit-Pop Demon Hunters
 
@@ -744,6 +757,7 @@ the other mods' versions stay unchanged. `make` always builds all mods:
 - `dist/Cat-in-the-Hat-Deep-Down-Secrets-<version>.mcaddon`
 - `dist/Harry-Disease-<version>.mcaddon`
 - `dist/Folklore-Legends-<version>.mcaddon`
+- `dist/World-of-Minecraft-<version>.mcaddon`
 - `dist/Kit-Pop-Demon-Hunters-<version>.mcaddon`
 - `dist/Kit-Pop-Demon-Hunters-SKINS-<version>.mcpack` (import separately)
 
@@ -824,8 +838,8 @@ make publish MOD=horror-kids
 Horror Kids uses `horror-kids-vX.Y.Z`, Deep Down Secrets uses
 `deep-down-secrets-vX.Y.Z`, Horror Server uses `horror-server-vX.Y.Z`, Poppy Playtime Kit Version uses
 `poppy-playtime-kit-version-vX.Y.Z`, Harry Disease uses `harry-disease-vX.Y.Z`,
-Folklore Legends uses `folklore-legends-vX.Y.Z` and Kit-Pop Demon Hunters uses
-`kit-pop-demon-hunters-vX.Y.Z`.
+Folklore Legends uses `folklore-legends-vX.Y.Z`, Kit-Pop Demon Hunters uses
+`kit-pop-demon-hunters-vX.Y.Z` and World of Minecraft uses `world-of-minecraft-vX.Y.Z`.
 Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.
