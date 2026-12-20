@@ -1,5 +1,9 @@
 import { system, world } from "@minecraft/server";
+import { onBlanternImpact } from "./blantern.js";
 import { runMiddaySpawning } from "./spawning.js";
+
+world.afterEvents.projectileHitBlock.subscribe(onBlanternImpact);
+world.afterEvents.projectileHitEntity.subscribe(onBlanternImpact);
 
 let reportedError;
 system.runInterval(() => {

@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "horror_kids:blantern",
+      "materials": {"default": "entity_emissive"},
+      "textures": {"default": "textures/entity/blantern"},
+      "geometry": {"default": "geometry.horror_kids.blantern"},
+      "animations": {"hover": "animation.horror_kids.blantern.hover"},
+      "scripts": {"animate": ["hover"]},
+      "render_controllers": ["controller.render.horror_kids.blantern"],
+      "spawn_egg": {"base_color": "#2d5ff9", "overlay_color": "#ffa221"}
+    }
+  }
+}

@@ -7,7 +7,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Mod | Contents | Source directories |
 | --- | --- | --- |
 | Kit Crafting | Battleaxes, recipes, Chaos Crafting Table and Netherite Stairs | `kit_crafting_bp/`, `kit_crafting_rp/` |
-| Horror Kids | Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
+| Horror Kids | Blantern, Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
 | Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
@@ -19,7 +19,8 @@ Each add-on has its own behavior pack, resource pack and version.
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting. From Horror Kids 1.3.0, its own stable
-`@minecraft/server` 2.0.0 module handles midday swarms. Add future recipes to
+`@minecraft/server` 2.0.0 module handles midday swarms. Version 1.4.0 adds
+Blantern fireball effects to the same module. Add future recipes to
 `kit_crafting_bp/recipes/` and future horror mobs to `horror_kids_bp/entities/`.
 All Horror Kids mobs use the `horror_kids:` namespace.
 
@@ -419,6 +420,31 @@ both Horror Kids packs in a disposable Normal Survival world:
    survivors disappear without sword drops or XP. Leave automatic mobs behind
    and return to check distance cleanup. Keep manually summoned specimens for
    comparison: they should remain. Check the Creator Content Log for errors.
+
+### Blantern
+
+![Blantern with a wide blue mouth, solid orange wings and two hanging lights](site/blantern.png)
+
+Use **Spawn Blantern** in Creative or summon one outdoors with cheats enabled.
+It stays in the world and has no natural spawn rule.
+
+```text
+/summon horror_kids:blantern ~ ~3 ~8
+```
+
+The Blantern has **20 HP (10 hearts)**. It opens its blue jaws when it
+spots a target. It hovers, tracks visible players
+within 24 blocks and fires `minecraft:dragon_fireball` from up to 18 blocks
+away with a 5–7 second reload. The projectile keeps its dragon breath cloud.
+On impact with a block or entity, Survival and Adventure players within
+3 blocks receive **Slowness I and Darkness for 5 seconds**. Walking into
+the cloud later does not reapply the two effects.
+
+For an in-game check, switch to Survival on Normal difficulty and try both a
+direct hit and a shot landing at your feet. Check that the effects wear off
+between shots and that the two lamps swing against solid orange wings.
+Run `uv run scripts/generate_blantern_model.py` to regenerate the checked-in
+geometry, animation and emissive texture.
 
 ### The Light Saver
 

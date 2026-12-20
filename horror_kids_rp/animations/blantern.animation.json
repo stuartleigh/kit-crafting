@@ -1,0 +1,57 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.horror_kids.blantern.hover": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "0.8 * math.sin(query.life_time * 150)",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "3 * math.sin(query.life_time * 75)"
+          ]
+        },
+        "jaw": {
+          "rotation": [
+            "(query.has_target ? 23 : 4) + 4 * math.sin(query.life_time * 180)",
+            0,
+            0
+          ]
+        },
+        "arch_right": {
+          "rotation": [
+            0,
+            "-1 * (10 + 13 * math.sin(query.life_time * 210))",
+            0
+          ]
+        },
+        "lamp_right": {
+          "rotation": [
+            0,
+            0,
+            "-6 * math.sin(query.life_time * 150 - 30)"
+          ]
+        },
+        "arch_left": {
+          "rotation": [
+            0,
+            "1 * (10 + 13 * math.sin(query.life_time * 210))",
+            0
+          ]
+        },
+        "lamp_left": {
+          "rotation": [
+            0,
+            0,
+            "6 * math.sin(query.life_time * 150 - 30)"
+          ]
+        }
+      }
+    }
+  }
+}

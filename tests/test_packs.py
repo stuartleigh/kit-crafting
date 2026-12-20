@@ -887,7 +887,7 @@ class PackTests(unittest.TestCase):
                              {"spawn_rules/kraken.json", "spawn_rules/toorantula_teerantula.json"})
             self.assertEqual({p for p in bp.namelist() if p.startswith("entities/")},
                              {"entities/kraken.json", "entities/toorantula_teerantula.json",
-                              "entities/light_saver.json"})
+                              "entities/light_saver.json", "entities/blantern.json"})
             entity = json.loads(bp.read("entities/kraken.json"))["minecraft:entity"]
             self.assertEqual(entity["description"]["identifier"], "horror_kids:kraken")
             self.assertNotIn("runtime_identifier", entity["description"])
@@ -934,6 +934,41 @@ class PackTests(unittest.TestCase):
         for other in MODS[:1]:
             with self.packed(other, "bp") as pack:
                 self.assertFalse(any("kraken" in path for path in pack.namelist()))
+
+    def test_blantern_flight_fireballs_and_resources_ship_together(self):
+        with self.packed(MODS[1], "bp") as bp, self.packed(MODS[1], "rp") as rp:
+            entity = json.loads(bp.read("entities/blantern.json"))["minecraft:entity"]
+            self.assertTrue(entity["description"]["is_spawnable"])
+            self.assertTrue(entity["description"]["is_summonable"])
+            components = entity["components"]
+            for key in ("can_fly", "movement.hover", "navigation.hover", "behavior.random_hover"):
+                self.assertIn("minecraft:" + key, components)
+            self.assertFalse(components["minecraft:physics"]["has_gravity"])
+            target = components["minecraft:behavior.nearest_attackable_target"]["entity_types"][0]
+            self.assertEqual(target["filters"], {"test": "is_family", "subject": "other", "value": "player"})
+            self.assertEqual(components["minecraft:shooter"]["def"], "minecraft:dragon_fireball")
+            self.assertGreater(components["minecraft:behavior.ranged_attack"]["attack_radius"], 0)
+            self.assertIn("scripts/blantern.js", bp.namelist())
+            main = bp.read("scripts/main.js").decode()
+            for event in ("projectileHitEntity", "projectileHitBlock"):
+                self.assertIn(f"{event}.subscribe(onBlanternImpact)", main)
+
+            client = json.loads(rp.read("entity/blantern.entity.json"))["minecraft:client_entity"]["description"]
+            self.assertEqual(client["identifier"], entity["description"]["identifier"])
+            self.assertIn("spawn_egg", client)
+            self.assertIn("item.spawn_egg.entity.horror_kids:blantern.name=Spawn Blantern",
+                          rp.read("texts/en_US.lang").decode())
+            model = json.loads(rp.read("models/entity/blantern.geo.json"))["minecraft:geometry"][0]
+            self.assertEqual(model["description"]["identifier"], client["geometry"]["default"])
+            self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
+            controllers = json.loads(rp.read("render_controllers/blantern.render_controllers.json"))
+            self.assertTrue(set(client["render_controllers"]) <= controllers["render_controllers"].keys())
+            bones = {bone["name"] for bone in model["bones"]}
+            clips = json.loads(rp.read("animations/blantern.animation.json"))["animations"]
+            for alias in client["scripts"]["animate"]:
+                animated = clips[client["animations"][alias]]["bones"]
+                self.assertTrue({"lamp_left", "lamp_right", "jaw"} <= animated.keys() <= bones)
+                self.assertIn("query.has_target", animated["jaw"]["rotation"][0])
 
     def test_duplicate_identities_and_cross_mod_dependencies_are_rejected(self):
         self.preserve_manifests()

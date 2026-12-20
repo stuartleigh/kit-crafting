@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "Horror Kids",
-    "description": "Custom horror mobs: Toorantula Teerantula, the Kraken boss and The Light Saver.",
+    "description": "Face the Blantern, Toorantula Teerantula, the Kraken boss and The Light Saver.",
     "uuid": "384fbccd-6962-4c4e-bc7f-74579bb5f8b3",
     "version": [
       1,
-      3,
+      4,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "baddbb8f-4bc2-4ee1-b2a8-832e4e858c72",
       "version": [
         1,
-        3,
+        4,
         0
       ]
     },
@@ -31,11 +31,11 @@
       "uuid": "ef0091da-89f3-4eac-a712-0663bfab5bc7",
       "version": [
         1,
-        3,
+        4,
         0
       ],
       "entry": "scripts/main.js",
-      "description": "Horror Kids daily midday swarms"
+      "description": "Midday swarms and Blantern fireball effects"
     }
   ],
   "dependencies": [
@@ -43,7 +43,7 @@
       "uuid": "d3f1bbee-32ad-4857-a256-62821aaf1365",
       "version": [
         1,
-        3,
+        4,
         0
       ]
     },

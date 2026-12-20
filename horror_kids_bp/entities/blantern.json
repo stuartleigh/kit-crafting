@@ -1,0 +1,60 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "horror_kids:blantern",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "spawn_category": "monster"
+    },
+    "components": {
+      "minecraft:type_family": {"family": ["blantern", "monster", "mob"]},
+      "minecraft:nameable": {},
+      "minecraft:persistent": {},
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:health": {"value": 20, "max": 20},
+      "minecraft:experience_reward": {"on_death": "query.last_hit_by_player ? 5 : 0"},
+      "minecraft:collision_box": {"width": 1.5, "height": 1.5},
+      "minecraft:physics": {"has_collision": true, "has_gravity": false},
+      "minecraft:can_fly": {},
+      "minecraft:flying_speed": {"value": 0.14},
+      "minecraft:movement": {"value": 0.14},
+      "minecraft:movement.hover": {},
+      "minecraft:navigation.hover": {
+        "can_path_from_air": true,
+        "can_path_over_water": true,
+        "can_sink": false,
+        "avoid_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:follow_range": {"value": 24, "max": 24},
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 24,
+        "entity_types": [{
+          "filters": {"test": "is_family", "subject": "other", "value": "player"},
+          "max_dist": 24,
+          "reevaluate_description": true
+        }]
+      },
+      "minecraft:shooter": {"def": "minecraft:dragon_fireball"},
+      "minecraft:behavior.ranged_attack": {
+        "priority": 2,
+        "attack_radius": 18,
+        "attack_interval_min": 5,
+        "attack_interval_max": 7,
+        "target_in_sight_time": 1
+      },
+      "minecraft:behavior.random_hover": {
+        "priority": 3,
+        "hover_height": [2, 5],
+        "interval": 1,
+        "xz_dist": 8,
+        "y_dist": 6
+      },
+      "minecraft:behavior.random_look_around": {"priority": 4}
+    }
+  }
+}
