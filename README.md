@@ -432,15 +432,17 @@ It stays in the world and has no natural spawn rule.
 /summon horror_kids:blantern ~ ~3 ~8
 ```
 
-The Blantern has **20 HP (10 hearts)**. It opens its blue jaws when it
-spots a target. It hovers, tracks visible players
+The Blantern has **16 HP (8 hearts)**. It hovers, tracks visible players
 within 24 blocks and fires `minecraft:dragon_fireball` from up to 18 blocks
-away with a 5–7 second reload. The projectile keeps its dragon breath cloud.
+away about every six seconds. Its jaws open and a purple glow builds for
+0.6 seconds before each shot. The mouth lines up with the projectile origin
+9.5 model units above the base. The projectile keeps its dragon breath cloud.
 On impact with a block or entity, Survival and Adventure players within
 3 blocks receive **Slowness I and Darkness for 5 seconds**. Walking into
 the cloud later does not reapply the two effects.
 
-For an in-game check, switch to Survival on Normal difficulty and try both a
+For an in-game check, switch to Survival on Normal difficulty. Move around it
+and check that each shot leaves the open jaws as the glow disappears. Try both a
 direct hit and a shot landing at your feet. Check that the effects wear off
 between shots and that the two lamps swing against solid orange wings.
 Run `uv run scripts/generate_blantern_model.py` to regenerate the checked-in

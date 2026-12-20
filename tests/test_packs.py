@@ -946,8 +946,13 @@ class PackTests(unittest.TestCase):
             self.assertFalse(components["minecraft:physics"]["has_gravity"])
             target = components["minecraft:behavior.nearest_attackable_target"]["entity_types"][0]
             self.assertEqual(target["filters"], {"test": "is_family", "subject": "other", "value": "player"})
-            self.assertEqual(components["minecraft:shooter"]["def"], "minecraft:dragon_fireball")
-            self.assertGreater(components["minecraft:behavior.ranged_attack"]["attack_radius"], 0)
+            self.assertEqual(components["minecraft:health"], {"value": 16, "max": 16})
+            self.assertNotIn("minecraft:behavior.ranged_attack", components)
+            fire = components["minecraft:behavior.fire_at_target"]
+            self.assertEqual(fire["projectile_def"], "minecraft:dragon_fireball")
+            self.assertEqual(fire["attack_range"], [0, 18])
+            self.assertEqual(fire["owner_anchor"], 0)
+            self.assertGreater(fire["post_shoot_delay"], 0)
             self.assertIn("scripts/blantern.js", bp.namelist())
             main = bp.read("scripts/main.js").decode()
             for event in ("projectileHitEntity", "projectileHitBlock"):
@@ -963,12 +968,25 @@ class PackTests(unittest.TestCase):
             self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
             controllers = json.loads(rp.read("render_controllers/blantern.render_controllers.json"))
             self.assertTrue(set(client["render_controllers"]) <= controllers["render_controllers"].keys())
-            bones = {bone["name"] for bone in model["bones"]}
+            bones = {bone["name"]: bone for bone in model["bones"]}
+            # The charge between the teeth must land on the server's launch
+            # point after the body moves back, even when the aim bone turns.
+            mouth = bones["charge"]["pivot"]
+            self.assertEqual(bones["charge"]["parent"], "body")
+            self.assertEqual(bones["body"]["pivot"], mouth)
+            self.assertEqual(bones["body"]["parent"], "aim")
+            self.assertEqual(bones["aim"]["pivot"], [v * 16 for v in fire["owner_offset"]])
+            self.assertEqual(bones["aim"]["pivot"], [mouth[0], mouth[1], 0])
+            setup = " ".join(client["scripts"]["pre_animation"])
+            self.assertIn("query.facing_target_to_range_attack", setup)
+            self.assertIn(f"query.delta_time / {fire['pre_shoot_delay']}", setup)
             clips = json.loads(rp.read("animations/blantern.animation.json"))["animations"]
             for alias in client["scripts"]["animate"]:
                 animated = clips[client["animations"][alias]]["bones"]
-                self.assertTrue({"lamp_left", "lamp_right", "jaw"} <= animated.keys() <= bones)
-                self.assertIn("query.has_target", animated["jaw"]["rotation"][0])
+                self.assertTrue({"lamp_left", "lamp_right", "jaw", "charge"} <= animated.keys() <= bones.keys())
+                self.assertIn("variable.blantern_open", animated["jaw"]["rotation"][0])
+                self.assertEqual(animated["body"]["position"][2], f"{-mouth[2]} * variable.blantern_open")
+                self.assertIn("variable.blantern_charge", animated["charge"]["scale"])
 
     def test_duplicate_identities_and_cross_mod_dependencies_are_rejected(self):
         self.preserve_manifests()

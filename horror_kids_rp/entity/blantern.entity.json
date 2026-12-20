@@ -7,7 +7,17 @@
       "textures": {"default": "textures/entity/blantern"},
       "geometry": {"default": "geometry.horror_kids.blantern"},
       "animations": {"hover": "animation.horror_kids.blantern.hover"},
-      "scripts": {"animate": ["hover"]},
+      "scripts": {
+        "initialize": [
+          "variable.blantern_open = 0;",
+          "variable.blantern_charge = 0;"
+        ],
+        "pre_animation": [
+          "variable.blantern_open = math.clamp(variable.blantern_open + query.delta_time * (query.facing_target_to_range_attack ? 2.5 : -4.0), 0, 1);",
+          "variable.blantern_charge = query.facing_target_to_range_attack ? math.min(1, variable.blantern_charge + query.delta_time / 0.6) : 0;"
+        ],
+        "animate": ["hover"]
+      },
       "render_controllers": ["controller.render.horror_kids.blantern"],
       "spawn_egg": {"base_color": "#2d5ff9", "overlay_color": "#ffa221"}
     }

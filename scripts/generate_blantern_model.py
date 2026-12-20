@@ -24,6 +24,8 @@ PALETTE = {
     "tongue": ("255fff", "418aff", "87c9ff", 150),
     "throat": ("060b31", "0b164e", "12236a", 255),
     "rim": ("aa3d0b", "f47a0e", "ffb12e", 230),
+    "charge": ("781abb", "ba39ff", "ec88ff", 12),
+    "spark": ("ed97ff", "facbff", "ffffff", 6),
 }
 
 
@@ -46,7 +48,7 @@ def texture():
             band = max(0, 6 - int(distance / 4))
             if (x + 2*y) % 29 == 0 and band > 0:
                 band -= 1
-            atlas.putpixel((x, 160 + y), (*bytes.fromhex(ramp[band]), 225 - 15*band))
+            atlas.putpixel((x, 192 + y), (*bytes.fromhex(ramp[band]), 225 - 15*band))
     atlas.save(RP / "textures/entity/blantern.png")
 
 
@@ -59,10 +61,10 @@ def panel(side):
     pieces = []
     for bottom, top, left, right in rows:
         u = 2 * (left if side < 0 else right)
-        v = 160 + 2 * (24 - top)
+        v = 192 + 2 * (24 - top)
         width = -side * 2 * (right - left)
         height = 2 * (top - bottom)
-        uv = {face: {"uv": [0, 192], "uv_size": [2, 2]}
+        uv = {face: {"uv": [0, 224], "uv_size": [2, 2]}
               for face in ("east", "west", "up", "down")}
         uv["north"] = {"uv": [u, v], "uv_size": [width, height]}
         uv["south"] = {"uv": [u + width, v], "uv_size": [-width, height]}
@@ -119,11 +121,26 @@ def generate():
         face.append(box(side*4, 11.25, -4.5, 1.5, 2.5, 1.5, "fang"))
         face.append(box(side*1.5, 11.75, -4.5, 1.5, 1.5, 1.5, "fang"))
         jaw.append(box(side*3.25, 8.75, -5, 1.5, 1.5, 1.5, "fang"))
-    bones = [{"name": "body", "pivot": [0, 11, 0], "cubes": face},
-             {"name": "jaw", "parent": "body", "pivot": [0, 8, -1], "cubes": jaw}]
-    motion = {"body": {"position": [0, "0.8 * math.sin(query.life_time * 150)", 0],
-                       "rotation": [0, 0, "3 * math.sin(query.life_time * 75)"]},
-              "jaw": {"rotation": ["(query.has_target ? 23 : 4) + 4 * math.sin(query.life_time * 180)", 0, 0]}}
+    # fire_at_target uses a world-space offset. When fully open, pull the lips
+    # back to the centreline and aim around the shot origin, 9.5/16 blocks up.
+    mouth = [0, 9.5, -5.5]
+    bones = [{"name": "aim", "pivot": [0, mouth[1], 0]},
+             {"name": "body", "parent": "aim", "pivot": mouth, "cubes": face},
+             {"name": "jaw", "parent": "body", "pivot": [0, 8, -1], "cubes": jaw},
+             {"name": "charge", "parent": "body", "pivot": mouth, "cubes": [
+                 box(*mouth, 3, 2, 2, "charge"),
+                 box(*mouth, 2, 3, 2.25, "charge"),
+                 box(*mouth, 1.5, 1.5, 2.5, "spark"),
+             ]}]
+    motion = {
+        "aim": {"rotation": ["query.target_x_rotation * variable.blantern_open",
+                             "query.target_y_rotation * variable.blantern_open", 0]},
+        "body": {"position": [0, "(1 - variable.blantern_open) * 0.8 * math.sin(query.life_time * 150)",
+                              f"{-mouth[2]} * variable.blantern_open"],
+                 "rotation": [0, 0, "3 * math.sin(query.life_time * 75)"]},
+        "jaw": {"rotation": ["4 + 28 * variable.blantern_open", 0, 0]},
+        "charge": {"scale": "variable.blantern_charge < 1 ? variable.blantern_charge : 0"},
+    }
     for side, name in [(-1, "right"), (1, "left")]:
         wing = f"arch_{name}"
         lamp = f"lamp_{name}"
@@ -140,8 +157,8 @@ def generate():
         motion[wing] = {"rotation": [0, f"{side} * (10 + 13 * math.sin(query.life_time * 210))", 0]}
         motion[lamp] = {"rotation": [0, 0, f"{side * 6} * math.sin(query.life_time * 150 - 30)"]}
     description = {"identifier": "geometry.horror_kids.blantern", "texture_width": 128,
-                   "texture_height": 256, "visible_bounds_width": 3,
-                   "visible_bounds_height": 2.5, "visible_bounds_offset": [0, 0.8, 0]}
+                   "texture_height": 256, "visible_bounds_width": 4,
+                   "visible_bounds_height": 3.5, "visible_bounds_offset": [0, 0.8, 0]}
     model = {"format_version": "1.12.0", "minecraft:geometry": [{"description": description, "bones": bones}]}
     animation = {"format_version": "1.8.0", "animations": {
         "animation.horror_kids.blantern.hover": {"loop": True, "bones": motion}}}
