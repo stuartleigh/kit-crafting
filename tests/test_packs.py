@@ -98,7 +98,9 @@ class PackTests(unittest.TestCase):
         self.assertEqual(mod.tag(self.root), "sea-horror-kids-v" + mod.version(self.root))
         self.assertTrue((self.root / "_site/sea-horror-kids.png").is_file())
         with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
-            self.assertEqual(bp.read("pack_icon.png"), rp.read("pack_icon.png"))
+            icon = bp.read("pack_icon.png")
+            self.assertEqual(icon, rp.read("pack_icon.png"))
+            self.assertEqual(icon[16:24], (256).to_bytes(4, "big") * 2)
             entity = json.loads(bp.read("entities/el_gran_maja.json"))["minecraft:entity"]
             desc = entity["description"]
             self.assertTrue(desc["is_spawnable"] and desc["is_summonable"])
@@ -182,11 +184,17 @@ class PackTests(unittest.TestCase):
             self.assertEqual(active["minecraft:physics"]["has_gravity"], not wet)
             self.assertEqual("minecraft:behavior.delayed_attack" in active, wet)
             if wet:
-                target, = active["minecraft:behavior.nearest_attackable_target"]["entity_types"]
+                hunt = active["minecraft:behavior.nearest_attackable_target"]
+                target, = hunt["entity_types"]
+                self.assertTrue(hunt["must_see"])
+                self.assertEqual(target["max_dist"], 32)
+                self.assertEqual(active["minecraft:follow_range"]["value"], 32)
+                self.assertTrue(active["minecraft:behavior.delayed_attack"]["track_target"])
                 self.assertTrue(target["reevaluate_description"])
                 filters = target["filters"]["all_of"]
                 self.assertIn({"test": "in_water", "subject": "other", "value": True}, filters)
                 self.assertIn({"test": "is_family", "subject": "other", "value": "player"}, filters)
+                self.assertIn({"test": "is_difficulty", "operator": "!=", "value": "peaceful"}, filters)
             trigger, = active["minecraft:environment_sensor"]["triggers"]
             self.assertEqual(trigger["filters"], {"test": "in_water", "value": not wet})
             change = events[trigger["event"]]

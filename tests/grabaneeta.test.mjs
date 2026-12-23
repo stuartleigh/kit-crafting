@@ -72,6 +72,26 @@ function ocean() {
     return { world, dimension, mobs, links, monster, swimmer, tick };
 }
 
+test("Grabaneeta hunts unprovoked from 32 blocks in Survival and Adventure", () => {
+    for (const difficulty of ["Easy", "Normal", "Hard"]) {
+        for (const mode of ["Survival", "Adventure"]) {
+            const a = ocean(), m = a.monster();
+            a.world.difficulty = difficulty;
+            const nearby = a.swimmer(-1);
+            nearby.mode = "Creative";
+            const target = a.swimmer(32);
+            target.mode = mode;
+            a.tick();
+            assert.equal(m.state, "rush");
+            assert.ok(m.velocity.x > 0);
+            for (let i = 0; i < 60; i++) a.tick();
+            assert.equal(m.state, "hold");
+            assert.match(target.message, /Chained/);
+            assert.equal(nearby.message, undefined);
+        }
+    }
+});
+
 test("Grabaneeta rushes in three dimensions and wraps the swimmer within melee reach", () => {
     const a = ocean(), m = a.monster(), p = a.swimmer(12);
     p.location.y += 6;
