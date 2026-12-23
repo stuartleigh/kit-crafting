@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sea_horror_kids:grabaneeta_fabaneeta",
+      "materials": {"default": "entity_emissive"},
+      "textures": {"default": "textures/entity/grabaneeta_fabaneeta"},
+      "geometry": {"default": "geometry.sea_horror_kids.grabaneeta_fabaneeta"},
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": {"base_color": "#63381e", "overlay_color": "#f51924"},
+      "animations": {"swim": "animation.sea_horror_kids.grabaneeta_fabaneeta.swim"},
+      "scripts": {
+        "initialize": ["variable.wave = 0;", "variable.pitch = 0;"],
+        "pre_animation": [
+          "variable.rushing = query.property('sea_horror_kids:motion') == 'rush';",
+          "variable.rate = variable.rushing ? 600 : (query.property('sea_horror_kids:motion') == 'hold' ? 190 : 95);",
+          "variable.wave = math.mod(variable.wave + query.delta_time * variable.rate, 360);",
+          "variable.slope = variable.rushing ? -math.atan2(query.vertical_speed, math.max(0.01, query.ground_speed)) : 0;",
+          "variable.pitch = math.lerp(variable.pitch, math.clamp(variable.slope, -50, 50), math.min(1, query.delta_time * 9));"
+        ],
+        "animate": ["swim"]
+      }
+    }
+  }
+}

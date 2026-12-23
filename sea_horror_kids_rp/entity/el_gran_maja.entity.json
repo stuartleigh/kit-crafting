@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sea_horror_kids:el_gran_maja",
+      "materials": {"default": "entity_emissive"},
+      "textures": {"default": "textures/entity/el_gran_maja"},
+      "geometry": {"default": "geometry.sea_horror_kids.el_gran_maja"},
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": {"base_color": "#242837", "overlay_color": "#18efef"},
+      "animations": {
+        "swim": "animation.sea_horror_kids.el_gran_maja.swim",
+        "bite": "animation.sea_horror_kids.el_gran_maja.bite"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.wave = 0;",
+          "variable.pitch = 0;"
+        ],
+        "pre_animation": [
+          "variable.wave = math.mod(variable.wave + query.delta_time * (query.is_in_water ? (query.has_target ? 235 : 130) : 45), 360);",
+          "variable.slope = query.is_in_water ? -math.atan2(query.vertical_speed, math.max(0.01, query.ground_speed)) : 0;",
+          "variable.pitch = math.lerp(variable.pitch, math.clamp(variable.slope, -35, 35), math.min(1, query.delta_time * 5));"
+        ],
+        "animate": ["swim", {"bite": "query.is_delayed_attacking"}]
+      }
+    }
+  }
+}

@@ -42,6 +42,8 @@ MODS = (
         (("@minecraft/server", "2.0.0"),)),
     Mod("horror-kids", "Horror Kids", "Horror-Kids", "horror_kids", "HorrorKids", "horror-kids-v",
         (("@minecraft/server", "2.0.0"),)),
+    Mod("sea-horror-kids", "Sea Horror Kids", "Sea-Horror-Kids", "sea_horror_kids",
+        "SeaHorrorKids", "sea-horror-kids-v", (("@minecraft/server", "2.0.0"),)),
     Mod("deep-down-secrets", "Cat in the Hat: Deep Down Secrets", "Cat-in-the-Hat-Deep-Down-Secrets",
         "deep_down_secrets", "DeepDownSecrets", "deep-down-secrets-v"),
     Mod("horror-server", "Cat In the Hat: Horror Server", "Cat-In-the-Hat-Horror-Server",

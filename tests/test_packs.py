@@ -42,6 +42,8 @@ class PackTests(unittest.TestCase):
             for kind in mod.kinds:
                 shutil.copytree(mod.pack_dir(ROOT, kind), mod.pack_dir(cls.root, kind))
         shutil.copytree(ROOT / "site", cls.root / "site")
+        (cls.root / "artifacts").mkdir()
+        shutil.copy(ROOT / "artifacts/grabaneeta-break-free.mp4", cls.root / "artifacts")
         package(cls.root)
         build_site(cls.root)
 
@@ -70,7 +72,7 @@ class PackTests(unittest.TestCase):
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
                                         "horror-server", "poppy-playtime-kit-version", "harry-disease",
                                         "folklore-legends", "kit-pop-demon-hunters", "world-of-minecraft",
-                                        "hatted-guest"})
+                                        "hatted-guest", "sea-horror-kids"})
         self.assertEqual(len(skin_links), 1)
         self.assertEqual(len(downloads), len(MODS) + 1)
         self.assertEqual(len(links), len(MODS))
@@ -90,6 +92,106 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(skin_links[0]["download"], target.path)
                 self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
                 self.assertEqual(skins["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
+
+    def test_sea_horror_kids_release(self):
+        mod = next(m for m in MODS if m.id == "sea-horror-kids")
+        self.assertEqual(mod.tag(self.root), "sea-horror-kids-v" + mod.version(self.root))
+        self.assertTrue((self.root / "_site/sea-horror-kids.png").is_file())
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            self.assertEqual(bp.read("pack_icon.png"), rp.read("pack_icon.png"))
+            entity = json.loads(bp.read("entities/el_gran_maja.json"))["minecraft:entity"]
+            desc = entity["description"]
+            self.assertTrue(desc["is_spawnable"] and desc["is_summonable"])
+            self.assertFalse(any(p.startswith("spawn_rules/") for p in bp.namelist()))
+            client = json.loads(rp.read("entity/el_gran_maja.entity.json"))["minecraft:client_entity"]["description"]
+            ident = "sea_horror_kids:el_gran_maja"
+            self.assertEqual(desc["identifier"], ident)
+            self.assertEqual(client["identifier"], ident)
+            self.assertIn("spawn_egg", client)
+            self.assertIn(f"item.spawn_egg.entity.{ident}.name=Spawn El Gran Maja",
+                          rp.read("texts/en_US.lang").decode().splitlines())
+            geo, = json.loads(rp.read("models/entity/el_gran_maja.geo.json"))["minecraft:geometry"]
+            self.assertEqual(geo["description"]["identifier"], client["geometry"]["default"])
+            texture = rp.read(client["textures"]["default"] + ".png")
+            for key, offset in [("texture_width", 16), ("texture_height", 20)]:
+                self.assertEqual(geo["description"][key], int.from_bytes(texture[offset:offset+4], "big"))
+            clips = json.loads(rp.read("animations/el_gran_maja.animation.json"))["animations"]
+            bones = {b["name"] for b in geo["bones"]}
+            for clip in client["animations"].values():
+                self.assertLessEqual(set(clips[clip]["bones"]), bones)
+            self.assertIn({"bite": "query.is_delayed_attacking"}, client["scripts"]["animate"])
+            bite = clips[client["animations"]["bite"]]
+            swim = entity["component_groups"]["sea_horror_kids:swimming"]
+            attack = swim["minecraft:behavior.delayed_attack"]
+            self.assertEqual(bite["animation_length"], attack["attack_duration"])
+            hit = attack["attack_duration"] * attack["hit_delay_pct"]
+            jaw = bite["bones"]["jaw"]["rotation"]
+            self.assertEqual(float(min(jaw, key=lambda t: jaw[t][0])), hit)
+            components = entity["components"]
+            self.assertEqual(components["minecraft:health"]["max"], 200)
+            self.assertEqual(components["minecraft:attack"]["damage"], 10)
+            loot = json.loads(bp.read(components["minecraft:loot"]["table"]))
+            self.assertEqual(loot["pools"][0]["entries"][0]["name"], "minecraft:heart_of_the_sea")
+
+    def test_grabaneeta_model_and_chains(self):
+        mod = next(m for m in MODS if m.id == "sea-horror-kids")
+        name = "grabaneeta_fabaneeta"
+        ident = f"sea_horror_kids:{name}"
+        self.assertTrue((self.root / "_site/grabaneeta-fabaneeta.png").is_file())
+        preview = "grabaneeta-break-free.mp4"
+        self.assertIn(f'src="{preview}?v={mod.version(self.root)}"', (self.root / "_site/index.html").read_text())
+        self.assertEqual((self.root / "_site" / preview).read_bytes(), (ROOT / "artifacts" / preview).read_bytes())
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            manifest = json.loads(bp.read("manifest.json"))
+            script, = [m for m in manifest["modules"] if m["type"] == "script"]
+            self.assertIn(b'from "./chains.js"', bp.read(script["entry"]))
+            chains = bp.read("scripts/chains.js").decode()
+            self.assertIn(ident, chains)
+            mob = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
+            desc = mob["description"]
+            self.assertEqual(desc["identifier"], ident)
+            self.assertTrue(desc["is_spawnable"] and desc["is_summonable"])
+            self.assertNotIn("minecraft:attack", mob["components"])
+            self.assertTrue(desc["properties"]["sea_horror_kids:motion"]["client_sync"])
+            client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
+            self.assertEqual(client["identifier"], ident)
+            self.assertIn("spawn_egg", client)
+            self.assertIn(f"item.spawn_egg.entity.{ident}.name=Spawn Grabaneeta Fabaneeta",
+                          rp.read("texts/en_US.lang").decode().splitlines())
+            self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
+            geo, = json.loads(rp.read(f"models/entity/{name}.geo.json"))["minecraft:geometry"]
+            self.assertEqual(geo["description"]["identifier"], client["geometry"]["default"])
+            bones = {bone["name"] for bone in geo["bones"]}
+            self.assertFalse({"jaw", "mouth"} & bones)
+            clips = json.loads(rp.read(f"animations/{name}.animation.json"))["animations"]
+            rig = clips[client["animations"]["swim"]]["bones"]
+            self.assertLessEqual({"head", "left_fin", "right_fin", "tail"}, set(rig))
+            self.assertLessEqual(set(rig), bones)
+            link = json.loads(rp.read("particles/red_link.particle.json"))["particle_effect"]["description"]
+            self.assertIn(link["identifier"], chains)
+            self.assertIn(link["basic_render_parameters"]["texture"] + ".png", rp.namelist())
+
+    def test_el_gran_maja_only_hunts_swimmers(self):
+        mod = next(m for m in MODS if m.id == "sea-horror-kids")
+        with self.packed(mod, "bp") as bp:
+            entity = json.loads(bp.read("entities/el_gran_maja.json"))["minecraft:entity"]
+        events = entity["events"]
+        state, = events["minecraft:entity_spawned"]["add"]["component_groups"]
+        for wet in (False, True, False, True):
+            active = {**entity["components"], **entity["component_groups"][state]}
+            self.assertEqual(active["minecraft:physics"]["has_gravity"], not wet)
+            self.assertEqual("minecraft:behavior.delayed_attack" in active, wet)
+            if wet:
+                target, = active["minecraft:behavior.nearest_attackable_target"]["entity_types"]
+                self.assertTrue(target["reevaluate_description"])
+                filters = target["filters"]["all_of"]
+                self.assertIn({"test": "in_water", "subject": "other", "value": True}, filters)
+                self.assertIn({"test": "is_family", "subject": "other", "value": "player"}, filters)
+            trigger, = active["minecraft:environment_sensor"]["triggers"]
+            self.assertEqual(trigger["filters"], {"test": "in_water", "value": not wet})
+            change = events[trigger["event"]]
+            self.assertEqual(change["remove"]["component_groups"], [state])
+            state, = change["add"]["component_groups"]
 
     def test_hatted_guest_release(self):
         mod = next(m for m in MODS if m.id == "hatted-guest")

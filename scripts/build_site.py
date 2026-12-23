@@ -11,9 +11,12 @@ def build_site(root=ROOT):
     site = root / "_site"
     site.mkdir(exist_ok=True)
     template = (root / "site/index.html").read_text()
-    for image in ("blantern.png", "horror-server-lineup.jpg", "harry-disease.png", "folklore-legends.png", "kit-pop.png",
+    for image in ("blantern.png", "sea-horror-kids.png", "grabaneeta-fabaneeta.png", "horror-server-lineup.jpg",
+                  "harry-disease.png", "folklore-legends.png", "kit-pop.png",
                   "world-of-minecraft.png", "hatted-guest.png"):
         shutil.copyfile(root / "site" / image, site / image)
+    preview = "grabaneeta-break-free.mp4"
+    shutil.copyfile(root / "artifacts" / preview, site / preview)
     catalog = {}
     for mod in MODS:
         version = mod.version(root)

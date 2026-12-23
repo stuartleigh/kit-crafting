@@ -1,0 +1,55 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sea_horror_kids:grabaneeta_fabaneeta",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "sea_horror_kids:motion": {
+          "type": "enum", "values": ["idle", "rush", "hold"], "default": "idle", "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {"family": ["grabaneeta_fabaneeta", "aquatic", "monster", "mob"]},
+      "minecraft:health": {"value": 40, "max": 40},
+      "minecraft:nameable": {},
+      "minecraft:persistent": {},
+      "minecraft:knockback_resistance": {"value": 1},
+      "minecraft:collision_box": {"width": 1.6, "height": 1.2},
+      "minecraft:pushable": {"is_pushable": false, "is_pushable_by_piston": false},
+      "minecraft:experience_reward": {"on_death": "query.last_hit_by_player ? 10 : 0"},
+      "minecraft:breathable": {
+        "breathes_air": true, "breathes_water": true, "generates_bubbles": false, "total_supply": 15
+      }
+    },
+    "component_groups": {
+      "sea_horror_kids:land": {
+        "minecraft:physics": {"has_gravity": true},
+        "minecraft:environment_sensor": {
+          "triggers": [{"filters": {"test": "in_water", "value": true}, "event": "sea_horror_kids:dive"}]
+        }
+      },
+      "sea_horror_kids:water": {
+        "minecraft:physics": {"has_gravity": false},
+        "minecraft:environment_sensor": {
+          "triggers": [{"filters": {"test": "in_water", "value": false}, "event": "sea_horror_kids:beach"}]
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {"component_groups": ["sea_horror_kids:land"]}
+      },
+      "sea_horror_kids:dive": {
+        "remove": {"component_groups": ["sea_horror_kids:land"]},
+        "add": {"component_groups": ["sea_horror_kids:water"]}
+      },
+      "sea_horror_kids:beach": {
+        "remove": {"component_groups": ["sea_horror_kids:water"]},
+        "add": {"component_groups": ["sea_horror_kids:land"]}
+      }
+    }
+  }
+}

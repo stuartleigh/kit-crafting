@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sea Horror Kids",
+    "description": "Face El Gran Maja and the red chains of Grabaneeta Fabaneeta.",
+    "uuid": "3b1e45fc-2725-491a-8f80-9eaa99d33c2a",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e681e983-56bb-4a30-b381-e15ae7e6bcb0",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "91b64954-db5a-4395-bf05-699ebf8da086",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "708832a5-1360-41ec-8f73-bb4db2473c78",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

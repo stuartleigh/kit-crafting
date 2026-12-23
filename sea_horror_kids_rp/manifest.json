@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sea Horror Kids Resources",
+    "description": "El Gran Maja and Grabaneeta Fabaneeta with animated fins and red chains.",
+    "uuid": "708832a5-1360-41ec-8f73-bb4db2473c78",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9e3ef4c0-57e7-45f4-b769-198387632f9a",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | --- | --- | --- |
 | Kit Crafting | Battleaxes, recipes, Chaos Crafting Table and Netherite Stairs | `kit_crafting_bp/`, `kit_crafting_rp/` |
 | Horror Kids | Blantern, Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
+| [Sea Horror Kids](#sea-horror-kids) | Grabaneeta Fabaneeta and El Gran Maja | `sea_horror_kids_bp/`, `sea_horror_kids_rp/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
 | Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
@@ -354,6 +355,57 @@ The editable Bedrock geometry and fitted PNG skin live in
 `deep_down_secrets_rp/models/entity/` and `deep_down_secrets_rp/textures/entity/`.
 To regenerate both from source, run `python3 scripts/generate_cat_in_the_hat.py`
 with Pillow installed.
+
+## Sea Horror Kids
+
+Open the **Sea Horror Kids** add-on in Minecraft Education and activate both
+packs. It runs independently of Horror Kids. Both monsters appear only by
+spawn egg or command. Use a deep, open ocean and switch to Survival or
+Adventure on Easy or harder to face them.
+
+### Grabaneeta Fabaneeta
+
+[Watch the swimmer fight back and break free](https://stuartleigh.github.io/kit-crafting/grabaneeta-break-free.mp4)
+
+![Grabaneeta Fabaneeta swimming with three chain-wrapped tail fins](artifacts/grabaneeta-fabaneeta.gif)
+
+Kit’s monster has two slit eyes, no mouth and red chains across his head and
+fins. Search Creative for **Spawn Grabaneeta Fabaneeta** or use this underwater.
+
+```mcfunction
+/summon sea_horror_kids:grabaneeta_fabaneeta ~ ~ ~12
+```
+
+He rushes at a visible swimmer within 32 blocks. Once his red chains wrap
+around you, you can still turn, use items and attack. Aim at his head or have
+a friend help you take down his **20 hearts**. The chains have no timer and
+stay locked on one swimmer until he dies. Watch your air supply!
+
+The stable `@minecraft/server` 2.0.0 module handles the rush and chains.
+Run `uv run scripts/generate_grabaneeta.py` to rebuild his model, animation
+and textures. The chase and hold have simulation tests. In Minecraft, check
+that you can land hits while chained and swim away as soon as he dies.
+
+### El Gran Maja
+
+![El Gran Maja swimming and snapping its jaws](artifacts/el-gran-maja.gif)
+
+In Creative, use **Spawn El Gran Maja**. With cheats enabled you can also
+summon it underwater, eight blocks south of you.
+
+```mcfunction
+/summon sea_horror_kids:el_gran_maja ~ ~ ~8
+```
+
+El Gran Maja hunts swimmers
+within 32 blocks. When its jaws open, move out of reach before the snap deals
+**10 base damage (5 hearts)**. Get out of the water to escape. Aim for its head
+to fight back. The long, waving tail has no hitbox. The boss has **200 HP
+(100 hearts)** and drops a **Heart of the Sea** with mob loot enabled.
+
+Run `uv run scripts/generate_el_gran_maja.py` to rebuild the model, texture
+and animations. The preview renders the pack geometry. Swimming, bite timing
+and targeting still need an in-game check.
 
 ## Horror Kids mobs
 
@@ -849,6 +901,7 @@ the other mods' versions stay unchanged. `make` always builds all mods:
 
 - `dist/Kit-Crafting-<version>.mcaddon`
 - `dist/Horror-Kids-<version>.mcaddon`
+- `dist/Sea-Horror-Kids-<version>.mcaddon`
 - `dist/Cat-in-the-Hat-Deep-Down-Secrets-<version>.mcaddon`
 - `dist/Harry-Disease-<version>.mcaddon`
 - `dist/Folklore-Legends-<version>.mcaddon`
@@ -871,6 +924,8 @@ development_behavior_packs/KitCrafting/
 development_resource_packs/KitCrafting-Resources/
 development_behavior_packs/HorrorKids/
 development_resource_packs/HorrorKids-Resources/
+development_behavior_packs/SeaHorrorKids/
+development_resource_packs/SeaHorrorKids-Resources/
 development_behavior_packs/DeepDownSecrets/
 development_resource_packs/DeepDownSecrets-Resources/
 development_behavior_packs/HarryDisease/
@@ -931,7 +986,8 @@ make publish MOD=horror-kids
 
 `make publish` runs checks, requires a clean working tree on `main`, then pushes
 `main` and the selected mod's tag atomically. Kit Crafting uses `vX.Y.Z` tags;
-Horror Kids uses `horror-kids-vX.Y.Z`, Deep Down Secrets uses
+Horror Kids uses `horror-kids-vX.Y.Z`, Sea Horror Kids uses
+`sea-horror-kids-vX.Y.Z`, Deep Down Secrets uses
 `deep-down-secrets-vX.Y.Z`, Horror Server uses `horror-server-vX.Y.Z`, Poppy Playtime Kit Version uses
 `poppy-playtime-kit-version-vX.Y.Z`, Harry Disease uses `harry-disease-vX.Y.Z`,
 Folklore Legends uses `folklore-legends-vX.Y.Z`, Kit-Pop Demon Hunters uses

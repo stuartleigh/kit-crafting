@@ -1,0 +1,66 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sea_horror_kids.grabaneeta_fabaneeta.swim": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "variable.pitch",
+            0,
+            "3 * math.sin(variable.wave)"
+          ]
+        },
+        "body_0": {
+          "rotation": [
+            "5 * math.sin(variable.wave - 0)",
+            "8 * math.sin(variable.wave - 70)",
+            0
+          ]
+        },
+        "body_1": {
+          "rotation": [
+            "5 * math.sin(variable.wave - 48)",
+            "8 * math.sin(variable.wave - 118)",
+            0
+          ]
+        },
+        "body_2": {
+          "rotation": [
+            "5 * math.sin(variable.wave - 96)",
+            "8 * math.sin(variable.wave - 166)",
+            0
+          ]
+        },
+        "body_3": {
+          "rotation": [
+            "5 * math.sin(variable.wave - 144)",
+            "8 * math.sin(variable.wave - 214)",
+            0
+          ]
+        },
+        "left_fin": {
+          "rotation": [
+            "12 * math.sin(variable.wave - 165)",
+            "-54 + -6 * math.sin(variable.wave)",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "12 * math.sin(variable.wave - 205)",
+            "0 + 0 * math.sin(variable.wave)",
+            0
+          ]
+        },
+        "right_fin": {
+          "rotation": [
+            "12 * math.sin(variable.wave - 245)",
+            "54 + 6 * math.sin(variable.wave)",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

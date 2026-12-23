@@ -1,0 +1,202 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sea_horror_kids.el_gran_maja.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "variable.pitch",
+            0,
+            "2 * math.sin(variable.wave)"
+          ],
+          "position": [
+            0,
+            "query.is_in_water ? 1.5 * math.sin(variable.wave) : 0",
+            0
+          ]
+        },
+        "jaw": {
+          "rotation": [
+            "2 + 2 * math.sin(variable.wave)",
+            0,
+            0
+          ]
+        },
+        "spine_0": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 0)",
+            "math.sin(variable.wave - 0) * 24",
+            0
+          ]
+        },
+        "spine_1": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 32)",
+            "math.sin(variable.wave - 32) * 26 - math.sin(variable.wave - 0) * 24",
+            0
+          ]
+        },
+        "spine_2": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 64)",
+            "math.sin(variable.wave - 64) * 28 - math.sin(variable.wave - 32) * 26",
+            0
+          ]
+        },
+        "spine_3": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 96)",
+            "math.sin(variable.wave - 96) * 30 - math.sin(variable.wave - 64) * 28",
+            0
+          ]
+        },
+        "spine_4": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 128)",
+            "math.sin(variable.wave - 128) * 32 - math.sin(variable.wave - 96) * 30",
+            0
+          ]
+        },
+        "spine_5": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 160)",
+            "math.sin(variable.wave - 160) * 34 - math.sin(variable.wave - 128) * 32",
+            0
+          ]
+        },
+        "spine_6": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 192)",
+            "math.sin(variable.wave - 192) * 36 - math.sin(variable.wave - 160) * 34",
+            0
+          ]
+        },
+        "spine_7": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 224)",
+            "math.sin(variable.wave - 224) * 38 - math.sin(variable.wave - 192) * 36",
+            0
+          ]
+        },
+        "spine_8": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 256)",
+            "math.sin(variable.wave - 256) * 40 - math.sin(variable.wave - 224) * 38",
+            0
+          ]
+        },
+        "spine_9": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 288)",
+            "math.sin(variable.wave - 288) * 42 - math.sin(variable.wave - 256) * 40",
+            0
+          ]
+        },
+        "spine_10": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 320)",
+            "math.sin(variable.wave - 320) * 44 - math.sin(variable.wave - 288) * 42",
+            0
+          ]
+        },
+        "spine_11": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 352)",
+            "math.sin(variable.wave - 352) * 46 - math.sin(variable.wave - 320) * 44",
+            0
+          ]
+        },
+        "spine_12": {
+          "rotation": [
+            "3 * math.sin(variable.wave - 384)",
+            "math.sin(variable.wave - 384) * 48 - math.sin(variable.wave - 352) * 46",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sea_horror_kids.el_gran_maja.bite": {
+      "animation_length": 1.0,
+      "bones": {
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              -10,
+              0,
+              0
+            ],
+            "0.65": [
+              4,
+              0,
+              0
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "jaw": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              29,
+              0,
+              0
+            ],
+            "0.65": [
+              -4,
+              0,
+              0
+            ],
+            "0.76": [
+              -4,
+              0,
+              0
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              4
+            ],
+            "0.65": [
+              0,
+              0,
+              -10
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

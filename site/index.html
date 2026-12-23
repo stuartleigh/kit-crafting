@@ -19,6 +19,9 @@
   .mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .mod { --accent: #b5ef83; display: flex; flex-direction: column; padding: 28px; border: 1px solid #516357; border-radius: 16px; background: #1b2d23; }
   .horror { --accent: #e2bbff; background: #292333; border-color: #665274; }
+  .sea { --accent: #77f8f4; background: #102838; border-color: #346573; }
+  .sea video { display: block; width: 100%; height: auto; border-radius: 8px; background: #041526; }
+  .sea small a { color: var(--accent); }
   .guest { --accent: #ffb3ab; background: #301e25; border-color: #875058; }
   .feature { grid-column: 1 / -1; scroll-margin-top: 20px; }
   .quests { --accent: #ffda70; background: #17283b; border-color: #56708c; }
@@ -44,7 +47,7 @@
   <header>
     <p class="eyebrow">Minecraft Education &amp; Bedrock · Kit's mods</p>
     <h1>Craft something.<br>Meet something scary.</h1>
-    <p>Rescue a robotic chicken in <a href="#world-of-minecraft">World of Minecraft</a> or face <a href="#hatted-guest">The Hatted Guest</a> on Bedrock. Jump to <a href="#horror-title">Horror Kids</a>, <a href="#server-title">Horror Server</a> or <a href="#cat-title">Deep Down Secrets</a>.</p>
+    <p>Rescue a robotic chicken in <a href="#world-of-minecraft">World of Minecraft</a> or face <a href="#hatted-guest">The Hatted Guest</a> on Bedrock. Jump to <a href="#sea-horror-kids">Sea Horror Kids</a>, <a href="#horror-title">Horror Kids</a>, <a href="#server-title">Horror Server</a> or <a href="#cat-title">Deep Down Secrets</a>.</p>
   </header>
   <div class="mods">
     <section class="mod" aria-labelledby="crafting-title">
@@ -91,6 +94,30 @@
         <p>New sword drops and offhand appearance need an in-game check.</p>
       </div>
       <a class="download" href="Horror-Kids.mcaddon?v={{HORROR_KIDS_VERSION}}" download="Horror-Kids.mcaddon">Download Horror Kids</a>
+    </section>
+    <section class="mod feature sea" id="sea-horror-kids" aria-labelledby="sea-title">
+      <p class="version">Version {{SEA_HORROR_KIDS_VERSION}} · Minecraft Education · Ocean monsters</p>
+      <h2 id="sea-title">Sea Horror Kids</h2>
+      <div class="details">
+        <div>
+          <video controls playsinline preload="none" width="1280" height="720" aria-label="Grabaneeta Fabaneeta traps a swimmer who fights back and breaks free" poster="grabaneeta-fabaneeta.png?v={{SEA_HORROR_KIDS_VERSION}}" src="grabaneeta-break-free.mp4?v={{SEA_HORROR_KIDS_VERSION}}"></video>
+          <small><a href="grabaneeta-break-free.mp4?v={{SEA_HORROR_KIDS_VERSION}}">Watch the fight</a> · 12-second animated preview</small>
+        </div>
+        <div>
+          <h3>Grabaneeta Fabaneeta</h3>
+          <p>Kit’s mouthless monster rushes at swimmers and wraps them in red chains. You can still turn and fight. Aim for his head or call a friend to help. The chains hold until he dies.</p>
+          <p>Use <strong>Spawn Grabaneeta Fabaneeta</strong> in deep water or run <code>/summon sea_horror_kids:grabaneeta_fabaneeta ~ ~ ~12</code>. Switch to Survival on Easy or harder. He has <strong>20 hearts</strong>.</p>
+        </div>
+      </div>
+      <div class="details">
+        <img src="sea-horror-kids.png?v={{SEA_HORROR_KIDS_VERSION}}" width="1400" height="820" loading="lazy" alt="El Gran Maja with six glowing blue eyes and two rows of fangs, swimming towards you">
+        <div>
+          <h3>El Gran Maja</h3>
+          <p>When those six eyes rise and the jaws swing open, swim sideways! El Gran Maja hunts swimmers and strikes for <strong>5 hearts</strong> of base damage. Aim for the head to chip away at its <strong>100 hearts</strong> and win a Heart of the Sea.</p>
+          <p>In deep water, use <strong>Spawn El Gran Maja</strong> in Creative or run <code>/summon sea_horror_kids:el_gran_maja</code>. Switch to Survival on Easy or harder for the fight. This standalone boss only appears when you spawn it.</p>
+        </div>
+      </div>
+      <a class="download" href="Sea-Horror-Kids.mcaddon?v={{SEA_HORROR_KIDS_VERSION}}" download="Sea-Horror-Kids.mcaddon">Download Sea Horror Kids</a>
     </section>
     <section class="mod" aria-labelledby="cat-title">
       <p class="version">Version {{DEEP_DOWN_SECRETS_VERSION}} · Character</p>
