@@ -1,0 +1,26 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "seasea:diving_helmet",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.seasea:diving_helmet.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "seasea_diving_helmet"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 3
+      }
+    }
+  }
+}

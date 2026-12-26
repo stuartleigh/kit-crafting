@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sea Sea Resources",
+    "description": "Hunt fish, power up the Bubble Gun and defeat Follomanta.",
+    "uuid": "e2bb3398-e3d3-4f86-831c-4d0ede82052c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      10
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "033b4685-dbf5-4cf9-8437-e79b90cb56aa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

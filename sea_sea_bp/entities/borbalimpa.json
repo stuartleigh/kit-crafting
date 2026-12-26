@@ -1,0 +1,56 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "seasea:borbalimpa",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "seasea_boss",
+          "aquatic",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 112,
+        "max": 112
+      },
+      "minecraft:collision_box": {
+        "width": 2.4,
+        "height": 2.3
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "generates_bubbles": false,
+        "total_supply": 15
+      },
+      "minecraft:boss": {
+        "name": "Borbalimpa Bambalimpa",
+        "hud_range": 40,
+        "should_darken_sky": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/borbalimpa.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "20"
+      }
+    }
+  }
+}

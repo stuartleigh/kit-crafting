@@ -1,0 +1,56 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "seasea:shampafymalimpa",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "seasea_boss",
+          "aquatic",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 160,
+        "max": 160
+      },
+      "minecraft:collision_box": {
+        "width": 2.2,
+        "height": 2.55
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "generates_bubbles": false,
+        "total_supply": 15
+      },
+      "minecraft:boss": {
+        "name": "Shampafymalimpa",
+        "hud_range": 40,
+        "should_darken_sky": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/shampafymalimpa.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "25"
+      }
+    }
+  }
+}

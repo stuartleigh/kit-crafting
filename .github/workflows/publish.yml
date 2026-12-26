@@ -1,7 +1,7 @@
 name: Publish mods
 on:
   push:
-    tags: ['v*', 'horror-kids-v*', 'sea-horror-kids-v*', 'deep-down-secrets-v*', 'horror-server-v*', 'poppy-playtime-kit-version-v*', 'harry-disease-v*', 'folklore-legends-v*', 'kit-pop-demon-hunters-v*', 'world-of-minecraft-v*', 'hatted-guest-v*']
+    tags: ['v*', 'horror-kids-v*', 'sea-horror-kids-v*', 'sea-sea-v*', 'deep-down-secrets-v*', 'horror-server-v*', 'poppy-playtime-kit-version-v*', 'harry-disease-v*', 'folklore-legends-v*', 'kit-pop-demon-hunters-v*', 'world-of-minecraft-v*', 'hatted-guest-v*']
 permissions:
   contents: read
 concurrency:
@@ -23,6 +23,7 @@ jobs:
             poppy-playtime-kit-version-v*) mod=poppy-playtime-kit-version ;;
             horror-server-v*) mod=horror-server ;;
             deep-down-secrets-v*) mod=deep-down-secrets ;;
+            sea-sea-v*) mod=sea-sea ;;
             sea-horror-kids-v*) mod=sea-horror-kids ;;
             horror-kids-v*) mod=horror-kids ;;
             v*) mod=kit-crafting ;;

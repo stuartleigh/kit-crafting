@@ -1,0 +1,12 @@
+{
+  "serialize_name": "seasea",
+  "localization_name": "seasea",
+  "skins": [
+    {
+      "localization_name": "diver",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "diver.png",
+      "type": "free"
+    }
+  ]
+}

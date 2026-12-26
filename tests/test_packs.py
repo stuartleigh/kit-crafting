@@ -72,9 +72,9 @@ class PackTests(unittest.TestCase):
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
                                         "horror-server", "poppy-playtime-kit-version", "harry-disease",
                                         "folklore-legends", "kit-pop-demon-hunters", "world-of-minecraft",
-                                        "hatted-guest", "sea-horror-kids"})
-        self.assertEqual(len(skin_links), 1)
-        self.assertEqual(len(downloads), len(MODS) + 1)
+                                        "hatted-guest", "sea-horror-kids", "sea-sea"})
+        self.assertEqual(len(skin_links), sum(mod.has_skins for mod in MODS))
+        self.assertEqual(len(downloads), len(MODS) + len(skin_links))
         self.assertEqual(len(links), len(MODS))
         for mod, link in zip(MODS, links):
             metadata_path = "version.json" if mod.id == "kit-crafting" else f"{mod.id}-version.json"
@@ -87,11 +87,45 @@ class PackTests(unittest.TestCase):
             self.assertEqual(catalog[mod.id], {"name": mod.name, **metadata})
             if mod.has_skins:
                 skins = metadata["skins"]
-                target = urlsplit(skin_links[0]["href"])
+                skin_link = next(s for s in skin_links if s["download"] == skins["file"])
+                target = urlsplit(skin_link["href"])
                 self.assertEqual(target.path, skins["file"])
-                self.assertEqual(skin_links[0]["download"], target.path)
+                self.assertEqual(skin_link["download"], target.path)
                 self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
                 self.assertEqual(skins["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
+
+    def test_sea_sea_boss_assets_and_diver(self):
+        mod = next(m for m in MODS if m.id == "sea-sea")
+        self.assertEqual(mod.tag(self.root), "sea-sea-v" + mod.version(self.root))
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            atlas = json.loads(rp.read("textures/item_texture.json"))["texture_data"]
+            clips = json.loads(rp.read("animations/seasea.animation.json"))["animations"]
+            self.assertEqual(len(clips), 5)
+            self.assertTrue(rp.read("sounds/seasea/pop.ogg").startswith(b"OggS"))
+            for name in ("grabalita", "swaptopus", "borbalimpa", "shampafymalimpa", "follomanta"):
+                entity = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
+                client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
+                self.assertEqual(entity["description"]["identifier"], client["identifier"])
+                loot = json.loads(bp.read(entity["components"]["minecraft:loot"]["table"]))
+                self.assertEqual(loot["pools"][0]["entries"][0]["name"], f"seasea:{name}_core")
+                self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
+                geo = json.loads(rp.read(f"models/entity/{name}.geo.json"))["minecraft:geometry"][0]
+                self.assertEqual(geo["description"]["identifier"], client["geometry"]["default"])
+                bones = {b["name"] for b in geo["bones"]}
+                self.assertLessEqual(set(clips[client["animations"]["swim"]]["bones"]), bones)
+            self.assertEqual(len(atlas), 7)
+            for key, entry in atlas.items():
+                self.assertIn(entry["textures"] + ".png", rp.namelist())
+                item = json.loads(bp.read("items/" + key.removeprefix("seasea_") + ".json"))["minecraft:item"]
+                self.assertEqual(item["components"]["minecraft:icon"]["textures"]["default"], key)
+            for fx in ("bubble", "lava", "kelp", "chain", "star"):
+                desc = json.loads(rp.read(f"particles/{fx}.particle.json"))["particle_effect"]["description"]
+                self.assertIn(desc["basic_render_parameters"]["texture"] + ".png", rp.namelist())
+        with ZipFile(self.root / "_site/Sea-Sea-SKINS.mcpack") as skins:
+            self.assertIsNone(skins.testzip())
+            skin, = json.loads(skins.read("skins.json"))["skins"]
+            self.assertEqual(skin["geometry"], "geometry.humanoid.custom")
+            self.assertEqual(skins.read(skin["texture"])[16:24], (64).to_bytes(4, "big") * 2)
 
     def test_sea_horror_kids_release(self):
         mod = next(m for m in MODS if m.id == "sea-horror-kids")

@@ -9,6 +9,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Kit Crafting | Battleaxes, recipes, Chaos Crafting Table and Netherite Stairs | `kit_crafting_bp/`, `kit_crafting_rp/` |
 | Horror Kids | Blantern, Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | [Sea Horror Kids](#sea-horror-kids) | Grabaneeta Fabaneeta and El Gran Maja | `sea_horror_kids_bp/`, `sea_horror_kids_rp/` |
+| [Sea Sea](#sea-sea) | Five underwater bosses, the Bubble Gun, Diving Helmet and diver skin | `sea_sea_bp/`, `sea_sea_rp/`, `sea_sea_skins/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
 | Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
@@ -355,6 +356,51 @@ The editable Bedrock geometry and fitted PNG skin live in
 `deep_down_secrets_rp/models/entity/` and `deep_down_secrets_rp/textures/entity/`.
 To regenerate both from source, run `python3 scripts/generate_cat_in_the_hat.py`
 with Pillow installed.
+
+## Sea Sea
+
+![The diver and the five bosses in campaign order](site/sea-sea.png)
+
+Open **Sea-Sea-1.0.0.mcaddon** in Minecraft Education 26.32 and activate **Sea Sea**
+and **Sea Sea Resources** in a world. Play in Survival near an ocean. Import the
+separate **Sea-Sea-SKINS-1.0.0.mcpack** and choose **Sea Sea Diver** in the skin
+picker if you want the matching suit. The skin is cosmetic.
+
+Start with a Bubble Gun and Diving Helmet. If you already wear a helmet, swap
+it for the Diving Helmet in your inventory to breathe underwater. Aim and press
+Use (right-click or **Fire bubble**) to shoot. The gun has unlimited shots, a
+28-block range and a half-second cooldown. Hold it to see your progress.
+
+Kill any mix of cod, salmon, pufferfish and tropical fish. Each goal summons one
+boss near you in open water. Look for a spot at least three blocks deep with
+room to swim. The stages follow the [original Sea Sea game](https://stuartleigh.github.io/sea-sea/)
+in your own ocean. You can stay in the same biome for all five.
+
+| Stage | Fish | Boss | Dodge | Core | Damage after pickup |
+| --- | ---: | --- | --- | --- | ---: |
+| Coral Reef | 5 | Grabalita Fabalita | Swim sideways out of the chain | Chain | 6 |
+| Glowcap Grotto | 7 | Swaptopus | Leave the green ring before the tentacles strike | Kelp | 8 |
+| Wreck Cove | 9 | Borbalimpa Bambalimpa | Escape the bubble trap before it slows you | Pearl | 10 |
+| Starfall Deep | 11 | Shampafymalimpa | Swim away from the pulling eye | Star | 12 |
+| Lava Trench | 13 | Follomanta | Swim out of the eruption zone | Lava | 16 |
+
+Pick up the dropped core with the gun in your inventory to upgrade automatically.
+The gun starts at 4 damage. If you lose a core, wait 30 seconds, then sneak and
+use the gun to recover the upgrade. After Follomanta, the final gun is yours to
+keep and the campaign stops.
+
+Each player has their own counter and boss. Friends can help fight. The diver
+who summoned the boss gets credit. Gear and progress survive death. Leaving the
+fight by more than 40 blocks, unloading it or disconnecting can reset boss
+health. Return to open water to retry without hunting more fish.
+
+![Front and back of the Sea Sea Diver skin](artifacts/sea-sea-diver.png)
+
+Run `make test site` to test and package the checked-in assets. To rebuild only
+the artwork, install `@napi-rs/canvas` locally and run
+`node scripts/sea_sea_art.mjs ~/src/personal/sea-sea`. The art script uses
+the game's sprite renderer, palette and font. The pop effect is the game's
+`assets/pop.wav` converted to Ogg Vorbis.
 
 ## Sea Horror Kids
 

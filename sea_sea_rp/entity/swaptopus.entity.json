@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "seasea:swaptopus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/seasea_swaptopus"
+      },
+      "geometry": {
+        "default": "geometry.seasea.swaptopus"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "swim": "animation.seasea.swaptopus.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      }
+    }
+  }
+}

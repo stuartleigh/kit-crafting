@@ -1,0 +1,29 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "seasea:bubble_gun",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.seasea:bubble_gun.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "seasea_bubble_gun"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:cooldown": {
+        "category": "seasea_bubbles",
+        "duration": 0.5
+      },
+      "minecraft:interact_button": "Fire bubble",
+      "seasea:shoot": {}
+    }
+  }
+}

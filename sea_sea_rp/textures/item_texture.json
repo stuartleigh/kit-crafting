@@ -1,0 +1,27 @@
+{
+  "resource_pack_name": "seasea",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "seasea_bubble_gun": {
+      "textures": "textures/items/seasea_bubble_gun"
+    },
+    "seasea_diving_helmet": {
+      "textures": "textures/items/seasea_diving_helmet"
+    },
+    "seasea_grabalita_core": {
+      "textures": "textures/items/seasea_grabalita_core"
+    },
+    "seasea_swaptopus_core": {
+      "textures": "textures/items/seasea_swaptopus_core"
+    },
+    "seasea_borbalimpa_core": {
+      "textures": "textures/items/seasea_borbalimpa_core"
+    },
+    "seasea_shampafymalimpa_core": {
+      "textures": "textures/items/seasea_shampafymalimpa_core"
+    },
+    "seasea_follomanta_core": {
+      "textures": "textures/items/seasea_follomanta_core"
+    }
+  }
+}

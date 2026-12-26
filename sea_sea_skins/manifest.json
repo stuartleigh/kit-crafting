@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "header": {
+    "name": "Sea Sea Diver",
+    "description": "Copper helmet, crimson scarf and flippers.",
+    "uuid": "3eba010b-71d3-4b5c-9db3-f296b9d3a7fd",
+    "version": [
+      1,
+      0,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "skin_pack",
+      "uuid": "87d74ed1-610e-47c7-80e8-56be1ac3d017",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
