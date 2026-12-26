@@ -1,31 +1,5 @@
 import { read, save, stages } from "./campaign.js";
-import { distance, toward, offset, water, visible } from "./ocean.js";
-
-// Start in front when possible. Test a box wide enough for even the final boss.
-export function arena(player) {
-    const dir = player.getViewDirection();
-    const start = Math.atan2(dir.z, dir.x);
-    for (const radius of [8, 5]) {
-        for (const turn of [0, 1, -1, 2, -2, 3, -3, 4]) {
-            const p = offset(player.location, start + turn * Math.PI / 4, radius);
-            for (const h of [-1, -3, 1]) {
-                const base = { x: Math.floor(p.x) + 0.5, y: Math.floor(p.y) + h, z: Math.floor(p.z) + 0.5 };
-                let clear = true;
-                for (const y of [1, 0, 2]) {
-                    for (let x = -1; x <= 1 && clear; x++) {
-                        for (let z = -1; z <= 1 && clear; z++) {
-                            clear = water(player.dimension, { x: base.x + x, y: base.y + y, z: base.z + z });
-                        }
-                    }
-                    if (!clear) break;
-                }
-                if (clear && visible(player.dimension, player.getHeadLocation(), { ...base, y: base.y + 1.1 })) {
-                    return base;
-                }
-            }
-        }
-    }
-}
+import { distance, toward, offset, water, diving, visible, spawnSite } from "./ocean.js";
 
 function line(dim, a, b, fx) {
     const n = Math.ceil(distance(a, b) * 1.6);
@@ -107,7 +81,7 @@ function fight(player, boss, state, now, cause) {
         const base = { ...next, y: next.y - 1.1 };
         const move = step && water(dim, base) && water(dim, next);
         boss.tryTeleport(move ? base : pos, { facingLocation: target, checkForBlocks: true });
-        if (now < state.due || d > 19 || !player.isInWater || !visible(dim, center, target)) return;
+        if (now < state.due || d > 19 || !diving(player) || !visible(dim, center, target)) return;
         state.aim = target;
         state.due = now + (rage ? 20 : 28);
         player.onScreenDisplay.setActionBar("§e" + stage.warning);
@@ -115,7 +89,7 @@ function fight(player, boss, state, now, cause) {
     }
     const aim = state.aim;
     if (now >= state.due) {
-        if (player.isInWater && visible(dim, center, target)) strike(player, boss, stage.id, aim, center, target, cause);
+        if (diving(player) && visible(dim, center, target)) strike(player, boss, stage.id, aim, center, target, cause);
         state.aim = undefined;
         state.due = now + (rage ? 24 : 40);
     } else if ((state.due - now) % 6 === 0 || state.due - now === 28 || state.due - now === 20) {
@@ -146,9 +120,12 @@ export function encounters({ world, system, EntityDamageCause }) {
                 delete run.boss;
                 save(player, run);
             }
-            if (!boss && player.isInWater && player.getComponent("minecraft:health").currentValue > 0) {
-                const spawn = arena(player);
-                if (!spawn) continue;
+            if (!boss && diving(player) && player.getComponent("minecraft:health").currentValue > 0) {
+                const spawn = spawnSite(player, stage.id, (now / 20 % 4) * Math.PI / 24);
+                if (!spawn) {
+                    player.onScreenDisplay.setActionBar("§e" + stage.name + " needs more room. Swim a few blocks. Your kills are saved.");
+                    continue;
+                }
                 boss = player.dimension.spawnEntity("seasea:" + stage.id, spawn);
                 run.boss = boss.id;
                 save(player, run);

@@ -361,9 +361,9 @@ with Pillow installed.
 
 ![The diver and the five bosses in campaign order](site/sea-sea.png)
 
-Open **Sea-Sea-1.1.0.mcaddon** in Minecraft Education 26.32 and activate **Sea Sea**
-and **Sea Sea Resources** in a world. Play in Survival near an ocean. Import the
-separate **Sea-Sea-SKINS-1.1.0.mcpack** and choose **Sea Sea Diver** in the skin
+Open **Sea-Sea-1.1.1.mcaddon** in Minecraft Education 26.32 and activate **Sea Sea**
+and **Sea Sea Resources** in a world. Play in Survival near water. Import the
+separate **Sea-Sea-SKINS-1.1.1.mcpack** and choose **Sea Sea Diver** in the skin
 picker if you want the matching suit. The skin is cosmetic.
 
 Start with a Bubble Gun and Diving Helmet. If you already wear a helmet, swap
@@ -373,7 +373,7 @@ Use (right-click or **Fire bubble**) to shoot. The gun has unlimited shots, a
 
 ![All six creatures and their original sprites](site/sea-sea-creatures.png)
 
-Dive into open water to start a wave. The first creature arrives after a few
+Dive into water in any biome to start a wave. The first creature arrives after a few
 seconds, with up to three at once per diver. In Coral Reef, watch for spiny
 **puffers**, drifting **jellyfish** and **snappers** that lock on and charge.
 Glowcap Grotto adds **eels** that coil and dash, **crabs** that bounce faster
@@ -384,8 +384,10 @@ use any of the six spawn eggs underwater, even after victory.
 
 Each monster you defeat counts toward your goal. Cod, salmon, pufferfish and
 tropical fish still count too. Reaching the goal clears your wave and summons one
-boss near you in open water. Look for a spot at least three blocks deep with
-room to swim. The stages follow the [original Sea Sea game](https://stuartleigh.github.io/sea-sea/)
+boss near you. Coral reefs, kelp forests, flooded caves, rivers and shallow
+pools all work. A boss can break the surface, but needs up to three blocks of
+space in each direction. If a hint says there is no room, swim a few blocks.
+The game retries without resetting the count. The stages follow the [original Sea Sea game](https://stuartleigh.github.io/sea-sea/)
 in your own ocean. You can stay in the same biome for all five.
 
 | Stage | Kills | Boss | Dodge | Core | Damage after pickup |
@@ -404,7 +406,7 @@ keep and the campaign stops.
 Each player has their own counter and boss. Friends can help fight. The diver
 who summoned the boss gets credit. Gear and progress survive death. Leaving the
 fight by more than 40 blocks, unloading it or disconnecting can reset boss
-health. Return to open water to retry without hunting more fish.
+health. Return to the water to retry without hunting more fish.
 
 ![Front and back of the Sea Sea Diver skin](artifacts/sea-sea-diver.png)
 

@@ -16,7 +16,10 @@ function game() {
     let onSpawn, onDeath, fire, serial = 0;
     const dimension = {
         id: "overworld", open: true,
-        getBlock() { return { typeId: "minecraft:water", isLiquid: this.open }; },
+        getBlock(point) {
+            if (point.y >= 70) return { typeId: "minecraft:air", isAir: true };
+            return this.open ? { typeId: "minecraft:water", isLiquid: true } : { typeId: "minecraft:stone" };
+        },
         getBlockFromRay: () => undefined,
         spawnParticle: (id, point) => particles.push({ id, point }),
         getEntities: ({ families }) => [...mobs.values()].filter(m => families.includes(m.family)),
@@ -75,10 +78,10 @@ function game() {
             addItem(item) { inventory.push(item); } };
         const p = {
             id: "p" + players.length, getGameMode: () => "Survival", typeId: "minecraft:player", location: { x:0, y:50, z:0 }, dimension, isInWater: true, isValid: true,
-            selectedSlotIndex: 0, inventory, gear, titles, effects, hits: [], taken: [], impulses: [],
+            selectedSlotIndex: 0, inventory, gear, titles, effects, bars: [], hits: [], taken: [], impulses: [],
             getDynamicProperty: id => props.get(id), setDynamicProperty: (id,value) => props.set(id,value),
             getComponent: key => ({ "minecraft:inventory": { container }, "minecraft:equippable": gear, "minecraft:health": { currentValue: 20 } })[key],
-            onScreenDisplay: { setTitle: name => titles.push(name), setActionBar: () => {} },
+            onScreenDisplay: { setTitle: name => titles.push(name), setActionBar: text => p.bars.push(text) },
             sendMessage() {}, playSound() {}, addEffect: name => effects.push(name),
             getHeadLocation: () => ({ ...p.location, y: p.location.y + 1.6 }),
             getViewDirection: () => ({ x:1, y:0, z:0 }),
@@ -123,6 +126,7 @@ test("Sea Sea gives a persistent kit, respects existing armor and only renews ai
 test("Sea Sea plays through all five real loot tables, attack patterns, upgrades and the final win", () => {
     const { join, tick, mobs, particles } = game();
     const p = join(), friend = join();
+    friend.location.y = 75;
     friend.isInWater = false;
     for (const [i,stage] of stages.entries()) {
         const before = p.taken.length;
@@ -171,11 +175,14 @@ test("Sea Sea defers spawning, retries abandoned fights and tracks each diver in
     p.kill("minecraft:squid");
     p.kill("minecraft:cod", { typeId:"minecraft:drowned" });
     assert.equal(read(p).kills, 0);
+    q.location.y = 75;
     q.isInWater = false;
+    p.location.y = 75;
     p.isInWater = false;
     for(let i=0;i<5;i++) p.kill();
     tick();
     assert.equal(mobs.size, 0);
+    p.location.y = 50;
     p.isInWater = true;
     dimension.open = false;
     tick();
@@ -188,6 +195,7 @@ test("Sea Sea defers spawning, retries abandoned fights and tracks each diver in
     assert.ok(!mobs.has(first));
     assert.equal(mobs.size, 1);
     assert.equal(read(p).kills, 5);
+    q.location.y = 50;
     q.isInWater = true;
     for(let i=0;i<5;i++) q.kill();
     tick();
@@ -269,9 +277,11 @@ test("all five original schools arrive in order and vanquishing each species adv
 test("schools stop on land, clear on boss entry, and cannot count collisions as kills", () => {
     const { join, tick, mobs, dimension } = game();
     const p = join();
+    p.location.y = 75;
     p.isInWater = false;
     tick(80);
     assert.equal(mobs.size,0);
+    p.location.y = 50;
     p.isInWater = true;
     dimension.open = false;
     tick(80);
@@ -346,4 +356,110 @@ test("victory stops waves but a Creative egg can still start a practice fight", 
     assert.equal(mobs.size,0);
     assert.equal(read(player).stage,5);
     assert.equal(read(player).kills,0);
+});
+
+const reef = { typeId:"minecraft:brain_coral_block" };
+const fan = { typeId:"minecraft:brain_coral_fan", isWaterlogged:true };
+const air = { typeId:"minecraft:air", isAir:true };
+const waterBlock = { typeId:"minecraft:water", isLiquid:true };
+
+test("a diver surrounded by coral fans gets a wave and a boss in the same shallow reef", () => {
+    const { join, tick, dimension, mobs } = game();
+    const player = join();
+    player.isInWater = false; // The player's head is inside waterlogged vegetation.
+    dimension.getBlock = ({ x,y,z }) => {
+        if (Math.max(Math.abs(x), Math.abs(z)) > 4 || y < 50) return reef;
+        if (y >= 52) return air;
+        return y >= 51 ? fan : { typeId:"minecraft:seagrass" };
+    };
+    dimension.getBlockFromRay = () => ({ block:fan });
+    tick(60);
+    const puffer = [...mobs.values()][0];
+    assert.equal(puffer.typeId, "seasea:puffer");
+    assert.ok(Math.hypot(puffer.location.x, puffer.location.z) < 6);
+    for (let i=0; i<5; i++) player.kill();
+    tick(20);
+    assert.equal(mobs.size, 1);
+    const boss = mobs.get(read(player).boss);
+    assert.equal(boss.typeId, "seasea:grabalita");
+    assert.equal(boss.location.y, 50);
+});
+
+test("waves work in rivers, bubble columns, kelp, sea grass, waterlogged coral and shallow pools", () => {
+    for (const block of [waterBlock, {typeId:"minecraft:flowing_water"}, {typeId:"minecraft:bubble_column"},
+        {typeId:"minecraft:kelp"}, {typeId:"minecraft:seagrass"}, fan,
+        {typeId:"minecraft:fire_coral_wall_fan",isWaterlogged:true},
+        {typeId:"minecraft:sea_pickle",isWaterlogged:true}]) {
+        const { join, tick, dimension, mobs } = game();
+        join();
+        dimension.getBlock = p => p.y < 50 ? reef : p.y >= 51 ? air : block;
+        tick(60);
+        assert.equal(mobs.size,1,block.typeId);
+        assert.equal(Math.floor([...mobs.values()][0].location.y),50);
+    }
+});
+
+test("blocked waves try smaller species and all stages can spawn under a low cave roof", () => {
+    for (let stage=0;stage<stages.length;stage++) {
+        const { join, tick, dimension, mobs } = game();
+        const p=join();
+        save(p, {stage,tier:stage,kills:0});
+        dimension.getBlock = ({y}) => y >= 50 && y < 51 ? waterBlock : reef;
+        for (let tries=0; tries<6 && !mobs.size; tries++) tick();
+        assert.equal(mobs.size,1);
+        const mob = [...mobs.values()][0];
+        assert.ok(["seasea:crab","seasea:eel","seasea:snapper"].includes(mob.typeId));
+        assert.ok(stages[stage].pool.includes(mob.typeId.slice(7)));
+    }
+});
+
+test("boss goals survive blocked water and retry near the player in every stage", () => {
+    for (const [stage, spec] of stages.entries()) {
+        const { join, tick, dimension, mobs } = game();
+        const p=join();
+        save(p, {stage,tier:stage,kills:spec.goal});
+        dimension.getBlock = ({y}) => y >= 50 && y < 52 ? waterBlock : reef;
+        tick();
+        assert.equal(mobs.size,0);
+        assert.match(p.bars.at(-1), /more room/);
+        assert.equal(read(p).kills,spec.goal);
+        dimension.getBlock = ({y}) => y >= 50 && y < 53 ? waterBlock : reef;
+        tick();
+        assert.equal(mobs.size,1);
+        assert.equal(mobs.get(read(p).boss).typeId,"seasea:"+spec.id);
+    }
+});
+
+test("solid or dry reef decorations, slabs, lava and unloaded blocks are never spawn sites", () => {
+    for (const block of [reef, air, {...fan,isWaterlogged:false}, {typeId:"minecraft:stone_slab",isWaterlogged:true},
+        {typeId:"minecraft:lava",isLiquid:true}, undefined]) {
+        const { join, tick, dimension, mobs } = game();
+        const p=join();
+        dimension.getBlock = () => block;
+        tick(60);
+        assert.equal(mobs.size,0);
+        assert.match(p.bars.at(-1), /No room/);
+        dimension.getBlock = () => { throw new Error("chunk unloaded"); };
+        tick();
+        assert.equal(mobs.size,0);
+    }
+});
+
+test("a fan does not mask a solid wall and a missing ray does not stop later retries", () => {
+    const {join,tick,dimension,mobs} = game();
+    const p = join();
+    dimension.getBlock = point => Math.hypot(point.x,point.z) < 1 ? fan :
+        Math.hypot(point.x,point.z) < 2 ? reef : waterBlock;
+    dimension.getBlockFromRay = () => ({block:fan});
+    tick(60);
+    assert.equal(mobs.size,0);
+    assert.match(p.bars.at(-1),/No room/);
+    let rays = 0;
+    dimension.getBlockFromRay = () => {
+        if (!rays++) throw new Error("chunk unloaded");
+    };
+    dimension.getBlock = () => waterBlock;
+    tick(20);
+    assert.equal(mobs.size,1);
+    assert.ok(rays > 1);
 });

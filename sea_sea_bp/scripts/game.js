@@ -6,6 +6,10 @@ import { encounters } from "./encounters.js";
 /** @param {typeof import("@minecraft/server")} server */
 export function registerSeaSea(server) {
     const { system, world } = server;
+    // Let spawn hints override the regular progress bar on the same tick.
+    system.runInterval(() => {
+        for (const player of world.getAllPlayers()) refresh(player, server);
+    }, 20);
     const intercept = waves(server);
     system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
         itemComponentRegistry.registerCustomComponent("seasea:shoot", {
@@ -14,9 +18,6 @@ export function registerSeaSea(server) {
     });
 
     world.afterEvents.playerSpawn.subscribe(({ player }) => giveKit(player, server));
-    system.runInterval(() => {
-        for (const player of world.getAllPlayers()) refresh(player, server);
-    }, 20);
 
     world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
         const killer = damageSource.damagingEntity;

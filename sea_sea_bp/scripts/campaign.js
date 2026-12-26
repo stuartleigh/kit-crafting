@@ -31,7 +31,7 @@ export function progress(run) {
     const stage = stages[run.stage];
     if (!stage) return "§6Sea Sea complete! §fFollomanta defeated";
     const goal = run.kills < stage.goal ? run.kills + "/" + stage.goal + " defeated"
-        : run.boss ? stage.name : "Swim into open water";
+        : run.boss ? stage.name : "Dive to summon the boss";
     return "§b" + stage.place + "  §f" + goal;
 }
 
@@ -42,7 +42,7 @@ export function countFish(player) {
     run.kills++;
     save(player, run);
     player.onScreenDisplay.setActionBar(progress(run));
-    if (run.kills === stage.goal) player.sendMessage("§b" + stage.name + " is waiting in open water!");
+    if (run.kills === stage.goal) player.sendMessage("§b" + stage.name + " is ready! Stay in the water to face it.");
 }
 
 export function victory(player, dead, now) {

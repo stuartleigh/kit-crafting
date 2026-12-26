@@ -1,22 +1,9 @@
 import { read, stages } from "./campaign.js";
-import { distance, offset, toward, visible, water } from "./ocean.js";
+import { distance, toward, water, diving, visible, spawnSite } from "./ocean.js";
 
 const tag = "seasea_wave";
 const alive = entity => entity.isValid && entity.getComponent("minecraft:health")?.currentValue > 0;
 const chest = player => toward(player.location, player.getHeadLocation(), 0.6);
-
-function entry(player, index) {
-    const dir = player.getViewDirection();
-    const angle = Math.atan2(dir.z, dir.x) + (index % 2 ? -0.65 : 0.65);
-    for (const turn of [0, 1.5, -1.5, 3]) {
-        const p = offset(player.location, angle + turn, 9 + index % 3);
-        for (const h of [0, -1, 1, -2]) {
-            const base = { ...p, y: Math.floor(p.y) + h };
-            if (water(player.dimension, base) && water(player.dimension, { ...base, y: base.y + 1 }) &&
-                visible(player.dimension, player.getHeadLocation(), { ...base, y: base.y + 0.5 })) return base;
-        }
-    }
-}
 
 // A dash keeps its initial heading even if the diver dodges.
 function direction(from, to) {
@@ -105,7 +92,7 @@ function swim(state, now, pearls, cause) {
 }
 
 function validTarget(player, stage) {
-    if (!alive(player) || !player.isInWater) return false;
+    if (!alive(player) || !diving(player)) return false;
     const run = read(player);
     // After victory only manually spawned creatures can still practice with the diver.
     return run.stage === stage && (stage === stages.length || run.kills < stages[stage].goal);
@@ -121,7 +108,7 @@ export function waves({ system, world, GameMode, EntityDamageCause }) {
     // from an unloaded chunk must never turn into a second wave.
     system.runInterval(() => {
         const now = system.currentTick;
-        const divers = world.getAllPlayers().filter(p => alive(p) && p.isInWater && p.getGameMode() !== GameMode.Spectator);
+        const divers = world.getAllPlayers().filter(p => alive(p) && diving(p) && p.getGameMode() !== GameMode.Spectator);
         for (const [id, school] of schools) {
             if (!divers.some(p => p.id === id) || !validTarget(school.player, school.stage)) schools.delete(id);
         }
@@ -131,18 +118,28 @@ export function waves({ system, world, GameMode, EntityDamageCause }) {
             if (!stage || run.kills >= stage.goal) continue;
             let school = schools.get(player.id);
             if (!school) {
-                school = { stage: run.stage, player, next: now + 40, index: 0 };
+                school = { stage: run.stage, player, next: now + 40, index: 0, attempts: 0 };
                 schools.set(player.id, school);
             }
             const count = [...swimmers.values()].filter(s => s.player.id === player.id).length;
             if (now < school.next || count >= 3) continue;
-            const spot = entry(player, school.index);
-            if (!spot) continue;
-            const kind = stage.pool[school.index % stage.pool.length];
+            // Cycle through the pool on retries so smaller species can enter narrow tunnels.
+            const index = school.index + school.attempts;
+            const kind = stage.pool[index % stage.pool.length];
+            const bearing = (school.index % 2 ? -1 : 1) * Math.PI / 6;
+            const spot = spawnSite(player, kind, bearing + school.attempts * 0.17);
+            if (!spot) {
+                school.attempts++;
+                if (!count && school.attempts % 5 === 1) {
+                    player.onScreenDisplay.setActionBar("§bSea Sea §f• No room nearby. Swim a few blocks to give creatures space.");
+                }
+                continue;
+            }
+            school.attempts = 0;
             const mob = player.dimension.spawnEntity("seasea:" + kind, spot);
             mob.addTag(tag);
             swimmers.set(mob.id, { mob, player, born: now, stage: run.stage, ready: 0 });
-            school.index++;
+            school.index = index + 1;
             school.next = now + [80, 80, 60, 60, 40][run.stage];
         }
         for (const name of ["overworld", "nether", "the_end"]) {
