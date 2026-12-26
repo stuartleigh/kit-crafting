@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "seasea:puffer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/seasea_puffer"
+      },
+      "geometry": {
+        "default": "geometry.seasea.puffer"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "swim": "animation.seasea.puffer.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#ffbb21",
+        "overlay_color": "#fc7624"
+      }
+    }
+  }
+}

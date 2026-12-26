@@ -10,7 +10,7 @@ const { createCanvas } = createRequire(import.meta.url)("@napi-rs/canvas");
 const game = pathToFileURL(resolve(process.argv[2], "src") + "/");
 globalThis.document = { createElement: () => createCanvas(1, 1) };
 const { P, surface, box, bevel, oval, centered, random } = await import(new URL("pixel.js", game));
-const { sprite, bubble } = await import(new URL("sprites.js", game));
+const { sprite, bubble, pearl } = await import(new URL("sprites.js", game));
 const save = (g, path) => writeFileSync(path + ".png", g.canvas.toBuffer("image/png"));
 const json = (path, obj) => writeFileSync("sea_sea_rp/" + path + ".json", JSON.stringify(obj, null, 2) + "\n");
 const item = (g, name) => save(g, "sea_sea_rp/textures/items/seasea_" + name);
@@ -291,7 +291,7 @@ creature("follomanta",(c,part)=>{
         c(P.sand,x,17+4*h,0,3,2,3);
     }
 });
-json("animations/seasea.animation",{format_version:"1.8.0",animations});
+
 
 // Orthographic previews use the actual cube dimensions and UVs, including the
 // second layer of the skin. Rasterize the three visible faces with a depth buffer.
@@ -395,3 +395,162 @@ const skinView=ocean(390,310);
 skinView.drawImage(render(diver,7,-0.39),-47,4);
 skinView.drawImage(render(diver,7,Math.PI-0.39),137,4);
 enlarge(skinView,2,"artifacts/sea-sea-diver");
+
+
+// Wave creatures are built in block-sixteenths, with faces looking down -Z.
+const school = [];
+function enemy(id, name, build) {
+    creature(id, build);
+    school.push({ id, name, model: models.at(-1) });
+}
+function eyes(c, x, y, z, color=P.white, angry=false) {
+    for (const s of sides) {
+        c(P.ink,s*x,y,z,5,6,2);
+        c(color,s*x,y+1,z-1,4,4,1);
+        c(P.ink,s*(x-0.5),y+1,z-2,2,3,1);
+        c(P.white,s*x,y+3,z-2.6,1,1,1);
+        if (angry) {
+            c(P.ink,s*(x-1.5),y+4,z-2.3,3,1,1);
+            c(P.ink,s*(x+1),y+5,z-1.8,3,1,1);
+        }
+    }
+}
+function fins(c,part,base,light,y,z) {
+    for (const s of sides) {
+        part(s>0?"fin_l":"fin_r",[s*6,y,0],[0,s*24+"*math.sin(query.anim_time*410)",0]);
+        c(base,s*7,y,1,3,3,6);
+        c(light,s*8,y+2,1,2,1,5);
+    }
+    part("tail",[0,y,z],[0,"26*math.sin(query.anim_time*360)",0]);
+    for(let i=0;i<3;i++) c(i===2?light:base,0,y-i*2,z+i*2,3,4+4*i,3);
+}
+function teeth(c,z,y) {
+    c(P.ink,0,y,z-0.2,12,6,3);
+    for (const x of [-4,0,4]) {
+        c(P.white,x,y+5,z-2,3,1,2);
+        c(P.sand,x,y+3,z-2,1,2,1);
+        c(P.white,x+1,y,z-2,1,2,1);
+    }
+}
+enemy("puffer","Puffer",(c,part)=>{
+    c(P.orange,0,3,0,14,12,14);
+    c(P.gold,0,6,-1,15,9,13);
+    c(P.lemon,0,14,0,11,2,11);
+    c(P.sand,0,2,-2,11,5,12);
+    c(P.white,0,3,-8,9,2,1);
+    c(P.ink,0,6,-9,4,1,1);
+    for (const s of sides) {
+        c(P.rose,s*5,7,-8,3,1,1);
+        for (const z of [-4,1,5]) {
+            c(P.orange,s*5,15,z,2,3,2);
+            c(P.lemon,s*5,18,z,1,1,1);
+            c(P.orange,s*8,11,z,3,2,2);
+            c(P.lemon,s*10,11,z,1,2,1);
+            c(P.gold,s*5,1,z,2,3,2);
+        }
+    }
+    eyes(c,3.5,8,-8);
+    fins(c,part,P.rust,P.orange,6,7);
+});
+enemy("jelly","Jellyfish",(c,part)=>{
+    c(P.plum,0,8,0,14,4,14);
+    c(P.violet,0,10,0,16,6,16);
+    c(P.iris,0,13,0,15,5,15);
+    c(P.pink,0,16,0,13,4,13);
+    c(P.blush,0,20,0,9,1,9);
+    c(P.white,3,18,-6.7,4,1,1);
+    for (let i=-1;i<=1;i++) c(P.iris,i*5,9,-7,4,3,2);
+    for (const s of sides) {
+        c(P.ink,s*3,13,-8,2,4,1);
+        c(P.white,s*3,16,-8.6,1,1,1);
+        c(P.rose,s*5,12,-8,3,1,1);
+    }
+    c(P.wine,0,12,-8,2,2,1);
+    for (let i=0;i<5;i++) {
+        const x=i*3-6, z=i%2?3:-2;
+        part("stinger"+i,[x,10,z],[0,0,"19*math.sin(query.anim_time*220+"+i*60+")"]);
+        c(P.violet,x,4,z,2,6,2);
+        c(i%2?P.pink:P.iris,x+1,i%2?0:2,z,2,i%2?5:3,2);
+    }
+});
+enemy("snapper","Snapper",(c,part)=>{
+    c(P.cherry,0,2,0,11,11,16);
+    c(P.red,0,5,-1,13,9,16);
+    c(P.rose,0,11,0,10,4,13);
+    c(P.peach,0,14,0,6,1,9);
+    c(P.sand,0,1,-5,12,4,10);
+    for (let j=0;j<3;j++) c(P.rose,0,15,j*3,2,2+j,3);
+    teeth(c,-10,3);
+    eyes(c,3,9,-9,P.white,true);
+    fins(c,part,P.cherry,P.rose,6,8);
+});
+enemy("eel","Eel",(c,part)=>{
+    c(P.green,0,2,0,12,10,13);
+    c(P.jade,0,6,-1,13,7,13);
+    c(P.mint,0,12,0,10,2,11);
+    for (let i=0;i<3;i++) c(P.mint,0,13,-3+i*4,2,3,2);
+    teeth(c,-8,2);
+    c(P.mint,0,1,-7,10,2,6);
+    eyes(c,3,8,-8,P.lemon,true);
+    for (let i=0;i<6;i++) {
+        const z=7+i*4;
+        part("coil"+i,[0,7,5],[0,"12*math.sin(query.anim_time*310-"+i*27+")",0]);
+        c(i%2?P.green:P.teal,0,3+i/2,z,9-i,9-i,6);
+        c(P.jade,0,8,z,10-i,5-Math.floor(i/2),5);
+        c(P.mint,0,13-Math.floor(i/2),z,3,1,5);
+    }
+});
+enemy("crab","Crab",(c,part)=>{
+    c(P.wine,0,3,0,16,6,11);
+    c(P.red,0,5,0,17,6,12);
+    c(P.orange,0,7,-1,16,5,11);
+    c(P.peach,0,11,-1,13,1,10);
+    c(P.sand,0,4,-6,10,2,2);
+    c(P.ink,0,7,-7,6,1,1);
+    eyes(c,4,10,-5);
+    for (const s of sides) {
+        part(s>0?"claw_l":"claw_r",[s*6,7,0],[0,0,s*14+"*math.sin(query.anim_time*250)"]);
+        c(P.red,s*10,7,0,5,3,3);
+        c(P.cherry,s*13,8,-1,6,6,6);
+        c(P.orange,s*13,10,-2,6,4,6);
+        c(P.orange,s*15,13,-2,2,4,5);
+        c(P.lemon,s*15,16,-2,2,1,4);
+        c(P.orange,s*11,13,-2,2,3,4);
+        c(P.peach,s*15,11,-5,1,3,1);
+        for(let j=0;j<3;j++){
+            part("leg_"+(s>0?"l":"r")+j,[s*6,5,j*4-4],[0,0,s*12+"*math.sin(query.anim_time*320+"+j*150+")"]);
+            c(P.cherry,s*8,3,j*4-4,5,2,2);
+            c(P.orange,s*10,0,j*4-4,2,4,2);
+        }
+    }
+});
+enemy("angler","Angler",(c,part)=>{
+    c(P.plum,0,1,0,14,13,16);
+    c(P.violet,0,5,-1,16,10,15);
+    c(P.iris,0,13,-1,12,3,12);
+    teeth(c,-9,2);
+    c(P.cherry,0,2,-11,5,1,1);
+    eyes(c,3,8,-9,P.ice,true);
+    fins(c,part,P.violet,P.pink,6,8);
+    part("lure",[0,15,0],[0,0,"9*math.sin(query.anim_time*185)"]);
+    c(P.iris,0,15,0,2,7,2);
+    c(P.blush,0,21,-6,2,2,14);
+    c(P.iris,0,18,-13,2,4,2);
+    c(P.orange,0,15,-13,5,5,5);
+    c(P.lemon,0,16,-14,5,4,5);
+    c(P.white,1,18,-17,2,2,1);
+});
+const projectile = surface(16,16);
+pearl(projectile,7,7,0);
+save(projectile,"sea_sea_rp/textures/particle/seasea_pearl");
+json("animations/seasea.animation",{format_version:"1.8.0",animations});
+
+const reef=ocean(840,208);
+for (const [i,{id,name,model}] of school.entries()) {
+    const x=70+i*140;
+    const scale=[5.1,4.8,5.2,3.95,3.65,4.2][i];
+    reef.drawImage(render(model,scale,id==="eel"?0.87:0.52),x-150-(id==="eel"?29:4),-130);
+    centered(reef,name.toUpperCase(),x,143,P.foam,2);
+    sprite(reef,id,x,177);
+}
+enlarge(reef,2,"site/sea-sea-creatures");

@@ -9,7 +9,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Kit Crafting | Battleaxes, recipes, Chaos Crafting Table and Netherite Stairs | `kit_crafting_bp/`, `kit_crafting_rp/` |
 | Horror Kids | Blantern, Toorantula Teerantula, the Kraken boss and The Light Saver | `horror_kids_bp/`, `horror_kids_rp/` |
 | [Sea Horror Kids](#sea-horror-kids) | Grabaneeta Fabaneeta and El Gran Maja | `sea_horror_kids_bp/`, `sea_horror_kids_rp/` |
-| [Sea Sea](#sea-sea) | Five underwater bosses, the Bubble Gun, Diving Helmet and diver skin | `sea_sea_bp/`, `sea_sea_rp/`, `sea_sea_skins/` |
+| [Sea Sea](#sea-sea) | Six sea creatures, five underwater bosses, the Bubble Gun, Diving Helmet and diver skin | `sea_sea_bp/`, `sea_sea_rp/`, `sea_sea_skins/` |
 | Cat in the Hat: Deep Down Secrets | The Cat points by day and hunts players at night | `deep_down_secrets_bp/`, `deep_down_secrets_rp/` |
 | Cat In the Hat: Horror Server | Kit’s scary Cat, Thing 1 and Thing 2 | `horror_server_bp/`, `horror_server_rp/` |
 | Poppy Playtime Kit Version | PJ Pug-a-Pillar, both CatNaps, both Doeys, The Prototype, Kissy Missy, Huggy Wuggy, both versions of Mommy Long Legs, Miss Delight, The Doctor, Yarnaby, Bobby BearHug and DogDay | `poppy_playtime_kit_bp/`, `poppy_playtime_kit_rp/` |
@@ -361,9 +361,9 @@ with Pillow installed.
 
 ![The diver and the five bosses in campaign order](site/sea-sea.png)
 
-Open **Sea-Sea-1.0.0.mcaddon** in Minecraft Education 26.32 and activate **Sea Sea**
+Open **Sea-Sea-1.1.0.mcaddon** in Minecraft Education 26.32 and activate **Sea Sea**
 and **Sea Sea Resources** in a world. Play in Survival near an ocean. Import the
-separate **Sea-Sea-SKINS-1.0.0.mcpack** and choose **Sea Sea Diver** in the skin
+separate **Sea-Sea-SKINS-1.1.0.mcpack** and choose **Sea Sea Diver** in the skin
 picker if you want the matching suit. The skin is cosmetic.
 
 Start with a Bubble Gun and Diving Helmet. If you already wear a helmet, swap
@@ -371,12 +371,24 @@ it for the Diving Helmet in your inventory to breathe underwater. Aim and press
 Use (right-click or **Fire bubble**) to shoot. The gun has unlimited shots, a
 28-block range and a half-second cooldown. Hold it to see your progress.
 
-Kill any mix of cod, salmon, pufferfish and tropical fish. Each goal summons one
+![All six creatures and their original sprites](site/sea-sea-creatures.png)
+
+Dive into open water to start a wave. The first creature arrives after a few
+seconds, with up to three at once per diver. In Coral Reef, watch for spiny
+**puffers**, drifting **jellyfish** and **snappers** that lock on and charge.
+Glowcap Grotto adds **eels** that coil and dash, **crabs** that bounce faster
+after a hit, and **anglers** that flash their lure before firing a pearl. Pop
+the pearl with your Bubble Gun or hide behind cover. Later stages mix these
+creatures in faster waves. For practice, search Creative for **Sea Sea** and
+use any of the six spawn eggs underwater, even after victory.
+
+Each monster you defeat counts toward your goal. Cod, salmon, pufferfish and
+tropical fish still count too. Reaching the goal clears your wave and summons one
 boss near you in open water. Look for a spot at least three blocks deep with
 room to swim. The stages follow the [original Sea Sea game](https://stuartleigh.github.io/sea-sea/)
 in your own ocean. You can stay in the same biome for all five.
 
-| Stage | Fish | Boss | Dodge | Core | Damage after pickup |
+| Stage | Kills | Boss | Dodge | Core | Damage after pickup |
 | --- | ---: | --- | --- | --- | ---: |
 | Coral Reef | 5 | Grabalita Fabalita | Swim sideways out of the chain | Chain | 6 |
 | Glowcap Grotto | 7 | Swaptopus | Leave the green ring before the tentacles strike | Kelp | 8 |

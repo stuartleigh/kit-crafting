@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registerSeaSea } from "../sea_sea_bp/scripts/game.js";
-import { read, gun, helmet, stages, damage } from "../sea_sea_bp/scripts/campaign.js";
+import { read, save, gun, helmet, stages, damage } from "../sea_sea_bp/scripts/campaign.js";
 
 const json = path => JSON.parse(readFileSync(new URL("../sea_sea_" + path, import.meta.url)));
 class ItemStack {
@@ -19,12 +19,16 @@ function game() {
         getBlock() { return { typeId: "minecraft:water", isLiquid: this.open }; },
         getBlockFromRay: () => undefined,
         spawnParticle: (id, point) => particles.push({ id, point }),
-        getEntities: () => [...mobs.values()],
+        getEntities: ({ families }) => [...mobs.values()].filter(m => families.includes(m.family)),
         spawnEntity(typeId, location) {
             const props = json("bp/entities/" + typeId.split(":")[1] + ".json")["minecraft:entity"].components;
             const health = { currentValue: props["minecraft:health"].value, effectiveMax: props["minecraft:health"].max };
             const mob = {
-                id: "boss" + serial++, typeId, location, dimension, isValid: true,
+                id: "mob" + serial++, typeId, location, dimension, isValid: true,
+                family: props["minecraft:type_family"].family[0],
+                tags: new Set(),
+                addTag(tag) { this.tags.add(tag); },
+                hasTag(tag) { return this.tags.has(tag); },
                 hasComponent: key => key === "minecraft:health",
                 getComponent: () => health,
                 tryTeleport(point) { this.location = point; return true; },
@@ -34,6 +38,7 @@ function game() {
                     if (health.currentValue > 0) return;
                     onDeath({ deadEntity: mob, damageSource });
                     this.remove();
+                    if (!props["minecraft:loot"]) return;
                     const loot = json("bp/" + props["minecraft:loot"].table);
                     this.drop = new ItemStack(loot.pools[0].entries[0].name);
                 },
@@ -59,7 +64,7 @@ function game() {
             entityDie: { subscribe: fn => onDeath = fn },
         },
     };
-    registerSeaSea({ system, world, ItemStack, EquipmentSlot: { Head: "head", Mainhand: "hand" }, EntityDamageCause: { entityAttack: "attack" } });
+    registerSeaSea({ system, world, ItemStack, GameMode: { Spectator: "Spectator" }, EquipmentSlot: { Head: "head", Mainhand: "hand" }, EntityDamageCause: { entityAttack: "attack", magic: "magic" } });
     function join(head) {
         const inventory = [], props = new Map(), titles = [], effects = [];
         const gear = {
@@ -69,7 +74,7 @@ function game() {
         const container = { size: 36, getItem: i => inventory[i], setItem: (i,item) => inventory[i] = item,
             addItem(item) { inventory.push(item); } };
         const p = {
-            typeId: "minecraft:player", location: { x:0, y:50, z:0 }, dimension, isInWater: true, isValid: true,
+            id: "p" + players.length, getGameMode: () => "Survival", typeId: "minecraft:player", location: { x:0, y:50, z:0 }, dimension, isInWater: true, isValid: true,
             selectedSlotIndex: 0, inventory, gear, titles, effects, hits: [], taken: [], impulses: [],
             getDynamicProperty: id => props.get(id), setDynamicProperty: (id,value) => props.set(id,value),
             getComponent: key => ({ "minecraft:inventory": { container }, "minecraft:equippable": gear, "minecraft:health": { currentValue: 20 } })[key],
@@ -118,6 +123,7 @@ test("Sea Sea gives a persistent kit, respects existing armor and only renews ai
 test("Sea Sea plays through all five real loot tables, attack patterns, upgrades and the final win", () => {
     const { join, tick, mobs, particles } = game();
     const p = join(), friend = join();
+    friend.isInWater = false;
     for (const [i,stage] of stages.entries()) {
         const before = p.taken.length;
         for (let k=0; k<stage.goal-1; k++) p.kill(["minecraft:salmon","minecraft:tropicalfish","minecraft:pufferfish"][k%3]);
@@ -165,6 +171,7 @@ test("Sea Sea defers spawning, retries abandoned fights and tracks each diver in
     p.kill("minecraft:squid");
     p.kill("minecraft:cod", { typeId:"minecraft:drowned" });
     assert.equal(read(p).kills, 0);
+    q.isInWater = false;
     p.isInWater = false;
     for(let i=0;i<5;i++) p.kill();
     tick();
@@ -181,6 +188,7 @@ test("Sea Sea defers spawning, retries abandoned fights and tracks each diver in
     assert.ok(!mobs.has(first));
     assert.equal(mobs.size, 1);
     assert.equal(read(p).kills, 5);
+    q.isInWater = true;
     for(let i=0;i<5;i++) q.kill();
     tick();
     assert.equal(mobs.size, 2);
@@ -231,4 +239,111 @@ test("Sea Sea requires a clear arena and lets divers dodge the telegraphed chain
     tick(28);
     assert.deepEqual(p.taken, []);
     assert.deepEqual(p.impulses, []);
+});
+
+test("all five original schools arrive in order and vanquishing each species advances the diver", () => {
+    const pools = [
+        ["puffer","jelly","snapper"], ["eel","crab","angler"], ["jelly","crab","eel","snapper"],
+        ["angler","snapper","puffer","crab","eel"], ["snapper","eel","crab","angler","puffer"],
+    ];
+    for (const [stage, pool] of pools.entries()) {
+        const { join, tick, mobs } = game();
+        const p = join();
+        save(p, { stage, tier:stage, kills:0 });
+        tick(60);
+        for (const [i, kind] of pool.entries()) {
+            assert.equal(mobs.size, 1);
+            const mob = [...mobs.values()][0];
+            assert.equal(mob.typeId,"seasea:"+kind);
+            p.hits = [{ entity:mob, distance:9 }];
+            p.shoot();
+            if (stage < 2 && ["puffer","crab","angler"].includes(kind)) assert.equal(mob.isValid, true);
+            if (mob.isValid) p.shoot();
+            assert.equal(mob.isValid, false);
+            assert.equal(read(p).kills, i+1);
+            tick([80,80,60,60,40][stage]);
+        }
+    }
+});
+
+test("schools stop on land, clear on boss entry, and cannot count collisions as kills", () => {
+    const { join, tick, mobs, dimension } = game();
+    const p = join();
+    p.isInWater = false;
+    tick(80);
+    assert.equal(mobs.size,0);
+    p.isInWater = true;
+    dimension.open = false;
+    tick(80);
+    assert.equal(mobs.size,0);
+    dimension.open = true;
+    tick();
+    const first = [...mobs.values()][0];
+    first.location = { ...p.location };
+    tick(2);
+    assert.deepEqual(p.taken,[2]);
+    assert.equal(read(p).kills,0);
+    tick(78);
+    assert.equal(mobs.size,1);
+    for (let i=0;i<5;i++) p.kill();
+    tick(20);
+    assert.deepEqual([...mobs.values()].map(m => m.typeId),["seasea:grabalita"]);
+    tick(120);
+    assert.equal(mobs.size,1);
+});
+
+test("anglers fire one traveling pearl that can hit, be shot down, or be blocked by cover", () => {
+    for (const choice of ["hit","shoot","cover"]) {
+        const { join, tick, dimension, particles } = game();
+        const p = join();
+        const angler = dimension.spawnEntity("seasea:angler",{x:10,y:50,z:0});
+        tick(64);
+        assert.ok(particles.some(fx => fx.id === "seasea:pearl"));
+        assert.equal(p.taken.length,0);
+        tick(6);
+        if (choice === "shoot") {
+            p.hits = [{entity:angler, distance:7}];
+            const last = particles.at(-1).point;
+            const dy = last.y-p.getHeadLocation().y;
+            p.getViewDirection = () => ({x:last.x/Math.hypot(last.x,dy),y:dy/Math.hypot(last.x,dy),z:0});
+            p.shoot();
+            assert.equal(angler.getComponent().currentValue,12);
+            assert.equal(particles.at(-1).id,"seasea:bubble");
+        }
+        if (choice === "cover") dimension.getBlockFromRay = () => ({});
+        tick(42);
+        assert.deepEqual(p.taken,choice==="hit"?[3]:[]);
+    }
+});
+
+test("wounded crabs accelerate and a snapper cannot turn halfway through a charge", () => {
+    const { join, tick, dimension } = game();
+    const player = join();
+    const crab = dimension.spawnEntity("seasea:crab",{x:9,y:50,z:0});
+    const snapper = dimension.spawnEntity("seasea:snapper",{x:4,y:50,z:0});
+    tick(20);
+    const speed = 9-crab.location.x;
+    const x = crab.location.x;
+    crab.applyDamage(4,{});
+    tick(2);
+    assert.ok(x-crab.location.x > speed*1.4);
+    player.location.z = 2;
+    tick(4);
+    assert.equal(snapper.location.z,0);
+});
+
+test("victory stops waves but a Creative egg can still start a practice fight", () => {
+    const { join, tick, dimension, mobs } = game();
+    const player = join();
+    save(player, { stage:5, kills:0, tier:5 });
+    tick(200);
+    assert.equal(mobs.size,0);
+    const eel = dimension.spawnEntity("seasea:eel",{x:7,y:50,z:0});
+    tick(40);
+    assert.ok(eel.location.x < 5);
+    player.hits = [{ entity:eel, distance:4 }];
+    player.shoot();
+    assert.equal(mobs.size,0);
+    assert.equal(read(player).stage,5);
+    assert.equal(read(player).kills,0);
 });

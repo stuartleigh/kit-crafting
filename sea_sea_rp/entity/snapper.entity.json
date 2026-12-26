@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "seasea:snapper",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/seasea_snapper"
+      },
+      "geometry": {
+        "default": "geometry.seasea.snapper"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "swim": "animation.seasea.snapper.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#e53648",
+        "overlay_color": "#ffa385"
+      }
+    }
+  }
+}

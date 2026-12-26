@@ -32,7 +32,7 @@ export function giveKit(player, { ItemStack, EquipmentSlot }) {
     if (head?.typeId !== helmet && findSlot(bag, helmet) < 0) give(helmet);
     if (!player.getDynamicProperty("seasea:run")) {
         save(player, run);
-        player.sendMessage("§bSea Sea §f• Wear the Diving Helmet. Aim and use the Bubble Gun on cod, salmon, pufferfish or tropical fish. Defeat five bosses!");
+        player.sendMessage("§bSea Sea §f• Wear the Diving Helmet. Use the Bubble Gun on Sea Sea monsters or fish. Shoot incoming pearls to pop them! Defeat five bosses!");
         if (head && head.typeId !== helmet) player.sendMessage("Your helmet slot was full. Equip the Diving Helmet before diving.");
     }
     player.onScreenDisplay.setActionBar(progress(run));
@@ -76,7 +76,7 @@ function upgrade(player, run, bag, slot, tier) {
 
 /** @param {import("@minecraft/server").ItemComponentUseEvent} event
  * @param {typeof import("@minecraft/server")} server */
-export function fire({ source, itemStack }, { EntityDamageCause, world }) {
+export function fire({ source, itemStack }, { EntityDamageCause, world }, intercept) {
     const run = read(source);
     if (source.isSneaking && run.stage > run.tier && world.getAbsoluteTime() >= run.recoverAt) {
         const bag = source.getComponent("minecraft:inventory").container;
@@ -93,10 +93,12 @@ export function fire({ source, itemStack }, { EntityDamageCause, world }) {
     const hit = source.getEntitiesFromViewDirection(options)
         .filter(({ entity, distance }) => distance <= end && entity.typeId !== "minecraft:player" && entity.hasComponent("minecraft:health"))
         .sort((a, b) => a.distance - b.distance)[0];
-    const length = hit?.distance ?? end;
+    const limit = hit?.distance ?? end;
+    const pearl = intercept(source.dimension, origin, dir, limit);
+    const length = pearl ?? limit;
     for (let t = 0.65; t < length; t += 0.75) {
         source.dimension.spawnParticle("seasea:bubble", { x: origin.x + dir.x * t, y: origin.y + dir.y * t, z: origin.z + dir.z * t });
     }
     source.playSound("seasea.pop", { pitch: 1 + run.tier * 0.08 });
-    hit?.entity.applyDamage(damage[run.tier], { cause: EntityDamageCause.entityAttack, damagingEntity: source });
+    if (pearl === undefined) hit?.entity.applyDamage(damage[run.tier], { cause: EntityDamageCause.entityAttack, damagingEntity: source });
 }

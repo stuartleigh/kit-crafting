@@ -1,13 +1,15 @@
 import { countFish, fish, stages, victory } from "./campaign.js";
 import { fire, giveKit, refresh } from "./equipment.js";
+import { waves } from "./waves.js";
 import { encounters } from "./encounters.js";
 
 /** @param {typeof import("@minecraft/server")} server */
 export function registerSeaSea(server) {
     const { system, world } = server;
+    const intercept = waves(server);
     system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
         itemComponentRegistry.registerCustomComponent("seasea:shoot", {
-            onUse: event => fire(event, server),
+            onUse: event => fire(event, server, intercept),
         });
     });
 

@@ -1,12 +1,20 @@
 export const stages = [
-    { id: "grabalita", name: "Grabalita Fabalita", place: "Coral Reef", goal: 5, core: "Chain", warning: "Chain! Dodge sideways!" },
-    { id: "swaptopus", name: "Swaptopus", place: "Glowcap Grotto", goal: 7, core: "Kelp", warning: "Tentacles! Leave the green ring!" },
-    { id: "borbalimpa", name: "Borbalimpa Bambalimpa", place: "Wreck Cove", goal: 9, core: "Pearl", warning: "Bubble trap! Swim clear!" },
-    { id: "shampafymalimpa", name: "Shampafymalimpa", place: "Starfall Deep", goal: 11, core: "Star", warning: "Eye pull! Swim away!" },
-    { id: "follomanta", name: "Follomanta", place: "Lava Trench", goal: 13, core: "Lava", warning: "Eruption! Leave the lava ring!" },
+    { id: "grabalita", pool: ["puffer", "jelly", "snapper"],
+       name: "Grabalita Fabalita", place: "Coral Reef", goal: 5, core: "Chain", warning: "Chain! Dodge sideways!" },
+    { id: "swaptopus", pool: ["eel", "crab", "angler"],
+       name: "Swaptopus", place: "Glowcap Grotto", goal: 7, core: "Kelp", warning: "Tentacles! Leave the green ring!" },
+    { id: "borbalimpa", pool: ["jelly", "crab", "eel", "snapper"],
+       name: "Borbalimpa Bambalimpa", place: "Wreck Cove", goal: 9, core: "Pearl", warning: "Bubble trap! Swim clear!" },
+    { id: "shampafymalimpa", pool: ["angler", "snapper", "puffer", "crab", "eel"],
+       name: "Shampafymalimpa", place: "Starfall Deep", goal: 11, core: "Star", warning: "Eye pull! Swim away!" },
+    { id: "follomanta", pool: ["snapper", "eel", "crab", "angler", "puffer"],
+       name: "Follomanta", place: "Lava Trench", goal: 13, core: "Lava", warning: "Eruption! Leave the lava ring!" },
 ];
 
-export const fish = new Set(["minecraft:cod", "minecraft:salmon", "minecraft:pufferfish", "minecraft:tropicalfish"]);
+export const fish = new Set([
+    "minecraft:cod", "minecraft:salmon", "minecraft:pufferfish", "minecraft:tropicalfish",
+    ...stages.flatMap(stage => stage.pool.map(kind => "seasea:" + kind)),
+]);
 export const gun = "seasea:bubble_gun";
 export const helmet = "seasea:diving_helmet";
 export const damage = [4, 6, 8, 10, 12, 16];
@@ -22,7 +30,7 @@ export function save(player, run) {
 export function progress(run) {
     const stage = stages[run.stage];
     if (!stage) return "§6Sea Sea complete! §fFollomanta defeated";
-    const goal = run.kills < stage.goal ? run.kills + "/" + stage.goal + " fish"
+    const goal = run.kills < stage.goal ? run.kills + "/" + stage.goal + " defeated"
         : run.boss ? stage.name : "Swim into open water";
     return "§b" + stage.place + "  §f" + goal;
 }

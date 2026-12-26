@@ -100,14 +100,25 @@ class PackTests(unittest.TestCase):
         with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
             atlas = json.loads(rp.read("textures/item_texture.json"))["texture_data"]
             clips = json.loads(rp.read("animations/seasea.animation.json"))["animations"]
-            self.assertEqual(len(clips), 5)
+            bosses = ("grabalita", "swaptopus", "borbalimpa", "shampafymalimpa", "follomanta")
+            enemies = ("puffer", "jelly", "snapper", "eel", "crab", "angler")
+            self.assertEqual(len(clips), len(bosses + enemies))
             self.assertTrue(rp.read("sounds/seasea/pop.ogg").startswith(b"OggS"))
-            for name in ("grabalita", "swaptopus", "borbalimpa", "shampafymalimpa", "follomanta"):
+            labels = rp.read("texts/en_US.lang").decode()
+            for name in bosses + enemies:
                 entity = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]
                 client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
                 self.assertEqual(entity["description"]["identifier"], client["identifier"])
-                loot = json.loads(bp.read(entity["components"]["minecraft:loot"]["table"]))
-                self.assertEqual(loot["pools"][0]["entries"][0]["name"], f"seasea:{name}_core")
+                if name in bosses:
+                    loot = json.loads(bp.read(entity["components"]["minecraft:loot"]["table"]))
+                    self.assertEqual(loot["pools"][0]["entries"][0]["name"], f"seasea:{name}_core")
+                else:
+                    self.assertTrue(entity["description"]["is_spawnable"])
+                    self.assertIn("spawn_egg", client)
+                    self.assertIn(f"item.spawn_egg.entity.seasea:{name}.name=", labels)
+                    self.assertIn("seasea_enemy", entity["components"]["minecraft:type_family"]["family"])
+                    self.assertNotIn("minecraft:boss", entity["components"])
+                    self.assertNotIn("minecraft:loot", entity["components"])
                 self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
                 geo = json.loads(rp.read(f"models/entity/{name}.geo.json"))["minecraft:geometry"][0]
                 self.assertEqual(geo["description"]["identifier"], client["geometry"]["default"])
@@ -118,7 +129,7 @@ class PackTests(unittest.TestCase):
                 self.assertIn(entry["textures"] + ".png", rp.namelist())
                 item = json.loads(bp.read("items/" + key.removeprefix("seasea_") + ".json"))["minecraft:item"]
                 self.assertEqual(item["components"]["minecraft:icon"]["textures"]["default"], key)
-            for fx in ("bubble", "lava", "kelp", "chain", "star"):
+            for fx in ("bubble", "lava", "kelp", "chain", "star", "pearl"):
                 desc = json.loads(rp.read(f"particles/{fx}.particle.json"))["particle_effect"]["description"]
                 self.assertIn(desc["basic_render_parameters"]["texture"] + ".png", rp.namelist())
         with ZipFile(self.root / "_site/Sea-Sea-SKINS.mcpack") as skins:
