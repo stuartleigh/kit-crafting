@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kit of Kitten",
+    "description": "Jumbo Josh, Hijacked BanBan and Zolfius \u2022 Use their spawn eggs in Creative.",
+    "uuid": "26aa4973-7d45-4d54-b78e-5424f675e8ef",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "af229894-9b56-41c3-bc54-c486d36549e0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d245d25c-08d0-4a15-8cc4-e4bb92a12abe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

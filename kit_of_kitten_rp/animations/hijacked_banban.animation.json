@@ -1,0 +1,56 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.kit_of_kitten.hijacked_banban.idle": {
+      "loop": true,
+      "bones": {
+        "torso": { "position": [0, "0.24 * math.sin(query.life_time * 112)", 0] },
+        "head": { "rotation": ["math.clamp(query.target_x_rotation, -16, 16)", "math.clamp(query.target_y_rotation, -35, 35)", "4 * math.sin(query.life_time * 70)"] },
+        "jaw": { "rotation": ["3 + 3 * math.sin(query.life_time * 112)", 0, 0] },
+        "tongue_tip": { "rotation": ["6 * math.sin(query.life_time * 156)", 0, "10 * math.sin(query.life_time * 123)"] }
+      }
+    },
+    "animation.kit_of_kitten.hijacked_banban.walk": {
+      "loop": true,
+      "bones": {
+        "torso": { "rotation": [6, "7 * variable.stride", "2 * variable.stride"] },
+        "head": { "rotation": [-5, "-7 * variable.stride", 0] },
+        "right_arm": { "rotation": ["22 * variable.stride", 0, 2] },
+        "left_arm": { "rotation": ["-22 * variable.stride", 0, -2] },
+        "right_forearm": { "rotation": ["-12 + 6 * variable.stride", 0, 0] },
+        "left_forearm": { "rotation": ["-12 - 6 * variable.stride", 0, 0] },
+        "right_leg": { "rotation": ["-29 * variable.stride", 0, 0] },
+        "left_leg": { "rotation": ["29 * variable.stride", 0, 0] },
+        "tongue_tip": { "rotation": [0, 0, "-16 * variable.stride"] }
+      }
+    },
+    "animation.kit_of_kitten.hijacked_banban.lash": {
+      "animation_length": 1.0,
+      "bones": {
+        "torso": { "rotation": { "0.0": [0,0,0], "0.32": [-14,0,0], "0.5": [43,0,0], "0.59": [41,0,0], "0.8": [10,0,0], "1.0": [0,0,0] } },
+        "head": { "rotation": { "0.0": [0,0,0], "0.32": [-9,0,-10], "0.5": [-24,0,0], "0.62": [-22,0,0], "0.8": [4,0,4], "1.0": [0,0,0] } },
+        "jaw": { "rotation": { "0.0": [0,0,0], "0.32": [19,0,0], "0.5": [22,0,0], "0.65": [20,0,0], "0.8": [-7,0,0], "1.0": [0,0,0] } },
+        "tongue": {
+          "rotation": { "0.0": [0,0,0], "0.32": [-6,9,0], "0.5": [-15,-10,0], "0.59": [-11,-10,0], "0.8": [0,0,0], "1.0": [0,0,0] },
+          "scale": { "0.0": [1,1,1], "0.32": [1,1,0.8], "0.5": [0.86,0.82,2.15], "0.59": [0.9,0.82,2], "0.8": [1,1,1], "1.0": [1,1,1] }
+        },
+        "tongue_tip": { "rotation": { "0.0": [0,0,0], "0.32": [21,0,-14], "0.5": [-66,0,-18], "0.59": [-49,0,-18], "0.8": [17,0,7], "1.0": [0,0,0] } },
+        "right_arm": { "rotation": { "0.0": [0,0,0], "0.32": [-39,0,30], "0.5": [11,0,14], "0.68": [16,0,9], "1.0": [0,0,0] } },
+        "left_arm": { "rotation": { "0.0": [0,0,0], "0.32": [-39,0,-30], "0.5": [11,0,-14], "0.68": [16,0,-9], "1.0": [0,0,0] } }
+      }
+    },
+    "animation.kit_of_kitten.hijacked_banban.swipe": {
+      "animation_length": 1.0,
+      "bones": {
+        "torso": { "rotation": { "0.0": [0,0,0], "0.32": [-8,-31,6], "0.5": [27,22,-4], "0.62": [29,35,-6], "1.0": [0,0,0] } },
+        "head": { "rotation": { "0.0": [0,0,0], "0.32": [9,31,4], "0.5": [-16,-20,0], "0.62": [-16,-32,0], "1.0": [0,0,0] } },
+        "left_arm": { "rotation": { "0.0": [0,0,0], "0.32": [-96,-35,-10], "0.5": [-52,11,0], "0.62": [-43,39,4], "1.0": [0,0,0] } },
+        "left_forearm": { "rotation": { "0.0": [0,0,0], "0.32": [-49,0,-12], "0.5": [-19,6,0], "0.62": [-25,15,0], "1.0": [0,0,0] } },
+        "left_hand": { "rotation": { "0.0": [0,0,0], "0.32": [28,0,0], "0.5": [-13,0,10], "0.62": [-23,0,9], "1.0": [0,0,0] } },
+        "right_arm": { "rotation": { "0.0": [0,0,0], "0.32": [-44,9,0], "0.5": [17,0,15], "0.68": [20,0,14], "1.0": [0,0,0] } },
+        "jaw": { "rotation": { "0.0": [0,0,0], "0.32": [6,0,0], "0.5": [16,0,0], "1.0": [0,0,0] } },
+        "tongue_tip": { "rotation": { "0.0": [0,0,0], "0.32": [0,0,20], "0.5": [12,0,-32], "0.65": [0,0,-12], "1.0": [0,0,0] } }
+      }
+    }
+  }
+}

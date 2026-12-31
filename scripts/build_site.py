@@ -13,7 +13,7 @@ def build_site(root=ROOT):
     template = (root / "site/index.html").read_text()
     for image in ("blantern.png", "sea-horror-kids.png", "sea-sea.png", "sea-sea-creatures.png", "grabaneeta-fabaneeta.png", "horror-server-lineup.jpg",
                   "harry-disease.png", "folklore-legends.png", "kit-pop.png",
-                  "world-of-minecraft.png", "hatted-guest.png"):
+                  "world-of-minecraft.png", "hatted-guest.png", "kit-of-kitten.png"):
         shutil.copyfile(root / "site" / image, site / image)
     preview = "grabaneeta-break-free.mp4"
     shutil.copyfile(root / "artifacts" / preview, site / preview)

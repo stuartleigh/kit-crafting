@@ -72,7 +72,7 @@ class PackTests(unittest.TestCase):
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
                                         "horror-server", "poppy-playtime-kit-version", "harry-disease",
                                         "folklore-legends", "kit-pop-demon-hunters", "world-of-minecraft",
-                                        "hatted-guest", "sea-horror-kids", "sea-sea"})
+                                        "hatted-guest", "sea-horror-kids", "sea-sea", "kit-of-kitten"})
         self.assertEqual(len(skin_links), sum(mod.has_skins for mod in MODS))
         self.assertEqual(len(downloads), len(MODS) + len(skin_links))
         self.assertEqual(len(links), len(MODS))
@@ -93,6 +93,136 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(skin_link["download"], target.path)
                 self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
                 self.assertEqual(skins["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
+
+    def test_kit_of_kitten_release(self):
+        mod = next(m for m in MODS if m.id == "kit-of-kitten")
+        self.assertEqual(mod.tag(self.root), "kit-of-kitten-v" + mod.version(self.root))
+        site = self.root / "_site"
+        self.assertIn('id="kit-of-kitten"', (site / "index.html").read_text())
+        self.assertEqual((site / "kit-of-kitten.png").read_bytes(), (self.root / "site/kit-of-kitten.png").read_bytes())
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            self.assertEqual(bp.read("pack_icon.png"), rp.read("pack_icon.png"))
+            self.assertTrue(bp.read("pack_icon.png").startswith(b"\x89PNG"))
+
+    def test_jumbo_josh_egg_and_combat(self):
+        self.check_kit_of_kitten_mob("jumbo_josh", "Jumbo Josh", 40, 5,
+                                     {"hook": "right_arm", "slam": "right_arm"})
+
+    def test_hijacked_banban_egg_and_combat(self):
+        self.check_kit_of_kitten_mob("hijacked_banban", "Hijacked BanBan", 30, 2,
+                                     {"lash": "tongue", "swipe": "left_hand"})
+
+    def test_zolfius_egg_and_combat(self):
+        self.check_kit_of_kitten_mob("zolfius", "Zolfius", 40, 20,
+                                     {"dive": "head", "sweep": "head"}, movement="hover")
+
+    def test_zolfius_drifts_low_without_walking(self):
+        mod = next(m for m in MODS if m.id == "kit-of-kitten")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            components = json.loads(bp.read("entities/zolfius.json"))["minecraft:entity"]["components"]
+            client = json.loads(rp.read("entity/zolfius.entity.json"))["minecraft:client_entity"]["description"]
+            clips = json.loads(rp.read("animations/zolfius.animation.json"))["animations"]
+
+        self.assertFalse(components["minecraft:physics"]["has_gravity"])
+        self.assertIn("minecraft:can_fly", components)
+        self.assertIn("minecraft:movement.hover", components)
+        self.assertTrue(components["minecraft:navigation.hover"]["can_path_from_air"])
+        self.assertTrue(0 < components["minecraft:flying_speed"]["value"] <= 0.1)
+        hover = components["minecraft:behavior.random_hover"]
+        self.assertGreater(hover["xz_dist"], 0)
+        self.assertLessEqual(hover["hover_height"][1], 1)
+        self.assertGreater(hover["priority"], components["minecraft:behavior.delayed_attack"]["priority"])
+        for key in ("navigation.walk", "movement.basic", "behavior.random_stroll", "jump.static"):
+            self.assertNotIn("minecraft:" + key, components)
+        self.assertIn("hover", client["scripts"]["animate"])
+        bob = clips[client["animations"]["hover"]]
+        self.assertTrue(bob["loop"])
+        self.assertIn("query.life_time", bob["bones"]["base"]["position"][1])
+
+    def check_kit_of_kitten_mob(self, mob, label, health, damage, attacks, movement="walk"):
+        mod = next(m for m in MODS if m.id == "kit-of-kitten")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            self.assertFalse(any(p.startswith(("spawn_rules/", "scripts/")) for p in bp.namelist()))
+            actor = json.loads(bp.read(f"entities/{mob}.json"))["minecraft:entity"]
+            client = json.loads(rp.read(f"entity/{mob}.entity.json"))["minecraft:client_entity"]["description"]
+            identifier = f"kit_of_kitten:{mob}"
+            self.assertEqual(actor["description"]["identifier"], identifier)
+            self.assertTrue(actor["description"]["is_spawnable"])
+            self.assertTrue(actor["description"]["is_summonable"])
+            self.assertEqual(client["identifier"], identifier)
+            self.assertIn("spawn_egg", client)
+            self.assertIn(f"item.spawn_egg.entity.{identifier}.name={label} Spawn Egg",
+                          rp.read("texts/en_US.lang").decode())
+            self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
+            geo, = json.loads(rp.read(f"models/entity/{mob}.geo.json"))["minecraft:geometry"]
+            self.assertEqual(geo["description"]["identifier"], client["geometry"]["default"])
+            clips = json.loads(rp.read(f"animations/{mob}.animation.json"))["animations"]
+            controllers = json.loads(rp.read(f"animation_controllers/{mob}.json"))["animation_controllers"]
+
+        components = actor["components"]
+        self.assertEqual(components["minecraft:health"], {"value": health, "max": health})
+        self.assertEqual(components["minecraft:attack"]["damage"], damage)
+        attack = components["minecraft:behavior.delayed_attack"]
+        speed = components["minecraft:movement"]["value"] * attack["speed_multiplier"]
+        self.assertTrue(0 < speed < 0.2)
+        hit = str(attack["attack_duration"] * attack["hit_delay_pct"])
+        bindings = client["animations"]
+        self.assertIn("combat", client["scripts"]["animate"])
+        controller = controllers[bindings["combat"]]
+        states = controller["states"]
+        ready = controller["initial_state"]
+        bones = {b["name"] for b in geo["bones"]}
+        for name in ("idle", movement, *attacks):
+            clip = clips[bindings[name]]
+            self.assertLessEqual(set(clip["bones"]), bones)
+            if name in attacks:
+                self.assertEqual(states[ready]["transitions"], [{name: "query.is_delayed_attacking"}])
+                self.assertEqual(states[name]["animations"], [name])
+                self.assertEqual(clip["animation_length"], attack["attack_duration"])
+                self.assertIn(hit, clip["bones"][attacks[name]]["rotation"])
+                ready, = states[name]["transitions"][0]
+                self.assertEqual(states[name]["transitions"][0][ready], "!query.is_delayed_attacking")
+        self.assertEqual(ready, controller["initial_state"])
+
+    def test_kit_of_kitten_targets(self):
+        mod = next(m for m in MODS if m.id == "kit-of-kitten")
+        with self.packed(mod, "bp") as bp:
+            mobs = [json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]["components"]
+                    for name in ("jumbo_josh", "hijacked_banban", "zolfius")]
+        nearest = "minecraft:behavior.nearest_attackable_target"
+        for mob in mobs:
+            self.assertEqual(mobs[0][nearest], mob[nearest])
+            self.assertNotIn("minecraft:behavior.hurt_by_target", mob)
+        rule, = mobs[0][nearest]["entity_types"]
+
+        def targets(families, difficulty="normal", other_components=()):
+            def matches(node):
+                if "all_of" in node:
+                    return all(map(matches, node["all_of"]))
+                if "any_of" in node:
+                    return any(map(matches, node["any_of"]))
+                if "none_of" in node:
+                    return not any(map(matches, node["none_of"]))
+                if node["test"] == "is_difficulty":
+                    match = difficulty == node["value"]
+                else:
+                    self.assertEqual(node["subject"], "other")
+                    values = {"is_family": families, "has_component": other_components}
+                    match = node["value"] in values[node["test"]]
+                return not match if node.get("operator") == "!=" else match
+            return matches(rule["filters"])
+
+        for tags in ("player", "cow mob", "villager mob", "wolf mob", "irongolem mob", "goat animal",
+                     "panda", "fish aquatic", "enderman monster mob", "piglin monster mob",
+                     "zombie_pigman undead monster mob", "zombie_nautilus aquatic monster mob"):
+            self.assertTrue(targets(tags.split()), tags)
+        for tags in ("zombie monster mob", "creeper monster mob", "piglin piglin_brute monster",
+                     "dragon mob", "hoglin mob", "armor_stand inanimate mob", "npc mob", "seasea_enemy mob"):
+            self.assertFalse(targets(tags.split()), tags)
+        for mob in mobs:
+            self.assertFalse(targets(mob["minecraft:type_family"]["family"]))
+        self.assertFalse(targets(["poppy_playtime_kit", "mob"], other_components=[nearest]))
+        self.assertFalse(targets(["player"], difficulty="peaceful"))
 
     def test_sea_sea_boss_assets_and_diver(self):
         mod = next(m for m in MODS if m.id == "sea-sea")

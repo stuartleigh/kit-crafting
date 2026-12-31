@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.kit_of_kitten.hijacked_banban.combat": {
+      "initial_state": "ready_lash",
+      "states": {
+        "ready_lash": {
+          "transitions": [{ "lash": "query.is_delayed_attacking" }]
+        },
+        "lash": {
+          "animations": ["lash"],
+          "transitions": [{ "ready_swipe": "!query.is_delayed_attacking" }]
+        },
+        "ready_swipe": {
+          "transitions": [{ "swipe": "query.is_delayed_attacking" }]
+        },
+        "swipe": {
+          "animations": ["swipe"],
+          "transitions": [{ "ready_lash": "!query.is_delayed_attacking" }]
+        }
+      }
+    }
+  }
+}

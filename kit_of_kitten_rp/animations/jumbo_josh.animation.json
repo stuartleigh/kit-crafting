@@ -1,0 +1,48 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.kit_of_kitten.jumbo_josh.idle": {
+      "loop": true,
+      "bones": {
+        "torso": { "position": [0, "0.36 * math.sin(query.life_time * 96)", 0] },
+        "head": { "rotation": ["math.clamp(query.target_x_rotation, -12, 14)", "math.clamp(query.target_y_rotation, -32, 32)", "3 + 3 * math.sin(query.life_time * 62)"] },
+        "right_arm": { "rotation": [0, 0, "2 * math.sin(query.life_time * 96)"] },
+        "left_arm": { "rotation": [0, 0, "-2 * math.sin(query.life_time * 96)"] }
+      }
+    },
+    "animation.kit_of_kitten.jumbo_josh.walk": {
+      "loop": true,
+      "bones": {
+        "torso": { "rotation": [3, "6 * variable.stride", "3 * variable.stride"] },
+        "head": { "rotation": [-3, "-6 * variable.stride", 0] },
+        "left_leg": { "rotation": ["32 * variable.stride", 0, 0] },
+        "right_leg": { "rotation": ["-32 * variable.stride", 0, 0] },
+        "left_arm": { "rotation": ["-15 * variable.stride", 0, -3] },
+        "right_arm": { "rotation": ["15 * variable.stride", 0, 3] },
+        "left_forearm": { "rotation": ["-6 - 5 * variable.stride", 0, 0] },
+        "right_forearm": { "rotation": ["-6 + 5 * variable.stride", 0, 0] }
+      }
+    },
+    "animation.kit_of_kitten.jumbo_josh.hook": {
+      "animation_length": 1.2,
+      "bones": {
+        "torso": { "rotation": { "0.0": [0,0,0], "0.38": [-6,32,-5], "0.6": [13,-20,5], "0.72": [15,-32,6], "1.2": [0,0,0] } },
+        "head": { "rotation": { "0.0": [0,0,0], "0.38": [7,-28,9], "0.6": [-9,18,-5], "0.72": [-10,26,-4], "1.2": [0,0,0] } },
+        "right_arm": { "rotation": { "0.0": [0,0,0], "0.38": [43,0,39], "0.6": [-60,-12,4], "0.72": [-65,-24,0], "1.2": [0,0,0] } },
+        "right_forearm": { "rotation": { "0.0": [0,0,0], "0.38": [-52,-12,-8], "0.6": [-19,-12,-10], "0.72": [-28,-24,-18], "1.2": [0,0,0] } },
+        "left_arm": { "rotation": { "0.0": [0,0,0], "0.38": [-31,0,-8], "0.6": [25,0,-19], "1.2": [0,0,0] } }
+      }
+    },
+    "animation.kit_of_kitten.jumbo_josh.slam": {
+      "animation_length": 1.2,
+      "bones": {
+        "torso": { "rotation": { "0.0": [0,0,0], "0.38": [-12,0,0], "0.6": [29,0,0], "0.7": [32,0,0], "1.2": [0,0,0] } },
+        "head": { "rotation": { "0.0": [0,0,0], "0.38": [17,0,-5], "0.6": [-16,0,0], "1.2": [0,0,0] } },
+        "right_arm": { "rotation": { "0.0": [0,0,0], "0.38": [-136,0,-13], "0.6": [-66,-26,0], "0.7": [-65,-26,0], "1.2": [0,0,0] } },
+        "left_arm": { "rotation": { "0.0": [0,0,0], "0.38": [-136,0,13], "0.6": [-66,26,0], "0.7": [-65,26,0], "1.2": [0,0,0] } },
+        "right_forearm": { "rotation": { "0.0": [0,0,0], "0.38": [-18,0,0], "0.6": [-8,-8,-6], "0.7": [-8,-8,-6], "1.2": [0,0,0] } },
+        "left_forearm": { "rotation": { "0.0": [0,0,0], "0.38": [-18,0,0], "0.6": [-8,8,6], "0.7": [-8,8,6], "1.2": [0,0,0] } }
+      }
+    }
+  }
+}

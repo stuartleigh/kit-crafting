@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "kit_of_kitten:zolfius",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/kit_of_kitten_zolfius" },
+      "geometry": { "default": "geometry.kit_of_kitten.zolfius" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#779698", "overlay_color": "#0B1017" },
+      "animations": {
+        "idle": "animation.kit_of_kitten.zolfius.idle",
+        "hover": "animation.kit_of_kitten.zolfius.hover",
+        "dive": "animation.kit_of_kitten.zolfius.dive",
+        "sweep": "animation.kit_of_kitten.zolfius.sweep",
+        "combat": "controller.animation.kit_of_kitten.zolfius.combat"
+      },
+      "scripts": {
+        "animate": [
+          "hover",
+          { "idle": "!query.is_delayed_attacking" },
+          "combat"
+        ]
+      }
+    }
+  }
+}

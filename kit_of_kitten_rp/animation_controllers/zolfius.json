@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.kit_of_kitten.zolfius.combat": {
+      "initial_state": "ready_dive",
+      "states": {
+        "ready_dive": {
+          "transitions": [{ "dive": "query.is_delayed_attacking" }]
+        },
+        "dive": {
+          "animations": ["dive"],
+          "transitions": [{ "ready_sweep": "!query.is_delayed_attacking" }]
+        },
+        "ready_sweep": {
+          "transitions": [{ "sweep": "query.is_delayed_attacking" }]
+        },
+        "sweep": {
+          "animations": ["sweep"],
+          "transitions": [{ "ready_dive": "!query.is_delayed_attacking" }]
+        }
+      }
+    }
+  }
+}

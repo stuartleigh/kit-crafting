@@ -65,6 +65,8 @@ MODS = (
     Mod("hatted-guest", "The Hatted Guest", "Hatted-Guest", "hatted_guest",
         "HattedGuest", "hatted-guest-v",
         (("@minecraft/server", "2.4.0"), ("@minecraft/server-ui", "2.0.0"))),
+    Mod("kit-of-kitten", "Kit of Kitten", "Kit-of-Kitten", "kit_of_kitten",
+        "KitOfKitten", "kit-of-kitten-v"),
 )
 
 

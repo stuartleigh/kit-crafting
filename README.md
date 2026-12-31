@@ -18,6 +18,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | Kit-Pop Demon Hunters | Eight skins, three weapons, demon packs, Gwi-ma and the Encore disc | `kit_pop_bp/`, `kit_pop_rp/`, `kit_pop_skins/` |
 | World of Minecraft | Bolt’s rescue, three quest givers and Elite challenges for Bedrock | `world_of_minecraft_bp/`, `world_of_minecraft_rp/` |
 | [The Hatted Guest](HATTED_GUEST.md) | A survival horror story with house visits and three co-op trials for Bedrock | `hatted_guest_bp/`, `hatted_guest_rp/` |
+| [Kit of Kitten](#kit-of-kitten) | Jumbo Josh, Hijacked BanBan and Zolfius | `kit_of_kitten_bp/`, `kit_of_kitten_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting. From Horror Kids 1.3.0, its own stable
@@ -28,6 +29,31 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Kit of Kitten
+
+[Download Kit of Kitten](https://stuartleigh.github.io/kit-crafting/#kit-of-kitten).
+Open the add-on in Minecraft Education and activate both packs.
+
+Search Creative for each mob’s **Spawn Egg** or use the commands below with
+cheats enabled. None of the three spawns naturally.
+
+| Mob | Health | Base damage per hit | Summon command |
+| --- | --- | --- | --- |
+| [Jumbo Josh](artifacts/jumbo-josh-attacks.gif) | 20 hearts | 2½ hearts | `/summon kit_of_kitten:jumbo_josh ~ ~ ~5` |
+| [Hijacked BanBan](artifacts/hijacked-banban-attacks.gif) | 15 hearts | 1 heart | `/summon kit_of_kitten:hijacked_banban ~ ~ ~5` |
+| [Zolfius](artifacts/zolfius-attacks.gif) | 20 hearts | 10 hearts | `/summon kit_of_kitten:zolfius ~ ~ ~5` |
+
+Josh alternates a right hook with a two-handed slam. BanBan lashes out with
+his tongue, then swipes with his left hand. [Zolfius drifts just above the ground](artifacts/zolfius-hover.gif).
+This four-block-tall ghost alternates a dive with a sideways sweep.
+Watch for the windup and step back before the hit lands 0.8 seconds into either attack. Each attack
+hits one target. Difficulty, armour and effects can change the damage.
+
+On Easy or higher, all three slowly pursue nearby Survival and Adventure players,
+friendly mobs and neutral mobs. They ignore each other and hostile monsters,
+even if hit. Targeting uses Minecraft Education's family tags, so other add-ons
+can affect which mobs they recognise.
 
 ## World of Minecraft
 
@@ -1052,7 +1078,7 @@ Horror Kids uses `horror-kids-vX.Y.Z`, Sea Horror Kids uses
 `poppy-playtime-kit-version-vX.Y.Z`, Harry Disease uses `harry-disease-vX.Y.Z`,
 Folklore Legends uses `folklore-legends-vX.Y.Z`, Kit-Pop Demon Hunters uses
 `kit-pop-demon-hunters-vX.Y.Z` and World of Minecraft uses `world-of-minecraft-vX.Y.Z`.
-The Hatted Guest uses `hatted-guest-vX.Y.Z`.
+The Hatted Guest uses `hatted-guest-vX.Y.Z` and Kit of Kitten uses `kit-of-kitten-vX.Y.Z`.
 Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.

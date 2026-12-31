@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.kit_of_kitten.jumbo_josh.combat": {
+      "initial_state": "ready_hook",
+      "states": {
+        "ready_hook": {
+          "transitions": [{ "hook": "query.is_delayed_attacking" }]
+        },
+        "hook": {
+          "animations": ["hook"],
+          "transitions": [{ "ready_slam": "!query.is_delayed_attacking" }]
+        },
+        "ready_slam": {
+          "transitions": [{ "slam": "query.is_delayed_attacking" }]
+        },
+        "slam": {
+          "animations": ["slam"],
+          "transitions": [{ "ready_hook": "!query.is_delayed_attacking" }]
+        }
+      }
+    }
+  }
+}

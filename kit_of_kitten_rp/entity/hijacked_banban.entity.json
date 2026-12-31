@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "kit_of_kitten:hijacked_banban",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/kit_of_kitten_hijacked_banban" },
+      "geometry": { "default": "geometry.kit_of_kitten.hijacked_banban" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#CB2935", "overlay_color": "#44141F" },
+      "animations": {
+        "idle": "animation.kit_of_kitten.hijacked_banban.idle",
+        "walk": "animation.kit_of_kitten.hijacked_banban.walk",
+        "lash": "animation.kit_of_kitten.hijacked_banban.lash",
+        "swipe": "animation.kit_of_kitten.hijacked_banban.swipe",
+        "combat": "controller.animation.kit_of_kitten.hijacked_banban.combat"
+      },
+      "scripts": {
+        "pre_animation": ["variable.stride = math.sin(query.modified_distance_moved * 90);"],
+        "animate": [
+          { "idle": "!query.is_delayed_attacking" },
+          { "walk": "query.is_on_ground * (1 - query.is_delayed_attacking) * math.clamp(query.modified_move_speed, 0, 1)" },
+          "combat"
+        ]
+      }
+    }
+  }
+}
