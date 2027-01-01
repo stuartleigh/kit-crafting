@@ -1,0 +1,10 @@
+entity.rainbow_friends:red.name=Red
+item.spawn_egg.entity.rainbow_friends:red.name=Red Spawn Egg
+entity.rainbow_friends:green.name=Green
+item.spawn_egg.entity.rainbow_friends:green.name=Green Spawn Egg
+entity.rainbow_friends:blue.name=Blue
+item.spawn_egg.entity.rainbow_friends:blue.name=Blue Spawn Egg
+entity.rainbow_friends:orange.name=Orange
+item.spawn_egg.entity.rainbow_friends:orange.name=Orange Spawn Egg
+entity.rainbow_friends:purple.name=Purple
+item.spawn_egg.entity.rainbow_friends:purple.name=Purple Spawn Egg

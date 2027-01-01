@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rainbow_friends:green",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/rainbow_friends_green" },
+      "geometry": { "default": "geometry.rainbow_friends.green" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#46B548", "overlay_color": "#F51736" },
+      "animations": {
+        "idle": "animation.rainbow_friends.green.idle",
+        "sweep": "animation.rainbow_friends.green.sweep",
+        "walk": "animation.rainbow_friends.green.walk",
+        "grab": "animation.rainbow_friends.green.grab",
+        "arms": "controller.animation.rainbow_friends.green.arms"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.stride = math.sin(query.modified_distance_moved * 95);",
+          "variable.reach = query.property('rainbow_friends:reach');"
+        ],
+        "animate": [
+          "idle",
+          { "walk": "variable.reach > 0 ? 0 : query.is_on_ground * math.clamp(query.modified_move_speed, 0, 1)" },
+          "arms"
+        ]
+      }
+    }
+  }
+}

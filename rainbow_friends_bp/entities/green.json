@@ -1,0 +1,29 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "rainbow_friends:green",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "rainbow_friends:reach": { "type": "float", "range": [0, 2], "default": 0, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["rainbow_friends", "monster", "mob"] },
+      "minecraft:persistent": {},
+      "minecraft:nameable": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:collision_box": { "width": 1, "height": 3 },
+      "minecraft:health": { "value": 40, "max": 40 },
+      "minecraft:movement": { "value": 0.18 },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:behavior.random_stroll": { "priority": 1, "interval": 30, "speed_multiplier": 1 },
+      "minecraft:behavior.random_look_around": { "priority": 2 }
+    }
+  }
+}

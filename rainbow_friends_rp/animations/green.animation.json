@@ -1,0 +1,58 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.rainbow_friends.green.idle": {
+      "loop": true,
+      "bones": {
+        "head": { "rotation": ["3 * math.sin(query.life_time * 90)", "9 * math.sin(query.life_time * 90)", "7 + 4 * math.sin(query.life_time * 180)"] },
+        "tongue": { "rotation": ["7 * math.sin(query.life_time * 270)", "30 + 8 * math.sin(query.life_time * 180)", 0] },
+        "tip": { "rotation": ["18 * math.sin(query.life_time * 270 - 45)", 0, "8 * math.sin(query.life_time * 180)"] },
+        "left_eye": { "rotation": [0, 0, "10 * math.sin(query.life_time * 180)"] },
+        "right_eye": { "rotation": [0, 0, "-12 * math.sin(query.life_time * 270)"] }
+      }
+    },
+    "animation.rainbow_friends.green.walk": {
+      "loop": true,
+      "bones": {
+        "spine": { "rotation": [4, "6 * variable.stride", "4 * variable.stride"] },
+        "left_leg": { "rotation": ["33 * variable.stride", 0, 0] },
+        "right_leg": { "rotation": ["-33 * variable.stride", 0, 0] },
+        "left_arm": { "rotation": ["-13 * variable.stride", 0, 0] },
+        "right_arm": { "rotation": ["13 * variable.stride", 0, 0] }
+      }
+    },
+    "animation.rainbow_friends.green.sweep": {
+      "loop": true,
+      "bones": {
+        "left_arm": { "rotation": ["-10 - 9 * math.sin(query.life_time * 90)", 0, "42 + 11 * math.sin(query.life_time * 90)"] },
+        "right_arm": { "rotation": ["-10 + 9 * math.sin(query.life_time * 90)", 0, "-42 + 11 * math.sin(query.life_time * 90)"] },
+        "left_elbow": { "rotation": [-7, 0, "58 + 6 * math.sin(query.life_time * 90 - 45)"] },
+        "right_elbow": { "rotation": [-7, 0, "-58 + 6 * math.sin(query.life_time * 90 - 45)"] },
+        "left_wrist": { "rotation": [4, 0, 55] },
+        "right_wrist": { "rotation": [4, 0, -55] },
+        "left_hand": { "rotation": [10, 0, "36 + 14 * math.sin(query.life_time * 180)"] },
+        "right_hand": { "rotation": [10, 0, "-36 + 14 * math.sin(query.life_time * 180)"] },
+        "left_fingers": { "rotation": ["18 + 15 * math.sin(query.life_time * 270)", 0, 0] },
+        "right_fingers": { "rotation": ["18 - 15 * math.sin(query.life_time * 270)", 0, 0] }
+      }
+    },
+    "animation.rainbow_friends.green.grab": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 1.25,
+      "bones": {
+        "arms": { "scale": [1, 1, "math.clamp(variable.reach * 0.61, 0.4, 1.22)"] },
+        "head": { "rotation": { "0.0": [0,0,0], "0.3": [12,0,-5], "0.7": [24,0,-8], "1.25": [12,0,-5] } },
+        "left_arm": { "rotation": [-60, 26, 0] },
+        "right_arm": { "rotation": [-60, -26, 0] },
+        "left_elbow": { "rotation": [-12, 0, -32] },
+        "right_elbow": { "rotation": [-12, 0, 32] },
+        "left_wrist": { "rotation": [3, 0, -15] },
+        "right_wrist": { "rotation": [3, 0, 15] },
+        "left_hand": { "rotation": { "0.0": [0,0,5], "0.4": [0,0,-16], "0.7": [0,0,-37], "1.25": [0,0,-16] } },
+        "right_hand": { "rotation": { "0.0": [0,0,-5], "0.4": [0,0,16], "0.7": [0,0,37], "1.25": [0,0,16] } },
+        "left_fingers": { "rotation": [0, 0, -34] },
+        "right_fingers": { "rotation": [0, 0, 34] }
+      }
+    }
+  }
+}

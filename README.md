@@ -19,6 +19,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | World of Minecraft | Bolt’s rescue, three quest givers and Elite challenges for Bedrock | `world_of_minecraft_bp/`, `world_of_minecraft_rp/` |
 | [The Hatted Guest](HATTED_GUEST.md) | A survival horror story with house visits and three co-op trials for Bedrock | `hatted_guest_bp/`, `hatted_guest_rp/` |
 | [Kit of Kitten](#kit-of-kitten) | Jumbo Josh, Hijacked BanBan and Zolfius | `kit_of_kitten_bp/`, `kit_of_kitten_rp/` |
+| [Rainbow Friends](#rainbow-friends) | Red, Green, Blue, Orange, Purple and their spawn eggs | `rainbow_friends_bp/`, `rainbow_friends_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting. From Horror Kids 1.3.0, its own stable
@@ -29,6 +30,50 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Rainbow Friends
+
+[Download Rainbow Friends](https://stuartleigh.github.io/kit-crafting/#rainbow-friends).
+Open the `.mcaddon` in Minecraft Education and activate both
+packs. Search Creative for **Red Spawn Egg**, **Green Spawn Egg**,
+**Blue Spawn Egg**, **Orange Spawn Egg** or **Purple Spawn Egg**. Use the eggs on open ground
+with at least three blocks of headroom. None of the five spawns naturally.
+With cheats on, use the commands below.
+
+| Mob | Health | Base damage | Summon command |
+| --- | --- | --- | --- |
+| [Red](artifacts/rainbow-friends-red.gif) | 15 hearts | 2 hearts | `/summon rainbow_friends:red ~ ~ ~5` |
+| [Green](artifacts/rainbow-friends-green.gif) | 20 hearts | 3 hearts | `/summon rainbow_friends:green ~ ~ ~5` |
+| [Blue](artifacts/rainbow-friends-blue.gif) | 25 hearts | 9½ hearts | `/summon rainbow_friends:blue ~ ~ ~5` |
+| [Orange](artifacts/rainbow-friends-orange.gif) | 12 hearts | 5 hearts | `/summon rainbow_friends:orange ~ ~ ~5` |
+| [Purple](artifacts/rainbow-friends-purple.gif) | 18 hearts | 5 hearts | `/summon rainbow_friends:purple ~ ~ ~5` |
+
+All five attack Survival and Adventure players on Easy or higher. Red chases
+players he spots within 16 blocks. When he pulls his right glove back, dodge
+the punch. It lands 0.45 seconds into the animation.
+
+Green wanders blind. Stay more than two blocks away, even behind him.
+A solid wall blocks his reach. He holds one player for 1.25 seconds,
+squeezes once after 0.7 seconds and lets go. You can still fight back.
+Killing Green breaks the grip. After release you have three seconds to
+escape before any Green can grab you again.
+
+Blue waves when idle. He chases players he sees within 20 blocks. Crouch
+and stand still to hide from him. When he raises both arms, step away
+before his slam lands. On Normal without armour or effects, a player at
+10 hearts survives with half a heart. At 9½ hearts or less, the hit is
+fatal. Armour, effects and difficulty can change the damage.
+
+Orange wanders peacefully until a player comes within four blocks on
+open ground. Watch for him to crouch. He jumps after 0.3 seconds and
+snaps his jaws 0.4 seconds later. Sidestep or get behind a solid wall
+to dodge. He rests for two seconds after each pounce.
+
+Purple hides under a floor grate with just his eyes showing. His spawn
+egg includes the vent and leaves your blocks intact. Get within 2¼ blocks
+and the grate opens. Step sideways a full block before his hands close
+0.55 seconds later, or he’ll pull you in and hit once. After he ducks
+back inside, you have three seconds to get away.
 
 ## Kit of Kitten
 
@@ -1079,6 +1124,7 @@ Horror Kids uses `horror-kids-vX.Y.Z`, Sea Horror Kids uses
 Folklore Legends uses `folklore-legends-vX.Y.Z`, Kit-Pop Demon Hunters uses
 `kit-pop-demon-hunters-vX.Y.Z` and World of Minecraft uses `world-of-minecraft-vX.Y.Z`.
 The Hatted Guest uses `hatted-guest-vX.Y.Z` and Kit of Kitten uses `kit-of-kitten-vX.Y.Z`.
+Rainbow Friends uses `rainbow-friends-vX.Y.Z`.
 Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.

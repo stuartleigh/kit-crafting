@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.rainbow_friends.purple.motion": {
+      "initial_state": "hidden",
+      "states": {
+        "hidden": {
+          "animations": ["hide"],
+          "transitions": [{ "reaching": "query.property('rainbow_friends:grabbing')" }]
+        },
+        "reaching": {
+          "animations": ["grab"],
+          "transitions": [{ "hidden": "!query.property('rainbow_friends:grabbing')" }]
+        }
+      }
+    }
+  }
+}

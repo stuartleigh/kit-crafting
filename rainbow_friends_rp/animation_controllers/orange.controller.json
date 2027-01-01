@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.rainbow_friends.orange.motion": {
+      "initial_state": "roaming",
+      "states": {
+        "roaming": {
+          "animations": ["idle", { "walk": "query.is_on_ground * math.clamp(query.modified_move_speed, 0, 1)" }],
+          "transitions": [{ "leaping": "query.property('rainbow_friends:pouncing')" }],
+          "blend_transition": 0.12
+        },
+        "leaping": {
+          "animations": ["pounce"],
+          "transitions": [{ "roaming": "!query.property('rainbow_friends:pouncing')" }],
+          "blend_transition": 0.08
+        }
+      }
+    }
+  }
+}

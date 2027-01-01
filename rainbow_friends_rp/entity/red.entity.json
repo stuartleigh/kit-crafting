@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rainbow_friends:red",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/rainbow_friends_red" },
+      "geometry": { "default": "geometry.rainbow_friends.red" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#E5102C", "overlay_color": "#F5FAFF" },
+      "animations": {
+        "watch": "animation.rainbow_friends.red.watch",
+        "blink": "animation.rainbow_friends.red.blink",
+        "walk": "animation.rainbow_friends.red.walk",
+        "strike": "animation.rainbow_friends.red.strike",
+        "combat": "controller.animation.rainbow_friends.red.combat"
+      },
+      "scripts": {
+        "pre_animation": ["variable.stride = math.sin(query.modified_distance_moved * 110);"],
+        "animate": [
+          "watch",
+          "blink",
+          { "walk": "query.is_on_ground * math.clamp(query.modified_move_speed, 0, 1) * (1 - query.is_delayed_attacking)" },
+          "combat"
+        ]
+      }
+    }
+  }
+}

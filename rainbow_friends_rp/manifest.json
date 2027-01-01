@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rainbow Friends Resources",
+    "description": "Models, skins and animations for Red, Green, Blue, Orange and Purple.",
+    "uuid": "88845d79-3336-4445-be6b-aa2d062a9c61",
+    "version": [
+      1,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ebe268e1-a0c5-417c-a180-606dce687b9d",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.rainbow_friends.blue.motion": {
+      "initial_state": "resting",
+      "states": {
+        "resting": {
+          "animations": ["wave"],
+          "transitions": [
+            { "attacking": "query.is_delayed_attacking" },
+            { "moving": "query.modified_move_speed > 0.1" }
+          ],
+          "blend_transition": 0.2
+        },
+        "moving": {
+          "animations": [{ "walk": "query.is_on_ground * math.clamp(query.modified_move_speed, 0, 1)" }],
+          "transitions": [
+            { "attacking": "query.is_delayed_attacking" },
+            { "resting": "query.modified_move_speed < 0.05" }
+          ],
+          "blend_transition": 0.15
+        },
+        "attacking": {
+          "animations": ["slam"],
+          "transitions": [{ "resting": "!query.is_delayed_attacking" }],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rainbow_friends:purple",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/rainbow_friends_purple" },
+      "geometry": { "default": "geometry.rainbow_friends.purple" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#9903CB", "overlay_color": "#F8F2FF" },
+      "animations": {
+        "idle": "animation.rainbow_friends.purple.idle",
+        "hide": "animation.rainbow_friends.purple.hide",
+        "grab": "animation.rainbow_friends.purple.grab",
+        "motion": "controller.animation.rainbow_friends.purple.motion"
+      },
+      "scripts": { "animate": ["idle", "motion"] }
+    }
+  }
+}

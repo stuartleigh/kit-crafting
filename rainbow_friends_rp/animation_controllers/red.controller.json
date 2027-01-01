@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.rainbow_friends.red.combat": {
+      "initial_state": "ready",
+      "states": {
+        "ready": { "transitions": [{ "punch": "query.is_delayed_attacking" }] },
+        "punch": {
+          "animations": ["strike"],
+          "transitions": [{ "ready": "!query.is_delayed_attacking" }]
+        }
+      }
+    }
+  }
+}

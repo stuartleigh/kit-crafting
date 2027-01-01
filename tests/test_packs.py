@@ -72,7 +72,8 @@ class PackTests(unittest.TestCase):
         self.assertEqual(set(catalog), {"kit-crafting", "horror-kids", "deep-down-secrets",
                                         "horror-server", "poppy-playtime-kit-version", "harry-disease",
                                         "folklore-legends", "kit-pop-demon-hunters", "world-of-minecraft",
-                                        "hatted-guest", "sea-horror-kids", "sea-sea", "kit-of-kitten"})
+                                        "hatted-guest", "sea-horror-kids", "sea-sea", "kit-of-kitten",
+                                        "rainbow-friends"})
         self.assertEqual(len(skin_links), sum(mod.has_skins for mod in MODS))
         self.assertEqual(len(downloads), len(MODS) + len(skin_links))
         self.assertEqual(len(links), len(MODS))
@@ -93,6 +94,208 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(skin_link["download"], target.path)
                 self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
                 self.assertEqual(skins["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
+
+    def test_rainbow_friends_eggs_and_models(self):
+        for name in ("red", "green", "blue", "orange", "purple"):
+            with self.subTest(mob=name):
+                self.check_rainbow_friend(name)
+
+    def check_rainbow_friend(self, name):
+        mod = next(m for m in MODS if m.id == "rainbow-friends")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            self.assertEqual(bp.read("pack_icon.png"), rp.read("pack_icon.png"))
+            self.assertFalse(any(p.startswith("spawn_rules/") for p in bp.namelist()))
+            actor = json.loads(bp.read(f"entities/{name}.json"))["minecraft:entity"]["description"]
+            client = json.loads(rp.read(f"entity/{name}.entity.json"))["minecraft:client_entity"]["description"]
+            self.assertEqual(actor["identifier"], f"rainbow_friends:{name}")
+            self.assertTrue(actor["is_spawnable"] and actor["is_summonable"])
+            self.assertEqual(client["identifier"], actor["identifier"])
+            self.assertIn("spawn_egg", client)
+            self.assertIn(f"item.spawn_egg.entity.rainbow_friends:{name}.name={name.title()} Spawn Egg",
+                          rp.read("texts/en_US.lang").decode())
+            self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
+            geo, = json.loads(rp.read(f"models/entity/{name}.geo.json"))["minecraft:geometry"]
+            self.assertEqual(client["geometry"]["default"], geo["description"]["identifier"])
+            for bone in geo["bones"]:
+                for cube in bone["cubes"]:
+                    w, h, d = cube["size"]
+                    self.assertLessEqual(2 * (w + d), 64, bone["name"])
+                    self.assertLessEqual(h + d, 64, bone["name"])
+            bones = {bone["name"] for bone in geo["bones"]}
+            clips = json.loads(rp.read(f"animations/{name}.animation.json"))["animations"]
+            controllers = json.loads(rp.read(f"animation_controllers/{name}.controller.json"))["animation_controllers"]
+            for key in client["animations"].values():
+                if key.startswith("controller."):
+                    self.assertIn(key, controllers)
+                else:
+                    self.assertLessEqual(set(clips[key]["bones"]), bones)
+
+    def test_purple_vent_grab(self):
+        mod = next(m for m in MODS if m.id == "rainbow-friends")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            actor = json.loads(bp.read("entities/purple.json"))["minecraft:entity"]
+            self.assertIn(b"./purple.js", bp.read("scripts/main.js"))
+            self.assertIn("scripts/purple.js", bp.namelist())
+            client = json.loads(rp.read("entity/purple.entity.json"))["minecraft:client_entity"]["description"]
+            controllers = json.loads(rp.read("animation_controllers/purple.controller.json"))["animation_controllers"]
+            clips = json.loads(rp.read("animations/purple.animation.json"))["animations"]
+        self.assertNotIn("minecraft:movement", actor["components"])
+        props = actor["description"]["properties"]
+        self.assertTrue(props["rainbow_friends:turn"]["client_sync"])
+        flag = "rainbow_friends:grabbing"
+        self.assertTrue(props[flag]["client_sync"])
+        self.assertFalse(props[flag]["default"])
+        for event, active in (("emerge", True), ("hide", False)):
+            action = actor["events"]["rainbow_friends:" + event]
+            self.assertEqual(action["set_property"][flag], active)
+            group, = action["add"]["component_groups"]
+            box = actor["component_groups"][group]["minecraft:collision_box"]
+            self.assertEqual(box["height"] > 1, active)
+        bindings = client["animations"]
+        motion = controllers[bindings["motion"]]
+        hidden = motion["states"][motion["initial_state"]]
+        self.assertEqual(hidden["transitions"], [{"reaching": f"query.property('{flag}')"}])
+        self.assertIn("hide", hidden["animations"])
+        self.assertIn("grab", motion["states"]["reaching"]["animations"])
+        grab = clips[bindings["grab"]]
+        self.assertEqual(grab["animation_length"], 1.6)
+        for side in ("left", "right"):
+            self.assertIn("0.55", grab["bones"][side+"_arm"]["rotation"])
+            self.assertIn(side+"_grate", grab["bones"])
+
+    def test_orange_pounce_and_bite(self):
+        mod = next(m for m in MODS if m.id == "rainbow-friends")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            actor = json.loads(bp.read("entities/orange.json"))["minecraft:entity"]
+            self.assertNotIn("minecraft:behavior.nearest_attackable_target", actor["components"])
+            self.assertNotIn("minecraft:attack", actor["components"])
+            self.assertIn(b"./orange.js", bp.read("scripts/main.js"))
+            self.assertIn("scripts/orange.js", bp.namelist())
+            flag = actor["description"]["properties"]["rainbow_friends:pouncing"]
+            self.assertFalse(flag["default"])
+            self.assertTrue(flag["client_sync"])
+            client = json.loads(rp.read("entity/orange.entity.json"))["minecraft:client_entity"]["description"]
+            controllers = json.loads(rp.read("animation_controllers/orange.controller.json"))["animation_controllers"]
+            clips = json.loads(rp.read("animations/orange.animation.json"))["animations"]
+        bindings = client["animations"]
+        self.assertIn("motion", client["scripts"]["animate"])
+        motion = controllers[bindings["motion"]]
+        states = motion["states"]
+        flag_query = "query.property('rainbow_friends:pouncing')"
+        self.assertEqual(states[motion["initial_state"]]["transitions"], [{"leaping": flag_query}])
+        self.assertEqual(states["leaping"]["transitions"], [{"roaming": "!" + flag_query}])
+        name, = states["leaping"]["animations"]
+        pounce = clips[bindings[name]]
+        self.assertEqual(pounce["animation_length"], 1)
+        jaw = pounce["bones"]["jaw"]["rotation"]
+        self.assertGreater(jaw["0.61"][0], 0)
+        self.assertEqual(jaw["0.7"][0], 0)
+        self.assertIn("tail5", pounce["bones"])
+
+    def test_blue_only_targets_visible_players_who_are_not_hiding(self):
+        mod = next(m for m in MODS if m.id == "rainbow-friends")
+        with self.packed(mod, "bp") as bp:
+            mob = json.loads(bp.read("entities/blue.json"))["minecraft:entity"]["components"]
+        target = mob["minecraft:behavior.nearest_attackable_target"]
+        rule, = target["entity_types"]
+        self.assertTrue(target["must_see"])
+        self.assertTrue(rule["reevaluate_description"])
+        self.assertEqual(rule["max_dist"], mob["minecraft:follow_range"]["value"])
+        self.assertCountEqual(rule["filters"]["all_of"], [
+            {"test": "is_family", "subject": "other", "value": "player"},
+            {"test": "is_difficulty", "operator": "!=", "value": "peaceful"},
+            {"any_of": [
+                {"test": "is_sneaking", "subject": "other", "value": False},
+                {"test": "is_moving", "subject": "other", "value": True},
+            ]},
+        ])
+
+    def test_blue_waves_and_slams_with_both_arms(self):
+        mod = next(m for m in MODS if m.id == "rainbow-friends")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            mob = json.loads(bp.read("entities/blue.json"))["minecraft:entity"]["components"]
+            client = json.loads(rp.read("entity/blue.entity.json"))["minecraft:client_entity"]["description"]
+            controllers = json.loads(rp.read("animation_controllers/blue.controller.json"))["animation_controllers"]
+            clips = json.loads(rp.read("animations/blue.animation.json"))["animations"]
+            geo, = json.loads(rp.read("models/entity/blue.geo.json"))["minecraft:geometry"]
+
+        bones = {bone["name"] for bone in geo["bones"]}
+        self.assertLessEqual({"eye", "button", "crown", "drip"}, bones)
+        self.assertIn("motion", client["scripts"]["animate"])
+        bindings = client["animations"]
+        motion = controllers[bindings["motion"]]
+        states = motion["states"]
+        self.assertIn("wave", states[motion["initial_state"]]["animations"])
+        self.assertIn("left_forearm", clips[bindings["wave"]]["bones"])
+        for state in ("resting", "moving"):
+            self.assertIn({"attacking": "query.is_delayed_attacking"}, states[state]["transitions"])
+        self.assertEqual(states["attacking"]["transitions"], [{"resting": "!query.is_delayed_attacking"}])
+        action, = states["attacking"]["animations"]
+        slam = clips[bindings[action]]
+        # One health point is half a heart. Check the unarmoured Normal hit.
+        damage = mob["minecraft:attack"]["damage"]
+        self.assertEqual(20 - damage, 1)
+        self.assertEqual(19 - damage, 0)
+        attack = mob["minecraft:behavior.delayed_attack"]
+        self.assertEqual(attack["attack_duration"], slam["animation_length"])
+        hit = str(attack["attack_duration"] * attack["hit_delay_pct"])
+        for arm in ("left_arm", "right_arm"):
+            rotation = slam["bones"][arm]["rotation"]
+            self.assertLess(rotation["0.5"][0], rotation[hit][0])
+            self.assertEqual(rotation["1.2"], [0, 0, 0])
+
+    def test_green_roams_without_sight_and_syncs_grip(self):
+        mod = next(m for m in MODS if m.id == "rainbow-friends")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            script, = [m for m in json.loads(bp.read("manifest.json"))["modules"] if m["type"] == "script"]
+            self.assertIn(b"./green.js", bp.read(script["entry"]))
+            self.assertIn("scripts/green.js", bp.namelist())
+            actor = json.loads(bp.read("entities/green.json"))["minecraft:entity"]
+            components = actor["components"]
+            self.assertIn("minecraft:behavior.random_stroll", components)
+            self.assertNotIn("minecraft:behavior.nearest_attackable_target", components)
+            self.assertNotIn("minecraft:behavior.look_at_player", components)
+            reach = actor["description"]["properties"]["rainbow_friends:reach"]
+            self.assertTrue(reach["client_sync"])
+            self.assertEqual(reach["range"], [0, 2])
+            self.assertIn(b"query.property('rainbow_friends:reach')", rp.read("entity/green.entity.json"))
+            clips = json.loads(rp.read("animations/green.animation.json"))["animations"]
+            grab = clips["animation.rainbow_friends.green.grab"]
+            self.assertEqual(grab["animation_length"], 1.25)
+            for side in ("left", "right"):
+                self.assertIn("0.7", grab["bones"][side+"_hand"]["rotation"])
+
+    def test_red_chases_visible_players_and_punches(self):
+        mod = next(m for m in MODS if m.id == "rainbow-friends")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            mob = json.loads(bp.read("entities/red.json"))["minecraft:entity"]["components"]
+            client = json.loads(rp.read("entity/red.entity.json"))["minecraft:client_entity"]["description"]
+            clips = json.loads(rp.read("animations/red.animation.json"))["animations"]
+            controllers = json.loads(rp.read("animation_controllers/red.controller.json"))["animation_controllers"]
+
+        target = mob["minecraft:behavior.nearest_attackable_target"]
+        self.assertTrue(target["must_see"])
+        rule, = target["entity_types"]
+        self.assertEqual(rule["max_dist"], 16)
+        self.assertCountEqual(rule["filters"]["all_of"], [
+            {"test": "is_family", "subject": "other", "value": "player"},
+            {"test": "is_difficulty", "operator": "!=", "value": "peaceful"},
+        ])
+        attack = mob["minecraft:behavior.delayed_attack"]
+        self.assertTrue(attack["track_target"])
+        self.assertGreater(mob["minecraft:movement"]["value"] * attack["speed_multiplier"], 0)
+        self.assertEqual(mob["minecraft:attack"]["damage"], 4)
+        self.assertIn("combat", client["scripts"]["animate"])
+        controller = controllers[client["animations"]["combat"]]
+        states = controller["states"]
+        ready = controller["initial_state"]
+        self.assertEqual(states[ready]["transitions"], [{"punch": "query.is_delayed_attacking"}])
+        self.assertEqual(states["punch"]["transitions"], [{ready: "!query.is_delayed_attacking"}])
+        clip, = states["punch"]["animations"]
+        strike = clips[client["animations"][clip]]
+        self.assertEqual(strike["animation_length"], attack["attack_duration"])
+        hit = str(attack["attack_duration"] * attack["hit_delay_pct"])
+        self.assertLess(strike["bones"]["right_arm"]["rotation"][hit][0], -90)
 
     def test_kit_of_kitten_release(self):
         mod = next(m for m in MODS if m.id == "kit-of-kitten")

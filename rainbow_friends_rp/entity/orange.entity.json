@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "rainbow_friends:orange",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/rainbow_friends_orange" },
+      "geometry": { "default": "geometry.rainbow_friends.orange" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#FF7516", "overlay_color": "#FFF7E6" },
+      "animations": {
+        "idle": "animation.rainbow_friends.orange.idle",
+        "walk": "animation.rainbow_friends.orange.walk",
+        "pounce": "animation.rainbow_friends.orange.pounce",
+        "motion": "controller.animation.rainbow_friends.orange.motion"
+      },
+      "scripts": {
+        "pre_animation": ["variable.stride = math.sin(query.modified_distance_moved * 135);"],
+        "animate": ["motion"]
+      }
+    }
+  }
+}

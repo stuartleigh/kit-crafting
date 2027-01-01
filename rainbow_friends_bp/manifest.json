@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rainbow Friends",
+    "description": "Spawn Red, Green, Blue, Orange and Purple in Creative and face them in Survival.",
+    "uuid": "0a1a7b54-321b-474b-8d89-caaa4700ffca",
+    "version": [
+      1,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "843bd620-ea91-436e-a6eb-6468c19daf13",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "0706e335-453f-4b0a-9a99-96b8c7a20f1a",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "88845d79-3336-4445-be6b-aa2d062a9c61",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}
