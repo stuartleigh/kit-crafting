@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pit Crew • Behaviour",
+    "description": "Recruit Copperbacks with an iron pickaxe to dig lit tunnels and gather ore.",
+    "uuid": "e36f26c7-c0f2-4fd6-9343-f2bed78b1cd8",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 0]
+  },
+  "modules": [
+    { "type": "data", "uuid": "db032fa9-0131-4412-b19e-161a84f49203", "version": [1, 0, 0] },
+    { "type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": "1374a31d-dcfb-4fae-9dd2-03348530b71d", "version": [1, 0, 0] }
+  ],
+  "dependencies": [
+    { "uuid": "53a911d5-aa42-46ed-9747-14a35cf8268e", "version": [1, 0, 0] },
+    { "module_name": "@minecraft/server", "version": "2.4.0" }
+  ]
+}

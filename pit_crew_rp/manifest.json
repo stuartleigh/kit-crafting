@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pit Crew • Resources",
+    "description": "Copperback cave beetle, brass headlamp, pickaxe and chest.",
+    "uuid": "53a911d5-aa42-46ed-9747-14a35cf8268e",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 0]
+  },
+  "modules": [
+    { "type": "resources", "uuid": "58adc60c-e854-4963-8e76-bc23f7a9a825", "version": [1, 0, 0] }
+  ]
+}

@@ -1,6 +1,6 @@
 # Kit's Minecraft Mods
 
-World of Minecraft and The Hatted Guest target Bedrock. The other packs target Minecraft Education 26.32.
+Pit Crew, World of Minecraft and The Hatted Guest target Bedrock. The other packs target Minecraft Education 26.32.
 
 Each add-on has its own behavior pack, resource pack and version.
 
@@ -20,6 +20,7 @@ Each add-on has its own behavior pack, resource pack and version.
 | [The Hatted Guest](HATTED_GUEST.md) | A survival horror story with house visits and three co-op trials for Bedrock | `hatted_guest_bp/`, `hatted_guest_rp/` |
 | [Kit of Kitten](#kit-of-kitten) | Jumbo Josh, Hijacked BanBan and Zolfius | `kit_of_kitten_bp/`, `kit_of_kitten_rp/` |
 | [Rainbow Friends](#rainbow-friends) | Red, Green, Blue, Orange, Purple and their spawn eggs | `rainbow_friends_bp/`, `rainbow_friends_rp/` |
+| [Pit Crew](#pit-crew) | Copperback mining companions, lit tunnels and ore collection for Bedrock | `pit_crew_bp/`, `pit_crew_rp/` |
 
 Use any combination of mods in the same world. Horror Kids does
 not require Kit Crafting. From Horror Kids 1.3.0, its own stable
@@ -30,6 +31,47 @@ All Horror Kids mobs use the `horror_kids:` namespace.
 
 Toorantula now uses the `horror_kids:` namespace. Old Kit Crafting spider entities
 and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
+
+## Pit Crew
+
+[Animated preview](artifacts/pit-crew.gif) · [Model views](artifacts/pit-crew.png)
+
+Copperback is an original cave beetle inspired by the mining jobs in
+[RedDude’s worker video from 4:40](https://www.youtube.com/watch?v=HQVBCSVxztk&t=280s).
+Open `dist/Pit-Crew-1.0.0.mcaddon` in Bedrock 1.26.0 or later and activate
+**Pit Crew** in Behavior Packs. Check that its Resources pack is active.
+No experimental toggles are required. Use a copy of your world for the first dig.
+The scripts and archives have automated checks. Bedrock playtesting is still needed.
+
+**Recruit a partner.** Use an iron pickaxe on a creeper before it explodes.
+Survival spends the pickaxe, including any enchantments, so bring a spare.
+On touch screens without a Use button, crouch and hit it once with the pickaxe.
+In Creative, place a **Copperback Spawn Egg** or use
+`/summon pit_crew:copperback ~ ~ ~3` with cheats, then interact once to claim it.
+
+| Action | Result |
+| --- | --- |
+| Use an empty hand on the side of a stone wall | Dig a 3×3 tunnel straight into the wall at your foot level. Copperback puts a torch at the floor edge every six blocks and stores the drops in its 27-slot pack. |
+| Use an empty hand on ore | Collect up to 32 reachable, face-connected blocks of the same ore. The drops go straight to your inventory. |
+| Tap a block with a stick in Survival | Give the same wall or ore order on touch screens. |
+| Use an empty hand on a busy worker | Stop work and follow. Choose another wall to turn. |
+| Interact while crouching | Sit and stay, or stand and follow. |
+| Interact while idle, or hold a non-pickaxe item while digging | Access the backpack. Use any pickaxe on the worker to quick-collect what fits. |
+| Hit a nearby monster | Active workers stop digging to help fight. They leave creepers alone. |
+
+Each order goes to a free, standing partner within 16 blocks. For three parallel
+tunnels, tap three wall blocks at least three blocks apart. Choose a level floor
+with space to stand at each entrance. Workers take short steps and can miss
+high or obstructed ore. They use ordinary iron pickaxe drops without XP or
+enchantments. A full destination stops the job and leaves the next block intact.
+
+Mining requires Survival or Creative with mob griefing and tile drops enabled.
+A tunnel ends after 48 rows or when it reaches open ground, an unsafe centre
+floor, liquid next to a dig block, loose overhead material or a block outside
+the allowed list. **Stone and dirt in buildings can still be mined.**
+Work stops when the owner leaves, changes dimension or moves over 56 blocks
+away. After a reload, issue a new order. Sitting and stored cargo belong to the
+entity and persist independently of the order.
 
 ## Rainbow Friends
 
@@ -1037,6 +1079,7 @@ the other mods' versions stay unchanged. `make` always builds all mods:
 - `dist/Harry-Disease-<version>.mcaddon`
 - `dist/Folklore-Legends-<version>.mcaddon`
 - `dist/World-of-Minecraft-<version>.mcaddon`
+- `dist/Pit-Crew-<version>.mcaddon`
 - `dist/Hatted-Guest-<version>.mcaddon`
 - `dist/Kit-Pop-Demon-Hunters-<version>.mcaddon`
 - `dist/Kit-Pop-Demon-Hunters-SKINS-<version>.mcpack` (import separately)
@@ -1065,6 +1108,8 @@ development_behavior_packs/FolkloreLegends/
 development_resource_packs/FolkloreLegends-Resources/
 development_behavior_packs/KitPopDemonHunters/
 development_resource_packs/KitPopDemonHunters-Resources/
+development_behavior_packs/PitCrew/
+development_resource_packs/PitCrew-Resources/
 ```
 
 Stale files are deleted only inside these development-pack directories.
@@ -1124,7 +1169,7 @@ Horror Kids uses `horror-kids-vX.Y.Z`, Sea Horror Kids uses
 Folklore Legends uses `folklore-legends-vX.Y.Z`, Kit-Pop Demon Hunters uses
 `kit-pop-demon-hunters-vX.Y.Z` and World of Minecraft uses `world-of-minecraft-vX.Y.Z`.
 The Hatted Guest uses `hatted-guest-vX.Y.Z` and Kit of Kitten uses `kit-of-kitten-vX.Y.Z`.
-Rainbow Friends uses `rainbow-friends-vX.Y.Z`.
+Rainbow Friends uses `rainbow-friends-vX.Y.Z` and Pit Crew uses `pit-crew-vX.Y.Z`.
 Each tag builds and deploys the complete page. Ordinary
 pushes only run checks. If several mods changed, bump each changed mod and
 publish once using any changed mod's new tag.
@@ -1139,7 +1184,7 @@ lists all versions, filenames and SHA-256 checksums. `version.json` contains
 Kit Crafting's metadata; `horror-kids-version.json` contains Horror Kids' metadata.
 
 On Windows, save and exit the world, download the desired `.mcaddon` files,
-and open World of Minecraft or The Hatted Guest in Bedrock. Open the other packs in Minecraft Education. In world settings activate the selected
+and open Pit Crew, World of Minecraft or The Hatted Guest in Bedrock. Open the other packs in Minecraft Education. In world settings activate the selected
 mod's Behavior Pack and matching Resources pack. Use updated Kit Crafting 1.3.0
 or later alongside Horror Kids; older Kit Crafting releases still include the
 prototype spider. Back up important worlds before updating. No development

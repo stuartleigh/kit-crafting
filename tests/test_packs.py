@@ -73,7 +73,7 @@ class PackTests(unittest.TestCase):
                                         "horror-server", "poppy-playtime-kit-version", "harry-disease",
                                         "folklore-legends", "kit-pop-demon-hunters", "world-of-minecraft",
                                         "hatted-guest", "sea-horror-kids", "sea-sea", "kit-of-kitten",
-                                        "rainbow-friends"})
+                                        "rainbow-friends", "pit-crew"})
         self.assertEqual(len(skin_links), sum(mod.has_skins for mod in MODS))
         self.assertEqual(len(downloads), len(MODS) + len(skin_links))
         self.assertEqual(len(links), len(MODS))
@@ -94,6 +94,29 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(skin_link["download"], target.path)
                 self.assertEqual(parse_qs(target.query)["v"], [mod.version(self.root)])
                 self.assertEqual(skins["sha256"], hashlib.sha256((site / target.path).read_bytes()).hexdigest())
+
+    def test_pit_crew_worker_and_rig(self):
+        mod = next(m for m in MODS if m.id == "pit-crew")
+        with self.packed(mod, "bp") as bp, self.packed(mod, "rp") as rp:
+            actor = json.loads(bp.read("entities/copperback.json"))["minecraft:entity"]
+            client = json.loads(rp.read("entity/copperback.entity.json"))["minecraft:client_entity"]["description"]
+            self.assertEqual(actor["description"]["identifier"], client["identifier"])
+            self.assertNotIn("entities/creeper.json", bp.namelist())
+            self.assertEqual(actor["components"]["minecraft:inventory"]["inventory_size"], 27)
+            self.assertTrue(actor["components"]["minecraft:inventory"]["restrict_to_owner"])
+            self.assertTrue(actor["description"]["properties"]["pit_crew:pose"]["client_sync"])
+            self.assertIn("scripts/mine.js", bp.namelist())
+            self.assertIn("scripts/main.js", bp.namelist())
+            self.assertIn(client["textures"]["default"] + ".png", rp.namelist())
+            model = json.loads(rp.read("models/entity/copperback.geo.json"))["minecraft:geometry"][0]
+            self.assertEqual(model["description"]["identifier"], client["geometry"]["default"])
+            bones = {bone["name"] for bone in model["bones"]}
+            self.assertTrue({"pick", "pack", "eyes", "head"} <= bones)
+            clips = json.loads(rp.read("animations/copperback.animation.json"))["animations"]
+            for clip in client["animations"].values():
+                self.assertTrue(set(clips[clip]["bones"]) <= bones)
+            self.assertEqual(bp.read("pack_icon.png"), rp.read("pack_icon.png"))
+            self.assertTrue((self.root / "_site/pit-crew.png").is_file())
 
     def test_rainbow_friends_eggs_and_models(self):
         for name in ("red", "green", "blue", "orange", "purple"):

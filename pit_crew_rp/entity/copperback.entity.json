@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pit_crew:copperback",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/copperback" },
+      "geometry": { "default": "geometry.pit_crew.copperback" },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "base_color": "#36855C", "overlay_color": "#FFBC36" },
+      "animations": {
+        "idle": "animation.pit_crew.idle",
+        "walk": "animation.pit_crew.walk",
+        "sit": "animation.pit_crew.sit",
+        "dig": "animation.pit_crew.dig"
+      },
+      "scripts": {
+        "animate": [
+          { "idle": "query.property('pit_crew:pose') == 'idle'" },
+          { "walk": "query.property('pit_crew:pose') == 'walk' || (query.property('pit_crew:pose') == 'idle' && query.modified_move_speed > 0.04)" },
+          { "sit": "query.property('pit_crew:pose') == 'sit'" },
+          { "dig": "query.property('pit_crew:pose') == 'dig' || query.is_delayed_attacking" }
+        ]
+      }
+    }
+  }
+}

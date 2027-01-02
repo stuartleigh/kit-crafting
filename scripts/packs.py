@@ -69,6 +69,8 @@ MODS = (
         "KitOfKitten", "kit-of-kitten-v"),
     Mod("rainbow-friends", "Rainbow Friends", "Rainbow-Friends", "rainbow_friends",
         "RainbowFriends", "rainbow-friends-v", (("@minecraft/server", "2.0.0"),)),
+    Mod("pit-crew", "Pit Crew", "Pit-Crew", "pit_crew", "PitCrew", "pit-crew-v",
+        (("@minecraft/server", "2.4.0"),)),
 )
 
 
