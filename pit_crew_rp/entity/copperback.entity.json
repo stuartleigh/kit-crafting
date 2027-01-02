@@ -10,14 +10,16 @@
       "spawn_egg": { "base_color": "#36855C", "overlay_color": "#FFBC36" },
       "animations": {
         "idle": "animation.pit_crew.idle",
+        "hop": "animation.pit_crew.hop",
         "walk": "animation.pit_crew.walk",
         "sit": "animation.pit_crew.sit",
         "dig": "animation.pit_crew.dig"
       },
       "scripts": {
         "animate": [
-          { "idle": "query.property('pit_crew:pose') == 'idle'" },
+          { "idle": "query.property('pit_crew:pose') == 'idle' || query.property('pit_crew:pose') == 'settle'" },
           { "walk": "query.property('pit_crew:pose') == 'walk' || (query.property('pit_crew:pose') == 'idle' && query.modified_move_speed > 0.04)" },
+          { "hop": "query.property('pit_crew:pose') == 'hop'" },
           { "sit": "query.property('pit_crew:pose') == 'sit'" },
           { "dig": "query.property('pit_crew:pose') == 'dig' || query.is_delayed_attacking" }
         ]

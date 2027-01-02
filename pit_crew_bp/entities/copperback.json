@@ -6,7 +6,7 @@
       "is_spawnable": true,
       "is_summonable": true,
       "properties": {
-        "pit_crew:pose": { "type": "enum", "values": ["idle", "walk", "dig", "sit"], "default": "idle", "client_sync": true }
+        "pit_crew:pose": { "type": "enum", "values": ["idle", "walk", "dig", "sit", "hop", "settle"], "default": "idle", "client_sync": true }
       }
     },
     "component_groups": {

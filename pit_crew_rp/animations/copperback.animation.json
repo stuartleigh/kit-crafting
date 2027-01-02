@@ -22,6 +22,18 @@
         "free_arm": { "rotation": ["20 * math.sin(query.anim_time * 600)",0,0] }
       }
     },
+    "animation.pit_crew.hop": {
+      "loop": "hold_on_last_frame", "animation_length": 0.4,
+      "bones": {
+        "shell": { "rotation": { "0.0": [-9,0,0], "0.2": [0,0,0], "0.4": [8,0,0] } },
+        "front_r": { "rotation": [-35,0,0] },
+        "front_l": { "rotation": [-35,0,0] },
+        "back_r": { "rotation": [30,0,0] },
+        "back_l": { "rotation": [30,0,0] },
+        "pick_arm": { "rotation": [-28,0,0] },
+        "free_arm": { "rotation": [15,0,0] }
+      }
+    },
     "animation.pit_crew.dig": {
       "loop": true, "animation_length": 0.4,
       "bones": {

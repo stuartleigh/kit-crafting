@@ -38,7 +38,7 @@ and spawn eggs are not migrated; spawn a new Toorantula after switching packs.
 
 Copperback is an original cave beetle inspired by the mining jobs in
 [RedDude’s worker video from 4:40](https://www.youtube.com/watch?v=HQVBCSVxztk&t=280s).
-Open `dist/Pit-Crew-1.0.0.mcaddon` in Bedrock 1.26.0 or later and activate
+Open `dist/Pit-Crew-1.0.2.mcaddon` in Bedrock 1.26.0 or later and activate
 **Pit Crew** in Behavior Packs. Check that its Resources pack is active.
 No experimental toggles are required. Use a copy of your world for the first dig.
 The scripts and archives have automated checks. Bedrock playtesting is still needed.
@@ -51,24 +51,35 @@ In Creative, place a **Copperback Spawn Egg** or use
 
 | Action | Result |
 | --- | --- |
-| Use an empty hand on the side of a stone wall | Dig a 3×3 tunnel straight into the wall at your foot level. Copperback puts a torch at the floor edge every six blocks and stores the drops in its 27-slot pack. |
-| Use an empty hand on ore | Collect up to 32 reachable, face-connected blocks of the same ore. The drops go straight to your inventory. |
-| Tap a block with a stick in Survival | Give the same wall or ore order on touch screens. |
+| Use a stick on the side of a stone wall | Dig a 3×3 tunnel straight into the wall at the height of the ground beside it. Copperback puts a torch at the floor edge every six blocks and stores the drops in its 27-slot pack. |
+| Use a stick on ore | Collect up to 32 reachable, face-connected blocks of the same ore. The drops go straight to your inventory. |
+| Tap a block with a stick in Survival | Give the same order if your device lacks a Use button. Empty-hand Use also works where supported. |
 | Use an empty hand on a busy worker | Stop work and follow. Choose another wall to turn. |
 | Interact while crouching | Sit and stay, or stand and follow. |
 | Interact while idle, or hold a non-pickaxe item while digging | Access the backpack. Use any pickaxe on the worker to quick-collect what fits. |
 | Hit a nearby monster | Active workers stop digging to help fight. They leave creepers alone. |
 
 Each order goes to a free, standing partner within 16 blocks. For three parallel
-tunnels, tap three wall blocks at least three blocks apart. Choose a level floor
-with space to stand at each entrance. Workers take short steps and can miss
-high or obstructed ore. They use ordinary iron pickaxe drops without XP or
-enchantments. A full destination stops the job and leaves the next block intact.
+tunnels, tap three wall blocks at least three blocks apart. Aim at one of the
+bottom three blocks of a wall with room for Copperback to stand in front.
+
+From 1.0.1, Copperback can walk over snow layers, grass, dirt paths and slabs,
+hop up or down a one-block ledge and jump a one-block gap with a clear arc
+and a safe landing. He tries another route if a block gets in the way. Keep
+powder snow, liquids and low ceilings out of the route. High or enclosed ore
+can still be out of reach. Workers use ordinary iron pickaxe drops without XP
+or enchantments. A full destination leaves the next block intact.
+
+**Sand and gravel.** From 1.0.2, Copperback pauses for falling sand, red sand
+and gravel. He checks the space again, collects the fallen material in his
+backpack and carries on without another tap. Ore still goes to your inventory.
+If the column keeps moving for 15 seconds, he stops. Give a new order when
+it settles. You can still stop him with an empty hand while he waits.
 
 Mining requires Survival or Creative with mob griefing and tile drops enabled.
 A tunnel ends after 48 rows or when it reaches open ground, an unsafe centre
-floor, liquid next to a dig block, loose overhead material or a block outside
-the allowed list. **Stone and dirt in buildings can still be mined.**
+floor, nearby liquid or a block outside the allowed list. **Loose ceiling**
+warns of suspicious sand, suspicious gravel or pointed dripstone above the dig. **Stone and dirt in buildings can still be mined.**
 Work stops when the owner leaves, changes dimension or moves over 56 blocks
 away. After a reload, issue a new order. Sitting and stored cargo belong to the
 entity and persist independently of the order.
